@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TSmart.Models"
+    xmlns:pages="clr-namespace:TSmart.Views"
+    x:Class="TSmart.Views.InventoryMenu">
+
+    <ScrollView
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        HorizontalScrollBarVisibility="Never" 
+        VerticalScrollBarVisibility="Never"
+        HorizontalOptions="FillAndExpand"
+        VerticalOptions="FillAndExpand">
+
+        <Grid
+            RowSpacing="10"
+            Padding="20">
+
+            <!-- Define Row Heights -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- For the label -->
+                <RowDefinition Height="150"/>
+                <!-- Fixed height for the first row of frames -->
+                <RowDefinition Height="150"/>
+                <!-- Fixed height for the first row of frames -->
+            </Grid.RowDefinitions>
+
+            <!-- Label -->
+            <Label
+                x:Name="lbInventory"
+                Grid.Row="0"
+                Text="Inventory"
+                FontSize="40"
+                TextColor="Lavender"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"/>
+
+            <!-- First Row of Frames -->
+            <Grid
+                Grid.Row="1"
+                ColumnSpacing="10">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Frame 1 -->
+                <Frame
+                    Grid.Column="0"
+                    CornerRadius="20"
+                    HasShadow="True"
+                    HorizontalOptions="FillAndExpand">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnButtonTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                        <Image
+                            Source="add.png"
+                            HeightRequest="70"
+                            WidthRequest="70"
+                            HorizontalOptions="Center"/>
+                        <Label
+                            Text="ADD"
+                            FontSize="20"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Padding="0,12,0,0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Frame 2 -->
+                <Frame
+                    Grid.Column="1"
+                    CornerRadius="20"
+                    HasShadow="True"
+                    HorizontalOptions="FillAndExpand">
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                        <Image
+                            Source="expired.png"
+                            HeightRequest="70"
+                            WidthRequest="70"
+                            HorizontalOptions="Center"/>
+                        <Label
+                            Text="ADD"
+                            FontSize="20"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Padding="0,12,0,0"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- First Row of Frames -->
+            <Grid
+                Grid.Row="2"
+                ColumnSpacing="10"> 
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Frame 1 -->
+                <Frame
+                    Grid.Column="0"
+                    CornerRadius="20"
+                    HasShadow="True"
+                    HorizontalOptions="FillAndExpand">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnButtonTapped"/>
+                    </Frame.GestureRecognizers>
+
+                </Frame>
+
+                <!-- Frame 2 -->
+                <Frame
+                    Grid.Column="1"
+                    CornerRadius="20"
+                    HasShadow="True"
+                    HorizontalOptions="FillAndExpand">
+                                
+                </Frame>
+            </Grid>
+
+        </Grid>
+        
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:local="clr-namespace:TSmart.Models"
+	xmlns:pages="clr-namespace:TSmart.Views"
+	x:Class="TSmart.Views.TestMenu">
+
+    <ContentPage.Content>
+        <Grid
+			Padding="0"
+			Grid.Row="0"
+			Grid.Column="0"
+			HorizontalOptions="Center">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <Grid
+				Grid.Row="0">
+                <Border
+                    x:Name="bdStatusResult"
+					Grid.Column="0"
+					StrokeShape="RoundRectangle 0,0,0,0"
+					StrokeThickness="0"
+					Stroke="#C49B33"
+                    BackgroundColor="White"
+					Padding="0,0" 
+					Margin="0"
+					HorizontalOptions="FillAndExpand">
+                    <Label
+						Padding="5,5" 
+						Margin="0,0,0,0"
+						x:Name="lbStatusResult"
+						FontSize="20"
+						FontAttributes="Bold"
+						Text="{Binding Status}"
+						TextColor="White"
+						HorizontalOptions="Center"
+						VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+            <Grid
+				Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <Border
+						Grid.Column="0"
+						StrokeShape="RoundRectangle 0,0,0,0"
+						StrokeThickness="0"
+						Stroke="#C49B33"
+                        BackgroundColor="White"
+						Padding="0,0" 
+						Margin="0"
+						HorizontalOptions="FillAndExpand">
+                    <Label
+							x:Name="lbWeightTitle"
+							Text="WEIGHT"
+							FontSize="20"
+							FontAttributes="Bold"
+							TextColor="Black"
+							HorizontalOptions="End"
+							VerticalOptions="Center"/>
+                </Border>
+                <Border
+						Grid.Column="1"
+						StrokeShape="RoundRectangle 0,0,0,0"
+						StrokeThickness="0"
+						Stroke="#C49B33"
+                        BackgroundColor="White"
+						Padding="0,0" 
+						Margin="0"
+						HorizontalOptions="FillAndExpand">
+                    <Label
+							x:Name="lbWeightResult"
+							FontSize="20"
+							FontAttributes="Bold"
+							Text="{Binding Weight}"
+							TextColor="Black"
+							HorizontalOptions="End"
+							VerticalOptions="Center"/>
+                </Border>
+                <Border
+					Grid.Column="2"
+					StrokeShape="RoundRectangle 0,0,0,0"
+					StrokeThickness="0"
+					Stroke="#C49B33"
+					BackgroundColor="White" 
+					Padding="0,0" 
+					Margin="0"
+					HorizontalOptions="FillAndExpand">
+                    <Label
+						x:Name="lbUnitResult"
+						Text="{Binding Unit}"
+						FontSize="20"
+						FontAttributes="Bold"
+						TextColor="Black"
+						HorizontalOptions="Center"
+						VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+            <Grid
+				Grid.Row="2">
+                <Border
+					StrokeShape="RoundRectangle 0,0,0,0"
+					StrokeThickness="0"
+					Stroke="#C49B33"
+					BackgroundColor="White" 
+					Padding="0,0" 
+					Margin="0"
+					HorizontalOptions="FillAndExpand">
+                    <Label
+						x:Name="lbWeightStatusResult"
+						Text="{Binding Weight_Status}"
+						FontSize="20"
+						FontAttributes="Bold"
+						TextColor="Black"
+						HorizontalOptions="Center"
+						VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+            <Grid
+                x:Name="dynamicGrid"
+				Grid.Row="3">
+                <Border
+                    x:Name="dynamicBorder"
+					StrokeShape="RoundRectangle 0,0,0,0"
+					StrokeThickness="0"
+					Stroke="#C49B33"
+					BackgroundColor="#FC0202" 
+					Padding="0,0" 
+					Margin="0"
+					HorizontalOptions="FillAndExpand"/>
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
