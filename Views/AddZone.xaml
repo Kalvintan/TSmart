@@ -2,14 +2,7 @@
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:TSmart.ViewModels"
-    x:Class="TSmart.Views.AddZone"
-    x:DataType="local:CameraViewModel">
+    x:Class="TSmart.Views.AddZone">
 
-    <StackLayout>
-        <Label Text="{Binding ZoneName}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" />
-        <Image x:Name="capturedImage" Source="{Binding CapturedImage}" WidthRequest="300" HeightRequest="300" />
-        <Button Text="Capture Photo" Command="{Binding CapturePhotoCommand}" HorizontalOptions="Center" />
-    </StackLayout>
 
 </ContentPage>

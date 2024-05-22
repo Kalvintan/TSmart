@@ -173,7 +173,6 @@ namespace TSmart.Views
             }
         }
 
-
         public async Task UploadImageToFlaskAsync(FileResult photo)
         {
             if (photo == null)
