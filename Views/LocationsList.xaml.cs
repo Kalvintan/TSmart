@@ -257,7 +257,7 @@ namespace TSmart.Views
 
             try
             {
-                var response = await httpClient.GetStringAsync($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
+                var response = await httpClient.GetStringAsync($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                 var apiResponse = JsonConvert.DeserializeObject<List<LocationContainer>>(response);
 
                 if (apiResponse != null)
