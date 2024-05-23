@@ -2,6 +2,7 @@
 using TSmart.Models;
 using System.Text;
 using System.Net.Http.Headers;
+using TSmart.Controllers;
 
 namespace TSmart.Views
 {
@@ -97,52 +98,68 @@ namespace TSmart.Views
 
         private async void OnTestTapped(object sender, EventArgs e)
         {
-
-            if (_semaphoreSlim.CurrentCount == 0) return;
-            await _semaphoreSlim.WaitAsync();
-
-            try
+            var printParameters = new PrintLabels.PrintLabelParameters
             {
-                var status = await Permissions.RequestAsync<Permissions.Camera>();
-                if (status != PermissionStatus.Granted)
-                {
-                    // Notify user that permission was denied
-                    await Application.Current.MainPage.DisplayAlert("Permission Denied", "Unable to access camera.", "OK");
-                    return;
-                }
+                Weight = "5kg",
+                NumberOfCopies = 1,
+                PrintSpeed = 10,
+                PrintDarkness = 12,
+                Name = "SALMON FLTS",
+                Price = "£1.99",
+                Location = "WES",
+                Barcode = "1000000001",
+                ExpiredDate = 10102024,
+                PurchaseDate = 10102021,
+                PackingDate = 10102021
+            };
 
-                var file = await MediaPicker.CapturePhotoAsync();
-                await LoadPhotoAsync(file);
+            PrintLabels.Print50_80x31_75Label(printParameters);
 
-                async Task LoadPhotoAsync(FileResult photo)
-                {
-                    if (photo != null)
-                    {
-                        var localFilePath = Path.Combine(FileSystem.AppDataDirectory, photo.FileName);
-                        using (var stream = await photo.OpenReadAsync())
-                        using (var newStream = File.OpenWrite(localFilePath))
-                        {
-                            await stream.CopyToAsync(newStream);
-                        }
+            //if (_semaphoreSlim.CurrentCount == 0) return;
+            //await _semaphoreSlim.WaitAsync();
 
-                        IsBusy = true;
-                        await UploadImageToFlaskAsync(photo);
-                    }
+            //try
+            //{
+            //    var status = await Permissions.RequestAsync<Permissions.Camera>();
+            //    if (status != PermissionStatus.Granted)
+            //    {
+            //        // Notify user that permission was denied
+            //        await Application.Current.MainPage.DisplayAlert("Permission Denied", "Unable to access camera.", "OK");
+            //        return;
+            //    }
 
-                    //PhotoPath = newFile;
-                    //imgTesting.Source = PhotoPath;//Show on the front page
-                }
-                //await Navigation.PushAsync(new AddZone());
-                //await Navigation.PushAsync(new TestMenu());
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex);
-            }
-            finally
-            {
-                _semaphoreSlim.Release();
-            }
+            //    var file = await MediaPicker.CapturePhotoAsync();
+            //    await LoadPhotoAsync(file);
+
+            //    async Task LoadPhotoAsync(FileResult photo)
+            //    {
+            //        if (photo != null)
+            //        {
+            //            var localFilePath = Path.Combine(FileSystem.AppDataDirectory, photo.FileName);
+            //            using (var stream = await photo.OpenReadAsync())
+            //            using (var newStream = File.OpenWrite(localFilePath))
+            //            {
+            //                await stream.CopyToAsync(newStream);
+            //            }
+
+            //            IsBusy = true;
+            //            await UploadImageToFlaskAsync(photo);
+            //        }
+
+            //        //PhotoPath = newFile;
+            //        //imgTesting.Source = PhotoPath;//Show on the front page
+            //    }
+            //    //await Navigation.PushAsync(new AddZone());
+            //    //await Navigation.PushAsync(new TestMenu());
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine(ex);
+            //}
+            //finally
+            //{
+            //    _semaphoreSlim.Release();
+            //}
         }
 
         private static readonly HttpClient httpClient = new();
@@ -159,18 +176,16 @@ namespace TSmart.Views
         {
             SetBasicAuth(username, password);
 
-            using (var content = new MultipartFormDataContent())
-            {
-                var fileContent = new StreamContent(File.OpenRead(filePath));
-                fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
-                content.Add(fileContent, "file", Path.GetFileName(filePath));
+            using var content = new MultipartFormDataContent();
+            var fileContent = new StreamContent(File.OpenRead(filePath));
+            fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
+            content.Add(fileContent, "file", Path.GetFileName(filePath));
 
-                var response = await httpClient.PostAsync("http://192.168.4.90:5000/api/upload", content);
-                response.EnsureSuccessStatusCode();
+            var response = await httpClient.PostAsync("http://192.168.4.90:5000/api/upload", content);
+            response.EnsureSuccessStatusCode();
 
-                var responseContent = await response.Content.ReadAsStringAsync();
-                return responseContent;
-            }
+            var responseContent = await response.Content.ReadAsStringAsync();
+            return responseContent;
         }
 
         public async Task UploadImageToFlaskAsync(FileResult photo)

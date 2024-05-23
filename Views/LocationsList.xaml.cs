@@ -5,6 +5,7 @@ using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using Zebra.Sdk.Comm;
 using Zebra.Sdk.Printer;
+using TSmart.Controllers;
 
 namespace TSmart.Views
 {
@@ -148,8 +149,68 @@ namespace TSmart.Views
 
             try
             {
-                View tappedElement = sender as View;
-                await Print25x25Label(tappedElement);
+                var printParameters = new PrintLabels.Print25_00x25_00LabelParameters();
+
+                if (sender is View tappedElement)
+                {
+                    if (Title == "Zones")
+                    {
+                        if (tappedElement.BindingContext is LocationZone selectedZone)
+                        {
+                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                            {
+                                NumberOfCopies = 1,
+                                PrintSpeed = 10,
+                                PrintDarkness = 12,
+                                UUID = selectedZone.Zone_uuid,
+                                Code = selectedZone.Zone_code
+                            };
+                        }
+                    }
+                    else if (Title == "Areas")
+                    {
+                        if (tappedElement.BindingContext is LocationArea selectedArea)
+                        {
+                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                            {
+                                NumberOfCopies = 1,
+                                PrintSpeed = 10,
+                                PrintDarkness = 12,
+                                UUID = selectedArea.Area_uuid,
+                                Code = selectedArea.Area_code
+                            };
+                        }
+                    }
+                    else if (Title == "Levels")
+                    {
+                        if (tappedElement.BindingContext is LocationLevel selectedLevel)
+                        {
+                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                            {
+                                NumberOfCopies = 1,
+                                PrintSpeed = 10,
+                                PrintDarkness = 12,
+                                UUID = selectedLevel.Level_uuid,
+                                Code = selectedLevel.Level_code
+                            };
+                        }
+                    }
+                    else if (Title == "Containers")
+                    {
+                        if (tappedElement.BindingContext is LocationContainer selectedContainer)
+                        {
+                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                            {
+                                NumberOfCopies = 1,
+                                PrintSpeed = 10,
+                                PrintDarkness = 12,
+                                UUID = selectedContainer.Container_uuid,
+                                Code = selectedContainer.Container_code
+                            };
+                        }
+                    }
+                    PrintLabels.Print25_00x25_00Label(printParameters);
+                }                
             }
             catch (Exception ex)
             {
@@ -309,185 +370,6 @@ namespace TSmart.Views
             {
                 Debug.WriteLine($"Error loading data: {ex.Message}");
             }
-        }
-
-        private Task Print25x25Label(View tappedElement)
-        {
-            TcpConnection? connection = null;
-
-            string printerIpAddress = "192.168.4.67";
-            int printerPort = 9100;
-
-            int numberOfCopies = 1;
-            int PrintSpeed = 4;
-            int PrintDarkness = 14;
-            string? zplCommand = null;
-            string labelLastUpdated = "13.05.2024";
-
-            try
-            {
-                connection = new TcpConnection(printerIpAddress, printerPort);
-                connection.Open();
-
-                var labelMarginX = -8; //Positive to the left, negative to the right
-                var labelMarginY = -4; //Positive to the top, negative to the bottom
-
-                ZebraPrinter printer = ZebraPrinterFactory.GetInstance(connection);
-
-                if (tappedElement != null)
-                {
-                    switch (Title)
-                    {
-                        case "Zones":
-                            if (tappedElement.BindingContext is LocationZone selectedZone)
-                            {
-                                Debug.WriteLine($"Selected Zone ID: {selectedZone.Zone_code}");
-
-                                zplCommand = $$"""
-                                    ^XA
-                                    ~TA000
-                                    ~JSN
-                                    ^LT45
-                                    ^MNW
-                                    ^MTD
-                                    ^PON
-                                    ^PMN
-                                    ^LH0,0
-                                    ^JMA
-                                    ^PR{{PrintSpeed}},{{PrintDarkness}}
-                                    ^JMA
-                                    ^PR5,5
-                                    ~SD20
-                                    ^JUS
-                                    ^LRN
-                                    ^CI27
-                                    ^PA0,1,1,0
-                                    ^XZ
-
-                                    ^XA
-                                    ^MMT
-                                    ^PW380
-                                    ^LS-16
-                                    ^FT{{23 + labelMarginX}},{{52 + labelMarginY}}^A0R,11,13^FH\^CI28^FDPRINTED^FS^CI27
-                                    ^FT{{13 + labelMarginX}},{{52 + labelMarginY}}^A0R,11,13^FH\^CI28^FDUPDATED^FS^CI27
-                                    ^FO0,{{180 + labelMarginY}}^GFA,157,230,5,:Z64:eJylziEOwkAQheF/QgK4WlyvgZtr4bo3YwgCyRHYI1SuaPqYZIuoRrzP/ckDD/gXS85WPC6d8Lha9bjZ7NGs+WNj8Wez1V/N5O/k/vkhdUhmJql2XApGqTBIcNK6cdAClgFkAFPdvRpLMuQ4whd7ZVej:F197
-                                    ^FT{{185 + labelMarginX}},{{90 + labelMarginY}}^BOI,6,N,0,N,1,
-                                    ^FH\^FD{{selectedZone.Zone_uuid}}^FS
-                                    ^FT{{228 + labelMarginX}},{{52 + labelMarginY}}^A0I,41,53^FB228,1,10,C^FH\^CI28^FD{{selectedZone.Zone_code}}\5C&^FS^CI27
-                                    ^SL0,1
-                                    ^FT{{23 + labelMarginX}},{{104 + labelMarginY}}^A0R,11,13
-                                    ^FC%,{,#
-                                    ^FH\^CI28^FD%d.%m.%Y^FS^CI27
-                                    ^FT{{13 + labelMarginX}},{{104 + labelMarginY}}^A0R,11,13^FH\^CI28^FD{{labelLastUpdated}}^FS^CI27
-                                    ^PQ1,0,1,Y
-                                    ^XZ
-                                    """;
-                            }
-                            break;
-                        case "Areas":
-                            if (tappedElement.BindingContext is LocationArea selectedArea)
-                            {
-                                Debug.WriteLine($"Selected Area ID: {selectedArea.Area_code}");
-                                zplCommand = $$"""
-                                    ^^XA
-                                    ^LL1200
-                                    ~TA000
-                                    ~JSN
-                                    ^LT45
-                                    ^MNW
-                                    ^MTD
-                                    ^PON
-                                    ^PMN
-                                    ^LH0,0
-                                    ^JMA
-                                    ^PR{{PrintSpeed}},{{PrintDarkness}}
-                                    ~SD20
-                                    ^JUS
-                                    ^LRN
-                                    ^CI27
-                                    ^PA0,1,1,0
-                                    ^XZ
-                                    ^XA
-                                    ^MMT
-                                    ^PW380
-                                    ^LS-16
-                                    ^FT22,50^A0R,11,13^FH\^CI28^FDPRINTED^FS^CI27
-                                    ^FT12,50^A0R,11,13^FH\^CI28^FDUPDATED^FS^CI27
-                                    ^FO0,192^GFA,141,155,5,:Z64:eJyNzbENwgAQQ9EfuaCJxAbMwAZZiQ3uqCgZIaOQUTLClSmimEMwAIVfZelDJPyJmqsy8qYlsrTGvbTFo7THs3TEXHK8GvvL0Kw0C2Enkw1n73DyBnLB0I9fY+px+TDCG1iyO8U=:D83C
-                                    ^FT180,91^BOI,9,N,1,N,1,
-                                    ^FH\^FD{{selectedArea.Area_uuid}}^FS
-                                    ^FT216,51^A0I,42,53^FB216,1,11,C^FH\^CI28^FD{{selectedArea.Zone_code}}\5C&^FS^CI27
-                                    ^SL0,1
-                                    ^FT22,102^A0R,11,13
-                                    ^FC%,{,#
-                                    ^FH\^CI28^FD%d.%m.%Y^FS^CI27
-                                    ^FT12,102^A0R,11,13^FH\^CI28^FD{{labelLastUpdated}}^FS^CI27
-                                    ^PQ1,0,1,Y
-                                    ^XZ
-                                    """;
-                            }
-                            break;
-                        case "Levels":
-                            var selectedLevel = tappedElement.BindingContext as LocationLevel;
-                            if (selectedLevel != null)
-                            {
-                                Debug.WriteLine($"Selected Level ID: {selectedLevel.Level_code}");
-                                zplCommand = $$"""
-                                    ^^XA
-                                    ^LL1200
-                                    ~TA000
-                                    ~JSN
-                                    ^LT45
-                                    ^MNW
-                                    ^MTD
-                                    ^PON
-                                    ^PMN
-                                    ^LH0,0
-                                    ^JMA
-                                    ^PR{{PrintSpeed}},{{PrintDarkness}}
-                                    ~SD20
-                                    ^JUS
-                                    ^LRN
-                                    ^CI27
-                                    ^PA0,1,1,0
-                                    ^XZ
-                                    ^XA
-                                    ^MMT
-                                    ^PW380
-                                    ^LS-16
-                                    ^FT22,50^A0R,11,13^FH\^CI28^FDPRINTED^FS^CI27
-                                    ^FT12,50^A0R,11,13^FH\^CI28^FDUPDATED^FS^CI27
-                                    ^FO0,192^GFA,141,155,5,:Z64:eJyNzbENwgAQQ9EfuaCJxAbMwAZZiQ3uqCgZIaOQUTLClSmimEMwAIVfZelDJPyJmqsy8qYlsrTGvbTFo7THs3TEXHK8GvvL0Kw0C2Enkw1n73DyBnLB0I9fY+px+TDCG1iyO8U=:D83C
-                                    ^FT180,91^BOI,9,N,1,N,1,
-                                    ^FH\^FD{{selectedLevel.Zone_code}}^FS
-                                    ^FT216,51^A0I,42,53^FB216,1,11,C^FH\^CI28^FD{{selectedLevel.Zone_code}}\5C&^FS^CI27
-                                    ^SL0,1
-                                    ^FT22,102^A0R,11,13
-                                    ^FC%,{,#
-                                    ^FH\^CI28^FD%d.%m.%Y^FS^CI27
-                                    ^FT12,102^A0R,11,13^FH\^CI28^FD{{labelLastUpdated}}^FS^CI27
-                                    ^PQ1,0,1,Y
-                                    ^XZ
-                                    """;
-                            }
-                            break;
-                    }
-                    for (int i = 0; i < numberOfCopies; i++)
-                    {
-                        connection.Write(Encoding.UTF8.GetBytes(zplCommand));
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-            finally
-            {
-                // Close the connection
-                connection?.Close();
-            }
-
-            return Task.CompletedTask;
         }
     }
 }

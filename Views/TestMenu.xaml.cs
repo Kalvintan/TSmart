@@ -7,6 +7,8 @@ using TSmart.Models;
 using System.ComponentModel;
 using Zebra.Sdk.Comm;
 using Zebra.Sdk.Printer;
+using TSmart.Controllers;
+using System.Drawing.Printing;
 
 namespace TSmart.Views
 {
@@ -69,7 +71,23 @@ namespace TSmart.Views
 
                             if (countdownSeconds == 0)
                             {
-                                PrintLabel(weightMeasurement.Weight.ToString());
+                                var printParameters = new PrintLabels.PrintLabelParameters
+                                {
+                                    Weight = weightMeasurement.Weight.ToString(),
+                                    NumberOfCopies = 1,
+                                    PrintSpeed = 10,
+                                    PrintDarkness = 12,
+                                    Name = "SALMON FLTS",
+                                    Price = "£1.99",
+                                    Location = "WES",
+                                    Barcode = "1000000001",
+                                    ExpiredDate = 10102024,
+                                    PurchaseDate = 10102021,
+                                    PackingDate = 10102021
+                                };
+
+                                PrintLabels.Print50_80x31_75Label(printParameters);
+
                                 AddButton();
                                 return false;
                             }
@@ -91,8 +109,6 @@ namespace TSmart.Views
         }
         private void OnAdditionalButtonClicked(object sender, EventArgs e)
         {
-            // Handle the button click event here
-            // For example, display a message box
             DisplayAlert("Button Clicked", "Additional Button Clicked!", "OK");
         }
         protected virtual void OnPropertyChanged(string propertyName)
@@ -191,90 +207,6 @@ namespace TSmart.Views
             {
                 Console.WriteLine("Disconnected to MQTT broker successfully.");
                 await mqttClient.DisconnectAsync();
-            }
-        }
-        private static void PrintLabel(string weight)
-        {
-            TcpConnection? connection = null;
-
-            string printerIpAddress = "192.168.4.67";
-            int printerPort = 9100;
-
-            int numberOfCopies = 1;
-            int PrintSpeed = 10;
-            int PrintDarkness = 12;
-
-            string name = "SALMON FLTS";
-            string price = "£1.99";
-            string location = "WES";
-            string barcode = "1000000001";
-            int expiredDate = 10102024;
-            int purchaseDate = 10102021;
-            int packingDate = 10102021;
-
-            try
-            {
-                // Replace "192.168.1.100" with the IP address of your Zebra printer on the Wi-Fi network
-                connection = new TcpConnection(printerIpAddress, printerPort);
-                connection.Open();
-
-                ZebraPrinter printer = ZebraPrinterFactory.GetInstance(connection);
-
-                // Create a ZPL command to print the text
-                string zplCommand = $"""
-                    ^^XA
-                    ~TA000
-                    ~JSN
-                    ^LT0
-                    ^MNW
-                    ^MTD
-                    ^PON
-                    ^PMN
-                    ^LH0,0
-                    ^JMA
-                    ^PR{PrintSpeed},{PrintDarkness}
-                    ~SD20
-                    ^JUS
-                    ^LRN
-                    ^CI27
-                    ^PA0,1,1,0
-                    ^XZ
-                    ^XA
-                    ^MMT
-                    ^PW384
-                    ^LL200
-                    ^LS0
-                    ^FT370,49^A0I,31,30^FH\^CI28^FDPUR^FS^CI27
-                    ^FPH,2^FT370,13^A0I,31,30^FH\^CI28^FDPAC^FS^CI27
-                    ^FPH,2^FT370,83^A0I,31,30^FH\^CI28^FDEXP^FS^CI27
-                    ^FO17,116^GFA,93,92,4,:Z64:eJxj/sPAwP+fgcH+fwODHXsDgw0Q1/A3gPn2QHF5IGYHshnYIZgRzIfokednYJBDwvUgDBSv/wfEPxgYAEV6FdY=:9A2C
-                    ^FT113,11^BOI,4,N,202,N,1,
-                    ^FH\^FD{barcode}^FS
-                    ^FT302,47^A0I,31,30^FH\^CI28^FD{purchaseDate}^FS^CI27
-                    ^FT302,13^A0I,31,30^FH\^CI28^FD{packingDate}^FS^CI27
-                    ^FT384,161^A0I,34,33^FB359,1,9,R^FH\^CI28^FD{price}^FS^CI27
-                    ^FO266,132^GB102,49,47^FS
-                    ^LRY^FT368,142^A0I,39,38^FH\^CI28^FD{name}^FS^CI27^LRN
-                    ^FT384,124^A0I,34,33^FB348,1,9,R^FH\^CI28^FD{weight}^FS^CI27
-                    ^FT134,11^A0R,31,30^FH\^CI28^FD{location}^FS^CI27
-                    ^FT302,83^A0I,31,30^FH\^CI28^FD{expiredDate}^FS^CI27
-                    ^PQ1,,,Y
-                    ^XZ
-                    """;
-
-                // Send the ZPL command to the printer multiple times for the desired number of copies
-                for (int i = 0; i < numberOfCopies; i++)
-                {
-                    connection.Write(Encoding.UTF8.GetBytes(zplCommand));
-                }
-            }
-            catch (Exception)
-            {
-            }
-            finally
-            {
-                // Close the connection
-                connection?.Close();
             }
         }
     }
