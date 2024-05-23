@@ -7,17 +7,14 @@
     x:Class="TSmart.Views.LocationsList"
     Title="Location">
 
-    <!-- Use Shell.TitleView for Toolbar customization -->
     <Shell.TitleView>
         <VerticalStackLayout>
-            <!-- Customize your toolbar here -->
             <Label Text="Toolbar Title" 
                    VerticalOptions="Center" 
                    HorizontalOptions="Center" />
         </VerticalStackLayout>
     </Shell.TitleView>
 
-    <!-- ToolbarItems -->
     <ContentPage.ToolbarItems>
         <ToolbarItem
             Text="MENU">
@@ -521,21 +518,45 @@
                 </ViewCell>
             </DataTemplate>
 
-            <local:MyTemplateSelector x:Key="myTemplateSelector"
-                                      ModelATemplate="{StaticResource ModelATemplate}"
-                                      ModelBTemplate="{StaticResource ModelBTemplate}"
-                                      ModelCTemplate="{StaticResource ModelCTemplate}"
-                                      ModelDTemplate="{StaticResource ModelDTemplate}"/>
+            <local:MyTemplateSelector 
+                x:Key="myTemplateSelector"
+                ModelATemplate="{StaticResource ModelATemplate}"
+                ModelBTemplate="{StaticResource ModelBTemplate}"
+                ModelCTemplate="{StaticResource ModelCTemplate}"
+                ModelDTemplate="{StaticResource ModelDTemplate}"/>
         </ResourceDictionary>
     </ContentPage.Resources>
 
     <!-- RefreshView for pull-to-refresh functionality -->
-    <RefreshView 
-        x:Name="swipeRefreshLayout">
-        <ListView
-            x:Name="myListView"
-            ItemTemplate="{StaticResource myTemplateSelector}"
-            HasUnevenRows="True">
-        </ListView>
-    </RefreshView>
+    <ContentView x:DataType="local:LocationsViewModel">
+        <RefreshView 
+            x:Name="swipeRefreshLayout">
+            <Grid>
+                <ListView
+                    x:Name="myListView"
+                    ItemTemplate="{StaticResource myTemplateSelector}"
+                    HasUnevenRows="True"
+                    IsVisible="{Binding IsListViewVisible}">
+                </ListView>
+
+                <!-- Label for server not found -->
+                <Label
+                    Text="Server not found"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding IsServerNotFound}"
+                    FontSize="24"
+                    TextColor="Red" />
+
+                <!-- Label for no records found -->
+                <Label
+                    Text="No records found"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding IsNoRecordsFound}"
+                    FontSize="24"
+                    TextColor="Black" />
+            </Grid>
+        </RefreshView>
+    </ContentView>
 </ContentPage>

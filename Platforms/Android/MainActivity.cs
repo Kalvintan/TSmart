@@ -8,12 +8,19 @@ using CommunityToolkit.Mvvm.Messaging;
 using TSmart.Models;
 using TSmart.Views;
 using Microsoft.Maui.Controls;
+using AndroidX.Fragment.App;
+using Google.AR.Core;
+using Google.AR.Core.Exceptions;
+using Android.Opengl;
+using Android.Views;
+using Javax.Microedition.Khronos.Opengles;
 
 namespace TSmart
 {
     [Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
     public class MainActivity : MauiAppCompatActivity
     {
+
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);

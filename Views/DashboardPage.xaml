@@ -31,12 +31,17 @@
                 VerticalOptions="Start"/>
         </Grid>
 
-        <StackLayout Grid.Row="0" Orientation="Horizontal" HorizontalOptions="End" IsVisible="false">
-
-            <Label Text="Theme" TextColor="Black" FontSize="Small" Padding="5"/>
-            <Switch HorizontalOptions="Start" VerticalOptions="Start"/>
-
-        </StackLayout>
+        <!--<StackLayout>
+            <Label Text="Indoor AR Location"
+               VerticalOptions="CenterAndExpand"
+               HorizontalOptions="CenterAndExpand" />
+            <Button Text="Start AR"
+                Clicked="OnStartARClicked"/>
+            <BoxView x:Name="arView"
+                 BackgroundColor="Black"
+                 VerticalOptions="FillAndExpand"
+                 HorizontalOptions="FillAndExpand"/>
+        </StackLayout>-->
 
         <ScrollView
             Grid.Row="1"

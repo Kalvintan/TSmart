@@ -37,6 +37,12 @@ namespace TSmart.Views
                 });
             });
         }
+
+        private void OnStartARClicked(object sender, EventArgs e)
+        {
+            
+        }
+
         private async void OnEmptyTapped(object sender, EventArgs e)
         {
             string filename = "1f2d290aac494dd0868a28b5186d1159.jpg";  // Change this to the desired filename

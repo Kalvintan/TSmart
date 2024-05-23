@@ -5,10 +5,7 @@ using System.Diagnostics;
 using System.Text;
 using TSmart.Models;
 using System.ComponentModel;
-using Zebra.Sdk.Comm;
-using Zebra.Sdk.Printer;
 using TSmart.Controllers;
-using System.Drawing.Printing;
 
 namespace TSmart.Views
 {

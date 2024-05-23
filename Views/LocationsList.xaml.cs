@@ -6,11 +6,15 @@ using System.Net.Http.Headers;
 using Zebra.Sdk.Comm;
 using Zebra.Sdk.Printer;
 using TSmart.Controllers;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace TSmart.Views
 {
     public partial class LocationsList : ContentPage
     {
+        private LocationsViewModel viewModel;
+
         private static readonly HttpClient httpClient = new();
         private readonly string username = "your_username";
         private readonly string password = "your_password";
@@ -20,6 +24,11 @@ namespace TSmart.Views
         public LocationsList(string page, int? zoneID, int? areaID, int? levelID)
         {
             InitializeComponent();
+
+            if (BindingContext is LocationsViewModel viewModel)
+            {
+                viewModel.LoadDataAsync();
+            }
 
             try
             {
