@@ -60,6 +60,7 @@
                                                 
                                                 <Frame.GestureRecognizers>
                                                     <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                    
                                                 </Frame.GestureRecognizers>
                                                 
                                                 <VerticalStackLayout
@@ -229,6 +230,9 @@
                             
                             </Grid>
                         </SwipeView.Content>
+                        <SwipeView.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </SwipeView.GestureRecognizers>
                     </SwipeView>
                 </ViewCell>
             </DataTemplate>
@@ -528,35 +532,33 @@
     </ContentPage.Resources>
 
     <!-- RefreshView for pull-to-refresh functionality -->
-    <ContentView x:DataType="local:LocationsViewModel">
-        <RefreshView 
-            x:Name="swipeRefreshLayout">
-            <Grid>
-                <ListView
-                    x:Name="myListView"
-                    ItemTemplate="{StaticResource myTemplateSelector}"
-                    HasUnevenRows="True"
-                    IsVisible="{Binding IsListViewVisible}">
-                </ListView>
+    <RefreshView 
+        x:Name="swipeRefreshLayout">
+        <Grid>
+            <ListView
+                x:Name="myListView"
+                ItemsSource="{Binding Records}"
+                ItemTemplate="{StaticResource myTemplateSelector}"
+                HasUnevenRows="True">
+            </ListView>
 
-                <!-- Label for server not found -->
-                <Label
-                    Text="Server not found"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    IsVisible="{Binding IsServerNotFound}"
-                    FontSize="24"
-                    TextColor="Red" />
+            <!-- Label for server not found -->
+            <Label
+                Text="Server not found"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                IsVisible="{Binding IsServerNotFound}"
+                FontSize="24"
+                TextColor="Red" />
 
-                <!-- Label for no records found -->
-                <Label
-                    Text="No records found"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    IsVisible="{Binding IsNoRecordsFound}"
-                    FontSize="24"
-                    TextColor="Black" />
-            </Grid>
-        </RefreshView>
-    </ContentView>
+            <!-- Label for no records found -->
+            <Label
+                Text="No records found"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                IsVisible="{Binding IsNoRecordsFound}"
+                FontSize="24"
+                TextColor="Black" />
+        </Grid>
+    </RefreshView>
 </ContentPage>

@@ -3,17 +3,9 @@ using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Util;
-using Android.Widget;
 using CommunityToolkit.Mvvm.Messaging;
 using TSmart.Models;
-using TSmart.Views;
-using Microsoft.Maui.Controls;
-using AndroidX.Fragment.App;
-using Google.AR.Core;
-using Google.AR.Core.Exceptions;
-using Android.Opengl;
-using Android.Views;
-using Javax.Microedition.Khronos.Opengles;
+
 
 namespace TSmart
 {

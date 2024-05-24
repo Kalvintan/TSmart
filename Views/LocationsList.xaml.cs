@@ -8,16 +8,18 @@ using Zebra.Sdk.Printer;
 using TSmart.Controllers;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Lextm.SharpSnmpLib.Security;
 
 namespace TSmart.Views
 {
     public partial class LocationsList : ContentPage
     {
-        private LocationsViewModel viewModel;
-
         private static readonly HttpClient httpClient = new();
         private readonly string username = "your_username";
         private readonly string password = "your_password";
+
+        private double _swipeThreshold = 100; // Set your threshold distance here
+        private double _totalX = 0;
 
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
 
@@ -25,32 +27,53 @@ namespace TSmart.Views
         {
             InitializeComponent();
 
-            if (BindingContext is LocationsViewModel viewModel)
+            switch (page)
             {
-                viewModel.LoadDataAsync();
+                case "Zones":
+                    Title = "Zones";
+                    var zoneViewModel = new LocationsView<LocationZone>(httpClient, username, password);
+                    BindingContext = zoneViewModel;
+                    _ = zoneViewModel.LoadDataAsync("http://192.168.4.90:5000/api/zones");
+                    break;
+                case "Areas":
+                    Title = "Areas";
+                    var areaViewModel = new LocationsView<LocationArea>(httpClient, username, password);
+                    BindingContext = areaViewModel;
+                    _ = areaViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/areas?Zone_id={zoneID}");
+                    break;
+                case "Levels":
+                    Title = "Levels";
+                    var levelViewModel = new LocationsView<LocationLevel>(httpClient, username, password);
+                    BindingContext = levelViewModel;
+                    _ = levelViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
+                    break;
+                case "Containers":
+                    Title = "Containers";
+                    var containerViewModel = new LocationsView<LocationContainer>(httpClient, username, password);
+                    BindingContext = containerViewModel;
+                    _ = containerViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
+                    break;
             }
+        }
 
-            try
+        private void OnPanUpdated(object sender, PanUpdatedEventArgs e)
+        {
+            switch (e.StatusType)
             {
-                switch (page)
-                {
-                    case "Zones":
-                        LoadData(page, null, null, null).ConfigureAwait(false);
-                        break;
-                    case "Areas":
-                        LoadData(page, zoneID, null, null).ConfigureAwait(false);
-                        break;
-                    case "Levels":
-                        LoadData(page, zoneID, areaID, null).ConfigureAwait(false);
-                        break;
-                    case "Containers":
-                        LoadData(page, zoneID, areaID, levelID).ConfigureAwait(false);
-                        break;
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Error loading data: {ex.Message}");
+                case GestureStatus.Started:
+                    _totalX = 0;
+                    break;
+                case GestureStatus.Running:
+                    _totalX += e.TotalX;
+                    break;
+                case GestureStatus.Completed:
+                    if (Math.Abs(_totalX) > _swipeThreshold)
+                    {
+                        // The swipe distance is greater than the threshold
+                        // Trigger the action (e.g., show SwipeItems)
+                        (sender as SwipeView).IsVisible = true;
+                    }
+                    break;
             }
         }
 
@@ -71,46 +94,20 @@ namespace TSmart.Views
             }
         }
 
-        private static void SetBasicAuth(string user, string pass)
-        {
-            var authToken = Encoding.ASCII.GetBytes($"{user}:{pass}");
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authToken));
-        }
-
         private async void OnItemTapped(object sender, EventArgs e)
         {
-            Page? page = null;
+            if (sender is not View tappedElement) return;
 
-            if (sender is View tappedElement)
+            LocationsList? locationsList = Title switch
             {
-                switch (Title)
-                {
-                    case "Zones":
-                        if (tappedElement.BindingContext is LocationZone selectedZone)
-                        {
-                            Debug.WriteLine($"Selected Zone ID: {selectedZone.Zone_code}");
-                            page = new LocationsList("Areas", selectedZone.Zone_id, null, null);
-                        }
-                        break;
-                    case "Areas":
-                        if (tappedElement.BindingContext is LocationArea selectedArea)
-                        {
-                            Debug.WriteLine($"Selected Area ID: {selectedArea.Area_code}");
-                            page = new LocationsList("Levels", selectedArea.Zone_id, selectedArea.Area_id, null);
-                        }
-                        break;
-                    case "Levels":
-                        if (tappedElement.BindingContext is LocationLevel selectedLevel)
-                        {
-                            Debug.WriteLine($"Selected Level ID: {selectedLevel.Level_code}");
-                            page = new LocationsList("Containers", selectedLevel.Zone_id, selectedLevel.Area_id, selectedLevel.Level_id);
-                        }
-                        break;
-                }
+                "Zones" when tappedElement.BindingContext is LocationZone selectedZone => new LocationsList("Areas", selectedZone.Zone_id, null, null),
+                "Areas" when tappedElement.BindingContext is LocationArea selectedArea => new LocationsList("Levels", selectedArea.Zone_id, selectedArea.Area_id, null),
+                "Levels" when tappedElement.BindingContext is LocationLevel selectedLevel => new LocationsList("Containers", selectedLevel.Zone_id, selectedLevel.Area_id, selectedLevel.Level_id),
+                _ => null
+            };
+            Page? page = locationsList;
 
-                if (page != null)
-                    await Navigation.PushAsync(page);
-            }
+            if (page != null) await Navigation.PushAsync(page);
         }
 
         private async void OnEditButtonTapped(object sender, EventArgs e)
@@ -231,125 +228,53 @@ namespace TSmart.Views
             }
         }
 
-        private async Task<List<LocationZone>> FetchZonesDataAsync()
+
+        private void SetBasicAuth(HttpClient httpClient, string username, string password)
         {
-            SetBasicAuth(username, password);
+            var authToken = Encoding.ASCII.GetBytes($"{username}:{password}");
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authToken));
+        }
+
+        private async Task ExecuteWithSemaphore(Func<Task> action)
+        {
+            if (_semaphoreSlim.CurrentCount == 0) return;
+            await _semaphoreSlim.WaitAsync();
 
             try
             {
-                var response = await httpClient.GetStringAsync("http://192.168.4.90:5000/api/zones");
-                var apiResponse = JsonConvert.DeserializeObject<List<LocationZone>>(response);
+                await action();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+            }
+            finally
+            {
+                _semaphoreSlim.Release();
+            }
+        }
 
-                if (apiResponse != null)
-                {
-                    return apiResponse;
-                }
-                else
-                {
-                    return [];
-                }
+        private async Task<List<T>> FetchDataAsync<T>(string url)
+        {
+            SetBasicAuth(httpClient, username, password);
+            try
+            {
+                var response = await httpClient.GetStringAsync(url);
+                var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
+
+                return apiResponse ?? new List<T>();
             }
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return [];
+                return new List<T>();
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"General Error: {ex.Message}");
-                return [];
+                return new List<T>();
             }
-        }
-
-        private async Task<List<LocationArea>> FetchAreasDataAsync(int? zoneID)
-        {
-            SetBasicAuth(username, password);
-
-            try
-            {
-                var response = await httpClient.GetStringAsync($"http://192.168.4.90:5000/api/areas?Zone_id={zoneID}");
-                var apiResponse = JsonConvert.DeserializeObject<List<LocationArea>>(response);
-
-                if (apiResponse != null)
-                {
-                    return apiResponse;
-                }
-                else
-                {
-                    return [];
-                }
-            }
-            catch (HttpRequestException ex)
-            {
-                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return [];
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"General Error: {ex.Message}");
-                return [];
-            }
-        }
-
-        private async Task<List<LocationLevel>> FetchLevelsDataAsync(int? zoneID, int? areaID)
-        {
-            SetBasicAuth(username, password);
-
-            try
-            {
-                var response = await httpClient.GetStringAsync($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
-                var apiResponse = JsonConvert.DeserializeObject<List<LocationLevel>>(response);
-
-                if (apiResponse != null)
-                {
-                    return apiResponse;
-                }
-                else
-                {
-                    return [];
-                }
-            }
-            catch (HttpRequestException ex)
-            {
-                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return [];
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"General Error: {ex.Message}");
-                return [];
-            }
-        }
-
-        private async Task<List<LocationContainer>> FetchContainersDataAsync(int? zoneID, int? areaID, int? levelID)
-        {
-            SetBasicAuth(username, password);
-
-            try
-            {
-                var response = await httpClient.GetStringAsync($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
-                var apiResponse = JsonConvert.DeserializeObject<List<LocationContainer>>(response);
-
-                if (apiResponse != null)
-                {
-                    return apiResponse;
-                }
-                else
-                {
-                    return [];
-                }
-            }
-            catch (HttpRequestException ex)
-            {
-                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return [];
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"General Error: {ex.Message}");
-                return [];
-            }
-        }
+        } 
 
         private async Task LoadData(string page, int? zoneID, int? areaID, int? levelID)
         {
@@ -359,19 +284,19 @@ namespace TSmart.Views
                 {
                     case "Zones":
                         Title = "Zones";
-                        myListView.ItemsSource = await FetchZonesDataAsync();
+                        myListView.ItemsSource = await FetchDataAsync<LocationZone>("http://192.168.4.90:5000/api/zones");
                         break;
                     case "Areas":
                         Title = "Areas";
-                        myListView.ItemsSource = await FetchAreasDataAsync(zoneID);
+                        myListView.ItemsSource = await FetchDataAsync<LocationArea>($"http://192.168.4.90:5000/api/areas?Zone_id={zoneID}");
                         break;
                     case "Levels":
                         Title = "Levels";
-                        myListView.ItemsSource = await FetchLevelsDataAsync(zoneID, areaID);
+                        myListView.ItemsSource = await FetchDataAsync<LocationLevel>($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
                         break;
                     case "Containers":
                         Title = "Containers";
-                        myListView.ItemsSource = await FetchContainersDataAsync(zoneID, areaID, levelID);
+                        myListView.ItemsSource = await FetchDataAsync<LocationContainer>($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                         break;
                 }
             }
