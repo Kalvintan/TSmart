@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TSmart.Models"
     xmlns:pages="clr-namespace:TSmart.Views"
+    xmlns:controllers="clr-namespace:TSmart.Controllers"
     x:Class="TSmart.Views.LocationsList"
     Title="Location">
 
@@ -38,6 +39,9 @@
                         x:Name="swipeView1"
                         SwipeEnded="OnSwipeEnded"
                         SwipeStarted="OnSwipeStarted">
+                        <SwipeView.Behaviors>
+                            <controllers:SwipeThresholdBehavior/>
+                        </SwipeView.Behaviors>
                         <SwipeView.RightItems>
                             <SwipeItems Mode="Reveal">
                                 <SwipeItemView>
@@ -57,12 +61,11 @@
                                                 HasShadow="True"
                                                 HorizontalOptions="FillAndExpand"
                                                 VerticalOptions="FillAndExpand">
-                                                
+
                                                 <Frame.GestureRecognizers>
                                                     <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
-                                                    
                                                 </Frame.GestureRecognizers>
-                                                
+
                                                 <VerticalStackLayout
                                                     HorizontalOptions="Center"
                                                     VerticalOptions="Center">
@@ -91,11 +94,11 @@
                                                 HasShadow="True"
                                                 HorizontalOptions="FillAndExpand"
                                                 VerticalOptions="FillAndExpand">
-                                                
+
                                                 <Frame.GestureRecognizers>
                                                     <TapGestureRecognizer Tapped="OnDeleteButtonTapped"/>
                                                 </Frame.GestureRecognizers>
-                                                
+
                                                 <VerticalStackLayout
                                                     HorizontalOptions="Center"
                                                     VerticalOptions="Center">
@@ -166,29 +169,29 @@
                         </SwipeView.LeftItems>
                         <SwipeView.Content>
                             <Grid
-                                Padding="2,2">
+                                    Padding="2,2">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="80"/>
                                     <ColumnDefinition Width="3*"/>
                                 </Grid.ColumnDefinitions>
 
-                                <Grid.GestureRecognizers>
+                                <!--<Grid.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnItemTapped" />
-                                </Grid.GestureRecognizers>
+                                </Grid.GestureRecognizers>-->
 
                                 <Grid
-                                    Grid.Column="0">
+                                        Grid.Column="0">
                                     <Image
-                                        BackgroundColor="White"
-                                        x:Name="imgSetting"
-                                        Aspect="AspectFill"
-                                        Grid.Row="0"
-                                        HeightRequest="80"/>
+                                            BackgroundColor="White"
+                                            x:Name="imgSetting"
+                                            Aspect="AspectFill"
+                                            Grid.Row="0"
+                                            HeightRequest="80"/>
                                 </Grid>
                                 <Grid
-                                    Grid.Column="1"
-                                    Margin="0,0,0,0"
-                                    HeightRequest="80">
+                                        Grid.Column="1"
+                                        Margin="0,0,0,0"
+                                        HeightRequest="80">
 
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -199,40 +202,37 @@
                                     </Grid.RowDefinitions>
 
                                     <Grid
-                                        Grid.Row="0">
+                                            Grid.Row="0">
 
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
 
                                         <Border
-                                            Grid.Column="0"
-                                            StrokeShape="RoundRectangle 0,0,0,0"
-                                            StrokeThickness="0"
-                                            Stroke="#C49B33"
-                                            BackgroundColor="IndianRed" 
-                                            Padding="0,0" 
-                                            Margin="0"
-                                            HorizontalOptions="FillAndExpand">
+                                                Grid.Column="0"
+                                                StrokeShape="RoundRectangle 0,0,0,0"
+                                                StrokeThickness="0"
+                                                Stroke="#C49B33"
+                                                BackgroundColor="IndianRed" 
+                                                Padding="0,0" 
+                                                Margin="0"
+                                                HorizontalOptions="FillAndExpand">
 
                                             <Label
-                                                Padding="0,0" 
-                                                Margin="0,0,0,0"
-                                                Text="{Binding Zone_code}"
-                                                FontAttributes="Bold"
-                                                FontSize="18" 
-                                                TextColor="Black"                           
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"/>
+                                                    Padding="0,0" 
+                                                    Margin="0,0,0,0"
+                                                    Text="{Binding Zone_code}"
+                                                    FontAttributes="Bold"
+                                                    FontSize="18" 
+                                                    TextColor="Black"                           
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center"/>
                                         </Border>
                                     </Grid>
                                 </Grid>
-                            
+
                             </Grid>
                         </SwipeView.Content>
-                        <SwipeView.GestureRecognizers>
-                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
-                        </SwipeView.GestureRecognizers>
                     </SwipeView>
                 </ViewCell>
             </DataTemplate>
@@ -252,9 +252,9 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <Grid.GestureRecognizers>
+                        <!--<Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnItemTapped" />
-                        </Grid.GestureRecognizers>
+                        </Grid.GestureRecognizers>-->
 
                         <Grid
                             Grid.Row="0">
@@ -326,9 +326,9 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <Grid.GestureRecognizers>
+                        <!--<Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnItemTapped" />
-                        </Grid.GestureRecognizers>
+                        </Grid.GestureRecognizers>-->
 
                         <Grid
                             Grid.Row="0">
@@ -421,9 +421,9 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <Grid.GestureRecognizers>
+                        <!--<Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnItemTapped" />
-                        </Grid.GestureRecognizers>
+                        </Grid.GestureRecognizers>-->
 
                         <Grid
                             Grid.Row="0">
@@ -539,7 +539,9 @@
                 x:Name="myListView"
                 ItemsSource="{Binding Records}"
                 ItemTemplate="{StaticResource myTemplateSelector}"
-                HasUnevenRows="True">
+                HasUnevenRows="True"
+                
+                ItemSelected="OnItemSelected">
             </ListView>
 
             <!-- Label for server not found -->

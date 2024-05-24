@@ -24,7 +24,7 @@ namespace TSmart.Views
             if (isNavigationInProgress)
                 return;
 
-            if (e.SelectedItem is Settings selectedSetting)
+            if (e.SelectedItem is SettingsView selectedSetting)
             {
                 // Deselect the item
                 ((ListView)sender).SelectedItem = null;

@@ -1,14 +1,6 @@
 ﻿using TSmart.Models;
 using System.Diagnostics;
-using System.Text;
-using Newtonsoft.Json;
-using System.Net.Http.Headers;
-using Zebra.Sdk.Comm;
-using Zebra.Sdk.Printer;
 using TSmart.Controllers;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using Lextm.SharpSnmpLib.Security;
 
 namespace TSmart.Views
 {
@@ -17,9 +9,6 @@ namespace TSmart.Views
         private static readonly HttpClient httpClient = new();
         private readonly string username = "your_username";
         private readonly string password = "your_password";
-
-        private double _swipeThreshold = 100; // Set your threshold distance here
-        private double _totalX = 0;
 
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
 
@@ -56,27 +45,6 @@ namespace TSmart.Views
             }
         }
 
-        private void OnPanUpdated(object sender, PanUpdatedEventArgs e)
-        {
-            switch (e.StatusType)
-            {
-                case GestureStatus.Started:
-                    _totalX = 0;
-                    break;
-                case GestureStatus.Running:
-                    _totalX += e.TotalX;
-                    break;
-                case GestureStatus.Completed:
-                    if (Math.Abs(_totalX) > _swipeThreshold)
-                    {
-                        // The swipe distance is greater than the threshold
-                        // Trigger the action (e.g., show SwipeItems)
-                        (sender as SwipeView).IsVisible = true;
-                    }
-                    break;
-            }
-        }
-
         private void OnSwipeStarted(object sender, SwipeStartedEventArgs e)
         {
             Vibration.Vibrate(TimeSpan.FromMilliseconds(50));
@@ -94,20 +62,40 @@ namespace TSmart.Views
             }
         }
 
-        private async void OnItemTapped(object sender, EventArgs e)
+        private async void OnItemSelected(object sender, SelectedItemChangedEventArgs e)
         {
-            if (sender is not View tappedElement) return;
+            if (_semaphoreSlim.CurrentCount == 0) return;
+            await _semaphoreSlim.WaitAsync();
 
-            LocationsList? locationsList = Title switch
+            try
             {
-                "Zones" when tappedElement.BindingContext is LocationZone selectedZone => new LocationsList("Areas", selectedZone.Zone_id, null, null),
-                "Areas" when tappedElement.BindingContext is LocationArea selectedArea => new LocationsList("Levels", selectedArea.Zone_id, selectedArea.Area_id, null),
-                "Levels" when tappedElement.BindingContext is LocationLevel selectedLevel => new LocationsList("Containers", selectedLevel.Zone_id, selectedLevel.Area_id, selectedLevel.Level_id),
-                _ => null
-            };
-            Page? page = locationsList;
+                Page? page = null;
+                if (e.SelectedItem is LocationZone selectedZone)
+                {
+                    page = new LocationsList("Areas", selectedZone.Zone_id, null, null);
+                }
+                else if (e.SelectedItem is LocationArea selectedArea)
+                {
+                    page = new LocationsList("Levels", selectedArea.Zone_id, selectedArea.Area_id, null);
+                }
+                else if (e.SelectedItem is LocationLevel selectedLevel)
+                {
+                    page = new LocationsList("Containers", selectedLevel.Zone_id, selectedLevel.Area_id, selectedLevel.Level_id);
+                }
 
-            if (page != null) await Navigation.PushAsync(page);
+                ((ListView)sender).SelectedItem = null;
+
+                if (page != null)
+                    await Navigation.PushAsync(page);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error in OnItemTapped: {ex.Message}");
+            }
+            finally
+            {
+                _semaphoreSlim.Release();
+            }
         }
 
         private async void OnEditButtonTapped(object sender, EventArgs e)
@@ -225,84 +213,6 @@ namespace TSmart.Views
             finally
             {
                 _semaphoreSlim.Release();
-            }
-        }
-
-
-        private void SetBasicAuth(HttpClient httpClient, string username, string password)
-        {
-            var authToken = Encoding.ASCII.GetBytes($"{username}:{password}");
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authToken));
-        }
-
-        private async Task ExecuteWithSemaphore(Func<Task> action)
-        {
-            if (_semaphoreSlim.CurrentCount == 0) return;
-            await _semaphoreSlim.WaitAsync();
-
-            try
-            {
-                await action();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex);
-            }
-            finally
-            {
-                _semaphoreSlim.Release();
-            }
-        }
-
-        private async Task<List<T>> FetchDataAsync<T>(string url)
-        {
-            SetBasicAuth(httpClient, username, password);
-            try
-            {
-                var response = await httpClient.GetStringAsync(url);
-                var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
-
-                return apiResponse ?? new List<T>();
-            }
-            catch (HttpRequestException ex)
-            {
-                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return new List<T>();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"General Error: {ex.Message}");
-                return new List<T>();
-            }
-        } 
-
-        private async Task LoadData(string page, int? zoneID, int? areaID, int? levelID)
-        {
-            try
-            {
-                switch (page)
-                {
-                    case "Zones":
-                        Title = "Zones";
-                        myListView.ItemsSource = await FetchDataAsync<LocationZone>("http://192.168.4.90:5000/api/zones");
-                        break;
-                    case "Areas":
-                        Title = "Areas";
-                        myListView.ItemsSource = await FetchDataAsync<LocationArea>($"http://192.168.4.90:5000/api/areas?Zone_id={zoneID}");
-                        break;
-                    case "Levels":
-                        Title = "Levels";
-                        myListView.ItemsSource = await FetchDataAsync<LocationLevel>($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
-                        break;
-                    case "Containers":
-                        Title = "Containers";
-                        myListView.ItemsSource = await FetchDataAsync<LocationContainer>($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
-                        break;
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Error loading data: {ex.Message}");
             }
         }
     }
