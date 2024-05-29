@@ -108,10 +108,7 @@ namespace TSmart.Views
         {
             DisplayAlert("Button Clicked", "Additional Button Clicked!", "OK");
         }
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        protected virtual new void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
         protected override async void OnAppearing()
         {
@@ -184,7 +181,7 @@ namespace TSmart.Views
                 Text = "REPRINT",
                 CornerRadius = 0,
                 FontSize = 20,
-                BackgroundColor = Color.FromHex("#FFFF0000"),
+                BackgroundColor = Color.FromArgb("#FFFF0000"),
                 FontAttributes = FontAttributes.Bold,
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center

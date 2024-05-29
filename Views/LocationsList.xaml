@@ -540,11 +540,11 @@
                 ItemsSource="{Binding Records}"
                 ItemTemplate="{StaticResource myTemplateSelector}"
                 HasUnevenRows="True"
-                
                 ItemSelected="OnItemSelected">
             </ListView>
 
             <!-- Label for server not found -->
+            
             <Label
                 Text="Server not found"
                 HorizontalOptions="Center"
@@ -553,14 +553,52 @@
                 FontSize="24"
                 TextColor="Red" />
 
-            <!-- Label for no records found -->
-            <Label
-                Text="No records found"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
+            <Grid
                 IsVisible="{Binding IsNoRecordsFound}"
-                FontSize="24"
-                TextColor="Black" />
+                RowDefinitions="2.5*,100,40,40,2*">
+                <Grid
+                    Grid.Row="1">
+                    <Image
+                        Source="green_background.png"
+                        Aspect="AspectFill"
+                        Margin="-10"
+                        HeightRequest="250"
+                        WidthRequest="250"
+                        Opacity="0.15"
+                        IsOpaque="True"
+                        HorizontalOptions="Center"
+                        VerticalOptions="EndAndExpand"/>
+                    <Image  
+                        Source="no_locations.png"
+                        Aspect="AspectFill"
+                        Opacity="1.00"
+                        HeightRequest="150"
+                        WidthRequest="150"
+                        HorizontalOptions="Center"
+                        VerticalOptions="EndAndExpand"/>
+                </Grid>
+                <Grid
+                    Grid.Row="2">
+                    <Label
+                        Text="NO LOCATION FOUND"
+                        HorizontalOptions="Center"
+                        VerticalOptions="CenterAndExpand"
+                        FontSize="24"
+                        FontFamily="Calibri"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+                </Grid>
+                <Grid
+                    Grid.Row="3">
+                    <Label
+                        Text="Maybe add some location?"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start"
+                        FontSize="15"
+                        FontFamily="Calibri"
+                        TextColor="White" />
+                </Grid>
+            </Grid>
         </Grid>
     </RefreshView>
 </ContentPage>

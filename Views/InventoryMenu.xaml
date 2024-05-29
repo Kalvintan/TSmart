@@ -6,134 +6,179 @@
     xmlns:pages="clr-namespace:TSmart.Views"
     x:Class="TSmart.Views.InventoryMenu">
 
-    <ScrollView
-        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    <ContentPage.BindingContext>
+        <local:ProductDetails />
+    </ContentPage.BindingContext>
+    
+    <ListView 
+        x:Name="SettingsListView" 
+        ItemsSource="{Binding Records}"
+        HasUnevenRows="True">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <ViewCell>
+                    <Grid 
+                        RowDefinitions="160"
+                        ColumnDefinitions="100,*,50">
+                        <Frame
+                            Grid.Column="0"
+                            CornerRadius="0"
+                            HasShadow="True"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="FillAndExpand">
+                            <VerticalStackLayout
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                                <Image  
+                                    Source="{Binding Image}"
+                                    Margin="0,20,0,0"
+                                    BackgroundColor="Transparent"
+                                    Aspect="AspectFit"
+                                    HorizontalOptions="CenterAndExpand"
+                                    VerticalOptions="CenterAndExpand"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Grid 
+                            Padding="10,0"
+                            Grid.Column="1"
+                            RowDefinitions="20,80,30">
+                            <Label 
+                                Grid.Row="0"
+                                Text="{Binding Company}"
+                                FontSize="Small" 
+                                TextColor="Gray"
+                                VerticalOptions="Start"/>
+                            <Label
+                                Grid.Row="1"
+                                Text="{Binding Product_Name}"
+                                FontAttributes="Bold"
+                                FontAutoScalingEnabled="True"
+                                FontSize="Medium" 
+                                TextColor="White"
+                                VerticalOptions="Start"/>
+                            <Grid 
+                                Grid.Row="2"
+                                ColumnDefinitions="10,10,30,20,*"
+                                VerticalOptions="Start">
+                                <Label
+                                    Grid.Column="0"
+                                    Text="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
+                                    FontSize="Small"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="White"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="CenterAndExpand"/>
+                                <Label
+                                    Grid.Column="1"
+                                    Text="X"
+                                    FontSize="Small"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="White"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="CenterAndExpand"/>
+                                <Label
+                                    Grid.Column="2"
+                                    Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
+                                    FontSize="Small"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="White"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="CenterAndExpand"/>
+                                <Label
+                                    Grid.Column="3"
+                                    Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
+                                    FontSize="Small"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="White"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="CenterAndExpand"/>
+                            </Grid>
+                        </Grid>
+                        <Grid
+                            Grid.Column="2">
+                            <Label 
+                                Text="&#xf105;" 
+                                FontFamily="FontAwesome" 
+                                FontSize="24" 
+                                VerticalOptions="Center" 
+                                HorizontalOptions="EndAndExpand"/>
+                        </Grid>
+                    </Grid>
+                </ViewCell>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
+
+    <!--<ScrollView
         HorizontalScrollBarVisibility="Never" 
         VerticalScrollBarVisibility="Never"
         HorizontalOptions="FillAndExpand"
-        VerticalOptions="FillAndExpand">
+        VerticalOptions="FillAndExpand">-->
 
-        <Grid
-            RowSpacing="10"
-            Padding="20">
+        <!-- CollectionView for ItemsSource -->
+        <!--<CollectionView
+            ItemsSource="{Binding Records}"
+            Margin="0,0,0,0"
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:ProductDetails">
+                    <Grid 
+                        ColumnSpacing="0" 
+                        Padding="20,0,20,0"
+                        RowDefinitions="*,*,2*"
+                        ColumnDefinitions="*">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnButtonTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Frame
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            CornerRadius="20"
+                            HasShadow="True"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="FillAndExpand"
+                            IsClippedToBounds="True">
+                            <Grid
+                                RowDefinitions="*"
+                                ColumnDefinitions="*,3*">
+                                <Label
+                                    x:Name="lbInventory"
+                                    Grid.Column="1"
+                                    Text="{Binding Product_Name}"
+                                    HorizontalTextAlignment="Center"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="Black"
+                                    HorizontalOptions="CenterAndExpand"
+                                    VerticalOptions="CenterAndExpand"/>
 
-            <!-- Define Row Heights -->
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <!-- For the label -->
-                <RowDefinition Height="150"/>
-                <!-- Fixed height for the first row of frames -->
-                <RowDefinition Height="150"/>
-                <!-- Fixed height for the first row of frames -->
-            </Grid.RowDefinitions>
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Text="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
+                                    HorizontalTextAlignment="Center"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    FontAutoScalingEnabled="True"
+                                    TextColor="Black"
+                                    HorizontalOptions="CenterAndExpand"
+                                    VerticalOptions="CenterAndExpand"/>
 
-            <!-- Label -->
-            <Label
-                x:Name="lbInventory"
-                Grid.Row="0"
-                Text="Inventory"
-                FontSize="40"
-                TextColor="Lavender"
-                HorizontalOptions="Start"
-                VerticalOptions="Start"/>
-
-            <!-- First Row of Frames -->
-            <Grid
-                Grid.Row="1"
-                ColumnSpacing="10">
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Frame 1 -->
-                <Frame
-                    Grid.Column="0"
-                    CornerRadius="20"
-                    HasShadow="True"
-                    HorizontalOptions="FillAndExpand">
-
-                    <Frame.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnButtonTapped"/>
-                    </Frame.GestureRecognizers>
-
-                    <VerticalStackLayout
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center">
-                        <Image
-                            Source="add.png"
-                            HeightRequest="70"
-                            WidthRequest="70"
-                            HorizontalOptions="Center"/>
-                        <Label
-                            Text="ADD"
-                            FontSize="20"
-                            TextColor="Black"
-                            HorizontalOptions="Center"
-                            Padding="0,12,0,0"/>
-                    </VerticalStackLayout>
-                </Frame>
-
-                <!-- Frame 2 -->
-                <Frame
-                    Grid.Column="1"
-                    CornerRadius="20"
-                    HasShadow="True"
-                    HorizontalOptions="FillAndExpand">
-                    <VerticalStackLayout
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center">
-                        <Image
-                            Source="expired.png"
-                            HeightRequest="70"
-                            WidthRequest="70"
-                            HorizontalOptions="Center"/>
-                        <Label
-                            Text="ADD"
-                            FontSize="20"
-                            TextColor="Black"
-                            HorizontalOptions="Center"
-                            Padding="0,12,0,0"/>
-                    </VerticalStackLayout>
-                </Frame>
-            </Grid>
-
-            <!-- First Row of Frames -->
-            <Grid
-                Grid.Row="2"
-                ColumnSpacing="10"> 
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Frame 1 -->
-                <Frame
-                    Grid.Column="0"
-                    CornerRadius="20"
-                    HasShadow="True"
-                    HorizontalOptions="FillAndExpand">
-
-                    <Frame.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnButtonTapped"/>
-                    </Frame.GestureRecognizers>
-
-                </Frame>
-
-                <!-- Frame 2 -->
-                <Frame
-                    Grid.Column="1"
-                    CornerRadius="20"
-                    HasShadow="True"
-                    HorizontalOptions="FillAndExpand">
-                                
-                </Frame>
-            </Grid>
-
-        </Grid>
-        
-    </ScrollView>
+                                <Image
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Source="{Binding Image}"
+                                    Margin="0,20,0,0"
+                                    BackgroundColor="Transparent"
+                                    Aspect="AspectFit"
+                                    HorizontalOptions="CenterAndExpand"
+                                    VerticalOptions="CenterAndExpand"/>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </ScrollView>-->
 </ContentPage>

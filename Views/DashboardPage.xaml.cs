@@ -13,7 +13,7 @@ namespace TSmart.Views
         private SemaphoreSlim _semaphoreSlim = new(1, 1);
 
         private bool _isBusy;
-        public bool IsBusy
+        public new bool IsBusy
         {
             get => _isBusy;
             set
