@@ -19,8 +19,9 @@ namespace TSmart.Views
             _ = zoneViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/product_search?Barcode={data}");
         }
 
-        private void OnButtonTapped(object sender, EventArgs e)
+        private void OnProductTapped(object sender, EventArgs e)
         {
+
         }
 
         private async void OnBackButtonClicked(object sender, EventArgs e)

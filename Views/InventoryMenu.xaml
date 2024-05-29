@@ -18,8 +18,11 @@
             <DataTemplate>
                 <ViewCell>
                     <Grid 
-                        RowDefinitions="160"
-                        ColumnDefinitions="100,*,50">
+                        RowDefinitions="130"
+                        ColumnDefinitions="100,*,30">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProductTapped"/>
+                        </Grid.GestureRecognizers>
                         <Frame
                             Grid.Column="0"
                             CornerRadius="0"
@@ -41,13 +44,13 @@
                         <Grid 
                             Padding="10,0"
                             Grid.Column="1"
-                            RowDefinitions="20,80,30">
+                            RowDefinitions="30,80,30">
                             <Label 
                                 Grid.Row="0"
                                 Text="{Binding Company}"
                                 FontSize="Small" 
                                 TextColor="Gray"
-                                VerticalOptions="Start"/>
+                                VerticalOptions="End"/>
                             <Label
                                 Grid.Row="1"
                                 Text="{Binding Product_Name}"
@@ -57,6 +60,7 @@
                                 TextColor="White"
                                 VerticalOptions="Start"/>
                             <Grid 
+                                Padding="0,-10"
                                 Grid.Row="2"
                                 ColumnDefinitions="10,10,30,20,*"
                                 VerticalOptions="Start">
@@ -67,23 +71,23 @@
                                     FontAutoScalingEnabled="True"
                                     TextColor="White"
                                     HorizontalOptions="Start"
-                                    VerticalOptions="CenterAndExpand"/>
+                                    VerticalOptions="Start"/>
                                 <Label
                                     Grid.Column="1"
                                     Text="X"
                                     FontSize="Small"
                                     FontAutoScalingEnabled="True"
                                     TextColor="White"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="CenterAndExpand"/>
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Start"/>
                                 <Label
                                     Grid.Column="2"
                                     Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
                                     FontSize="Small"
                                     FontAutoScalingEnabled="True"
                                     TextColor="White"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="CenterAndExpand"/>
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Start"/>
                                 <Label
                                     Grid.Column="3"
                                     Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
@@ -91,7 +95,7 @@
                                     FontAutoScalingEnabled="True"
                                     TextColor="White"
                                     HorizontalOptions="Start"
-                                    VerticalOptions="CenterAndExpand"/>
+                                    VerticalOptions="Start"/>
                             </Grid>
                         </Grid>
                         <Grid

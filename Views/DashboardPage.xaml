@@ -230,6 +230,29 @@
                                 HorizontalOptions="Center"/>
                         </VerticalStackLayout>
                     </Frame>
+
+                    <Frame
+                        Grid.Column="1"
+                        CornerRadius="20"
+                        HasShadow="True"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand">
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnScanXTapped"/>
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Label
+                                Text="SCANx"
+                                FontSize="20"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                Padding="0,12,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
                 </Grid>
             </Grid>
         </ScrollView>

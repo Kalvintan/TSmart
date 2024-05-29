@@ -38,9 +38,9 @@ namespace TSmart.Views
             });
         }
 
-        private void OnStartARClicked(object sender, EventArgs e)
+        private async void OnScanXTapped(object sender, EventArgs e)
         {
-            
+            await Navigation.PushAsync(new InventoryMenu("8801043150620"));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)
