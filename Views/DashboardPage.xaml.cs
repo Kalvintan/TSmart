@@ -33,14 +33,14 @@ namespace TSmart.Views
             {
                 MainThread.BeginInvokeOnMainThread(async () =>
                 {
-                    await Navigation.PushAsync(new InventoryMenu(message.Result));
+                    await Navigation.PushAsync(new ProductDetailsExtract(message.Result));
                 });
             });
         }
 
         private async void OnScanXTapped(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new InventoryMenu("8801043150620"));
+            await Navigation.PushAsync(new ProductDetailsExtract("8801043150620"));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)

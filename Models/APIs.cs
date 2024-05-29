@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 
 namespace TSmart.Models
 {
-    public class LocationsView<T> : INotifyPropertyChanged
+    public class APIs<T> : INotifyPropertyChanged
     {
         private readonly HttpClient _httpClient;
         private readonly string _username;
@@ -20,7 +20,7 @@ namespace TSmart.Models
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public LocationsView(HttpClient httpClient, string username, string password)
+        public APIs(HttpClient httpClient, string username, string password)
         {
             _httpClient = httpClient;
             _username = username;

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TSmart.Views.ProductDetailsInput">
+
+    <StackLayout Padding="20">
+
+        <!-- Image Selector -->
+        <Label Text="Image" />
+        <Button 
+            Text="Select Image" 
+            Clicked="OnSelectImageClicked" />
+
+        <!-- Name Input -->
+        <Label Text="Name" />
+        <Entry x:Name="NameEntry" />
+
+        <!-- Categories ComboBox -->
+        <Label Text="Categories" />
+        <Picker x:Name="CategoryPicker" SelectedIndexChanged="OnCategorySelected" />
+
+        <!-- Items Per Pack -->
+        <Label Text="Items Per Pack" />
+        <Entry x:Name="ItemsPerPackEntry" Keyboard="Numeric" />
+
+        <!-- Individual Weight/Volume -->
+        <Label Text="Individual Weight/Volume Number" />
+        <Entry x:Name="IndividualWeightVolumeNumberEntry" Keyboard="Numeric" />
+
+        <Label Text="Individual Weight/Volume Unit" />
+        <Picker x:Name="WeightVolumeUnitPicker" SelectedIndexChanged="OnWeightVolumeUnitSelected" />
+
+        <!-- Brand Input with ComboBox -->
+        <Label Text="Brand" />
+        <Picker x:Name="BrandPicker" SelectedIndexChanged="OnBrandPickerSelectedIndexChanged" />
+        <Entry x:Name="BrandEntry" Placeholder="Enter new brand" IsVisible="False" Completed="OnBrandEntryCompleted" />
+
+        <!-- Purchase From ComboBox -->
+        <Label Text="Purchase From" />
+        <Picker x:Name="PurchaseFromPicker" />
+
+        <!-- Purchase Date -->
+        <Label Text="Purchase Date" />
+        <DatePicker x:Name="PurchaseDatePicker" Date="{Binding CurrentDate}" />
+
+        <!-- Expired Date -->
+        <Label Text="Expired Date" />
+        <DatePicker x:Name="ExpiredDatePicker" />
+
+        <!-- Price Per Unit -->
+        <Label Text="Price Per Unit" />
+        <Entry x:Name="PricePerUnitEntry" Keyboard="Numeric" />
+
+        <!-- Save Button -->
+        <Button Text="Save" Clicked="OnSaveButtonClicked" />
+    </StackLayout>
+</ContentPage>

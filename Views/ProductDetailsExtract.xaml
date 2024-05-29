@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TSmart.Models"
     xmlns:pages="clr-namespace:TSmart.Views"
-    x:Class="TSmart.Views.InventoryMenu">
+    x:Class="TSmart.Views.ProductDetailsExtract">
 
     <ContentPage.BindingContext>
         <local:ProductDetails />
@@ -12,6 +12,7 @@
     
     <ListView 
         x:Name="SettingsListView" 
+        ItemSelected="OnProductTapped" 
         ItemsSource="{Binding Records}"
         HasUnevenRows="True">
         <ListView.ItemTemplate>
@@ -20,9 +21,6 @@
                     <Grid 
                         RowDefinitions="130"
                         ColumnDefinitions="100,*,30">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnProductTapped"/>
-                        </Grid.GestureRecognizers>
                         <Frame
                             Grid.Column="0"
                             CornerRadius="0"

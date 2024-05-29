@@ -20,25 +20,25 @@ namespace TSmart.Views
             {
                 case "Zones":
                     Title = "Zones";
-                    var zoneViewModel = new LocationsView<LocationZone>(httpClient, username, password);
+                    var zoneViewModel = new APIs<LocationZone>(httpClient, username, password);
                     BindingContext = zoneViewModel;
                     _ = zoneViewModel.LoadDataAsync("http://192.168.4.90:5000/api/zones");
                     break;
                 case "Areas":
                     Title = "Areas";
-                    var areaViewModel = new LocationsView<LocationArea>(httpClient, username, password);
+                    var areaViewModel = new APIs<LocationArea>(httpClient, username, password);
                     BindingContext = areaViewModel;
                     _ = areaViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/areas?Zone_id={zoneID}");
                     break;
                 case "Levels":
                     Title = "Levels";
-                    var levelViewModel = new LocationsView<LocationLevel>(httpClient, username, password);
+                    var levelViewModel = new APIs<LocationLevel>(httpClient, username, password);
                     BindingContext = levelViewModel;
                     _ = levelViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
                     break;
                 case "Containers":
                     Title = "Containers";
-                    var containerViewModel = new LocationsView<LocationContainer>(httpClient, username, password);
+                    var containerViewModel = new APIs<LocationContainer>(httpClient, username, password);
                     BindingContext = containerViewModel;
                     _ = containerViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                     break;

@@ -100,4 +100,19 @@
 		<PackageReference Include="Zebra.Printer.SDK" Version="3.0.3271" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<Compile Update="Views\ProductDetailsInput.xaml.cs">
+		  <DependentUpon>ProductDetailsInput.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\ProductDetailsExtract.xaml.cs">
+			<DependentUpon>ProductDetailsExtract.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\ProductDetailsInput.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>
