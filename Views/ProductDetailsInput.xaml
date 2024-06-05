@@ -2,57 +2,267 @@
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="TSmart.Views.ProductDetailsInput">
+    xmlns:dxe="clr-namespace:DevExpress.Maui.Editors;assembly=DevExpress.Maui.Editors"
+    xmlns:dxco="clr-namespace:DevExpress.Maui.Controls;assembly=DevExpress.Maui.Controls"
+    x:Class="TSmart.Views.ProductDetailsInput"
+    xmlns:local="clr-namespace:TSmart.ViewModels">
 
-    <StackLayout Padding="20">
+    <ContentPage.BindingContext>
+        <local:ProductDetailsViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <StackLayout Padding="20">
 
-        <!-- Image Selector -->
-        <Label Text="Image" />
-        <Button 
-            Text="Select Image" 
-            Clicked="OnSelectImageClicked" />
+            <Grid
+                ColumnDefinitions="*,2*">
 
-        <!-- Name Input -->
-        <Label Text="Name" />
-        <Entry x:Name="NameEntry" />
+                <!-- Image Selector -->
+                <Image 
+                    Margin="0,0,0,0"
+                    Grid.Column="0"
+                    x:Name="imgProduct" 
+                    Aspect="AspectFit"
+                    HeightRequest="130"
+                    WidthRequest="130"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="CenterAndExpand">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer 
+                            Tapped="OnSelectImageClicked" />
+                    </Image.GestureRecognizers>
+                </Image>
 
-        <!-- Categories ComboBox -->
-        <Label Text="Categories" />
-        <Picker x:Name="CategoryPicker" SelectedIndexChanged="OnCategorySelected" />
+                <Grid
+                    Grid.Column="1"
+                    RowDefinitions="*,*,*">
 
-        <!-- Items Per Pack -->
-        <Label Text="Items Per Pack" />
-        <Entry x:Name="ItemsPerPackEntry" Keyboard="Numeric" />
+                    <!-- Brand Input with ComboBox -->
+                    <dxe:ComboBoxEdit
+                        ItemsSource="{Binding Brands}"
+                        DisplayMember="Brand_name"
+                        ValueMember="Brand_id"
+                        Grid.Row="0"
+                        Margin="0,10,0,0"
+                        x:Name="BrandPicker"
+                        LabelText="BRAND"
+                        BoxMode = "Filled"
+                        IsLabelFloating="True"
+                        IsFilterEnabled="True"
+                        FilterCondition="StartsWith"
+                        FilterComparisonType="CurrentCultureIgnoreCase"/>
 
-        <!-- Individual Weight/Volume -->
-        <Label Text="Individual Weight/Volume Number" />
-        <Entry x:Name="IndividualWeightVolumeNumberEntry" Keyboard="Numeric" />
+                    <!-- Categories ComboBox -->
+                    <dxe:ComboBoxEdit
+                        ItemsSource="{Binding Categories}"
+                        DisplayMember="Category_name"
+                        ValueMember="Category_id"
+                        Grid.Row="1"
+                        Margin="0,10,0,0"
+                        x:Name="CategoryPicker"
+                        LabelText="CATEGORIES"
+                        BoxMode = "Filled"
+                        IsLabelFloating="True"
+                        IsFilterEnabled="True"
+                        FilterCondition="StartsWith"
+                        FilterComparisonType="CurrentCultureIgnoreCase"/>
 
-        <Label Text="Individual Weight/Volume Unit" />
-        <Picker x:Name="WeightVolumeUnitPicker" SelectedIndexChanged="OnWeightVolumeUnitSelected" />
+                    <!-- Purchase From ComboBox -->
+                    <dxe:ComboBoxEdit
+                        ItemsSource="{Binding Vendors}"
+                        DisplayMember="Vendor_name"
+                        ValueMember="Vendor_id"
+                        Grid.Row="2"
+                        Margin="0,10,0,0"
+                        x:Name="VendorPicker"
+                        LabelText="VENDOR"
+                        BoxMode = "Filled"
+                        IsFilterEnabled="True"
+                        IsLabelFloating="True"
+                        FilterCondition="StartsWith"
+                        FilterComparisonType="CurrentCultureIgnoreCase"/>
+                </Grid>
+            </Grid>
+            <!-- Name Input -->
+            <dxe:TextEdit
+                Margin="0,10,0,0"
+                Grid.Row="0"
+                x:Name="txProductName"
+                IsLabelFloating="True"
+                BoxMode = "Filled"
+                LabelText="{Binding ProductName}"
+                PlaceholderText="Enter Product Name"
+                ClearIconVisibility="Auto"/>
 
-        <!-- Brand Input with ComboBox -->
-        <Label Text="Brand" />
-        <Picker x:Name="BrandPicker" SelectedIndexChanged="OnBrandPickerSelectedIndexChanged" />
-        <Entry x:Name="BrandEntry" Placeholder="Enter new brand" IsVisible="False" Completed="OnBrandEntryCompleted" />
+            <Grid
+                Margin="0,10,0,0"
+                ColumnDefinitions="1.3*,1.9*,1.5*">
+                <!-- Per Pack -->
+                <dxe:NumericEdit
+                    Margin="0,0,8,0"
+                    Grid.Column="0"
+                    x:Name="PerPackEntry"
+                    IsLabelFloating="True"
+                    BoxMode = "Filled"
+                    LabelText="PER PACK"
+                    Value="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
+                    MaxDecimalDigitCount="0"
+                    Focused="textEdit_Focused"/>
 
-        <!-- Purchase From ComboBox -->
-        <Label Text="Purchase From" />
-        <Picker x:Name="PurchaseFromPicker" />
+                <!-- Individual Weight/Volume -->
+                <dxe:NumericEdit
+                    Margin="0,0,8,0"
+                    Grid.Column="1"
+                    x:Name="IndividualWeightVolumeNumberEntry"
+                    IsLabelFloating="True"
+                    BoxMode = "Filled"
+                    LabelText="WEIGHT/VOLUME"
+                    Value="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
+                    MaxDecimalDigitCount="2"
+                    Focused="textEdit_Focused"/>
 
-        <!-- Purchase Date -->
-        <Label Text="Purchase Date" />
-        <DatePicker x:Name="PurchaseDatePicker" Date="{Binding CurrentDate}" />
+                <dxe:ComboBoxEdit
+                    ItemsSource="{Binding Units}"
+                    DisplayMember="Unit_symbol"
+                    ValueMember="Unit_id"
+                    Grid.Column="2"
+                    x:Name="WeightVolumeUnitPicker"
+                    BoxMode = "Filled"
+                    LabelText="UNIT"
+                    IsLabelFloating="True"
+                    SelectedValue="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
+                    />   
 
-        <!-- Expired Date -->
-        <Label Text="Expired Date" />
-        <DatePicker x:Name="ExpiredDatePicker" />
+            </Grid>
 
-        <!-- Price Per Unit -->
-        <Label Text="Price Per Unit" />
-        <Entry x:Name="PricePerUnitEntry" Keyboard="Numeric" />
+            <!-- Price Per Unit -->
+            <dxe:NumericEdit
+                Margin="0,10,0,0"
+                x:Name="PricePerUnitEntry"
+                IsLabelFloating="True"
+                BoxMode = "Filled"
+                LabelText="PRICE"
+                Value="1" 
+                MaxDecimalDigitCount="2"
+                Focused="textEdit_Focused"/>
 
-        <!-- Save Button -->
-        <Button Text="Save" Clicked="OnSaveButtonClicked" />
-    </StackLayout>
+            <Grid
+                Margin="0,10,0,0"
+                ColumnDefinitions="*,*">
+
+                <dxe:DateEdit
+                    Grid.Column="0"
+                    x:Name="PurchaseDateEdit"
+                    Date="{Binding PurchaseDate}"
+                    Margin="0,0,4,0"
+                    LabelText="PURCHASE"
+                    BoxMode = "Filled"
+                    IsLabelFloating="True"
+                    TextHorizontalAlignment="End"
+                    IsDateIconVisible="False"
+                    ClearIconVisibility="Auto"
+                    DisplayFormat="d"/>
+                <dxe:DateEdit
+                    Margin="4,0,0,0"
+                    x:Name="ExpiredDateEdit"
+                    Date="{Binding ExpiredDate}"
+                    CornerRadius="0,0,0,0"
+                    Grid.Column="1"
+                    LabelText="EXPIRED"
+                    BoxMode = "Filled"
+                    IsLabelFloating="True"
+                    TextHorizontalAlignment="End"
+                    IsDateIconVisible="False"
+                    ClearIconVisibility="Auto"
+                    DisplayFormat="d"/>
+            </Grid>
+            <Grid
+                Margin="0,20,0,0"
+                ColumnDefinitions="*,*,*">
+
+                <!-- Minus Button -->
+                <Border
+                    Grid.Column="0"
+                    HeightRequest="60"
+                    Stroke="Transparent"
+                    BackgroundColor="DarkRed" 
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 5,0,5,0">
+                    <dxco:SimpleButton  
+                        Grid.Column="0"
+                        Text="-" 
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        FontFamily="Calibri"
+                        BackgroundColor="Transparent"          
+                        TextColor="White" 
+                        Clicked="BtnOnMinusClicked"
+                        VerticalOptions="Fill"
+                        HorizontalOptions="Fill"
+                        HeightRequest="60"
+                        CornerRadius="5"/>
+                </Border>
+
+                <!-- Text Field -->
+                <Border
+                    Grid.Column="1"
+                    HeightRequest="60"
+                    BackgroundColor="Transparent"
+                    HorizontalOptions="CenterAndExpand"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,0,0">
+
+                    <dxe:NumericEdit 
+                        x:Name="txStockAvailable"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="CenterAndExpand"
+                        TextFontSize="30"
+                        TextFontAttributes="Bold"
+                        TextFontFamily="Calibri"
+                        BoxMode="Filled"
+                        Value="1" 
+                        MaxDecimalDigitCount="0"/> 
+                </Border>
+
+                <!-- Plus Button -->
+                <Border
+                    Grid.Column="2"
+                    HeightRequest="60"
+                    BackgroundColor="DarkGreen" 
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,5,0,5">
+                    <dxco:SimpleButton
+                        Grid.Column="2"
+                        Text="+" 
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        FontFamily="Calibri"
+                        BackgroundColor="Transparent"          
+                        TextColor="White" 
+                        Clicked="BtnOnPlusClicked"
+                        VerticalOptions="Fill"
+                        HorizontalOptions="Fill"
+                        HeightRequest="60"
+                        CornerRadius="5"/>
+                </Border>
+            </Grid>
+
+            <!-- Save Button -->
+            <dxco:SimpleButton 
+                Margin="0,20,0,0"
+                x:Name="SaveButton" 
+                Text = "SAVE"
+                FontSize="30"
+                FontFamily="Calibri"
+                FontAttributes="Bold"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                CornerMode = "Round"  
+                MinimumHeightRequest="60"
+                CornerRadius="5"
+                Command="{Binding SaveCommand}"/>
+
+        </StackLayout>
+    </ScrollView>
 </ContentPage>

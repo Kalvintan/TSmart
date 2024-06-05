@@ -19,7 +19,7 @@ namespace TSmart.Views
             Title = "Product Details";
             var zoneViewModel = new APIs<ProductDetails>(httpClient, username, password);
             BindingContext = zoneViewModel;
-            _ = zoneViewModel.LoadDataAsync($"http://192.168.4.90:5000/api/product_search?Barcode={data}");
+            _ = zoneViewModel.LoadDataAsync($"http://192.168.4.90:11001/api/product_search?Barcode={data}");
         }
 
         private async void OnProductTapped(object sender, SelectedItemChangedEventArgs e)
@@ -35,6 +35,12 @@ namespace TSmart.Views
                 }
             }
         }
+
+        //protected override void OnNavigatedTo(NavigationEventArgs e)
+        //{
+        //    // Reattach the event handler
+        //    SettingsListView.ItemSelected += OnProductTapped;
+        //}
 
         private async void OnBackButtonClicked(object sender, EventArgs e)
         {

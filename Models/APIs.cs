@@ -12,12 +12,10 @@ namespace TSmart.Models
         private readonly HttpClient _httpClient;
         private readonly string _username;
         private readonly string _password;
-
         private bool isListViewVisible;
         private bool isServerNotFound;
         private bool isNoRecordsFound;
         private List<T> records;
-
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public APIs(HttpClient httpClient, string username, string password)
@@ -86,11 +84,6 @@ namespace TSmart.Models
             }
         }
 
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
         public async Task LoadDataAsync(string url)
         {
             try
@@ -106,7 +99,7 @@ namespace TSmart.Models
                 }
                 else
                 {
-                    fetchedRecords = await FetchDataAsync<T>(url);
+                    fetchedRecords = await FetchDataAsync(url);
 
                     Records = fetchedRecords;
 
@@ -132,7 +125,7 @@ namespace TSmart.Models
             }
         }
 
-        private async Task<List<T>> FetchDataAsync<T>(string url)
+        private async Task<List<T>> FetchDataAsync(string url)
         {
             try
             {
@@ -151,6 +144,11 @@ namespace TSmart.Models
                 Debug.WriteLine($"General Error: {ex.Message}");
                 return [];
             }
+        }
+
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

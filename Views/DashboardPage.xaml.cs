@@ -29,6 +29,7 @@ namespace TSmart.Views
 
             BindingContext = this;
 
+#pragma warning disable CA1416
             WeakReferenceMessenger.Default.Register<OpenInventoryMenuMessage>(this, (recipient, message) =>
             {
                 MainThread.BeginInvokeOnMainThread(async () =>
@@ -36,11 +37,31 @@ namespace TSmart.Views
                     await Navigation.PushAsync(new ProductDetailsExtract(message.Result));
                 });
             });
+#pragma warning restore CA1416
         }
 
         private async void OnScanXTapped(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new ProductDetailsExtract("8801043150620"));
+            ProductDetails test = new()
+            {
+                Company = "Test Company",
+                Product_Name = "Test Product",
+                PurchaseDate = DateTime.Now,
+                ExpiredDate = DateTime.Now.AddMonths(6),
+                ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+                {
+                    Details = "Test Details",
+                    ItemsPerPack = 1,
+                    IndividualWeightVolumeNumber = 1,
+                    IndividualWeightVolumeUnit = "kg",
+                    TotalWeightVolumeNumber = "1",
+                    TotalWeightVolumeUnit = "kg"
+                },
+                Image = "test.png"
+            };
+
+            await Navigation.PushAsync(new ProductDetailsInput(test));
+            //await Navigation.PushAsync(new ProductDetailsExtract("8801043150620"));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)
@@ -102,7 +123,7 @@ namespace TSmart.Views
             }
         }
 
-        private async void OnTestTapped(object sender, EventArgs e)
+        private static void OnTestTapped(object sender, EventArgs e)
         {
             var printParameters = new PrintLabels.PrintLabelParameters
             {
