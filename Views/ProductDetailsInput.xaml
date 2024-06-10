@@ -8,7 +8,7 @@
     xmlns:local="clr-namespace:TSmart.ViewModels">
 
     <ContentPage.BindingContext>
-        <local:ProductDetailsViewModel />
+        <local:ProductDetails />
     </ContentPage.BindingContext>
     
     <ScrollView>
@@ -107,7 +107,7 @@
                     LabelText="PER PACK"
                     Value="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
                     MaxDecimalDigitCount="0"
-                    Focused="textEdit_Focused"/>
+                    Focused="TextEdit_Focused"/>
 
                 <!-- Individual Weight/Volume -->
                 <dxe:NumericEdit
@@ -119,7 +119,7 @@
                     LabelText="WEIGHT/VOLUME"
                     Value="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
                     MaxDecimalDigitCount="2"
-                    Focused="textEdit_Focused"/>
+                    Focused="TextEdit_Focused"/>
 
                 <dxe:ComboBoxEdit
                     ItemsSource="{Binding Units}"
@@ -144,7 +144,7 @@
                 LabelText="PRICE"
                 Value="1" 
                 MaxDecimalDigitCount="2"
-                Focused="textEdit_Focused"/>
+                Focused="TextEdit_Focused"/>
 
             <Grid
                 Margin="0,10,0,0"

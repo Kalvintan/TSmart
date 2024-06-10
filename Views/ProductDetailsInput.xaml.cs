@@ -6,42 +6,28 @@ namespace TSmart.Views
 {
     public partial class ProductDetailsInput : ContentPage
     {
-        private readonly APIs<ProductBrands> _brandApi;
-        private readonly APIs<ProductCategories> _categoryApi;
-        private readonly APIs<ProductVendors> _vendorApi;
-        private readonly APIs<ProductUnits> _unitApi;
-
-        private static readonly HttpClient httpClient = new();
-        private readonly string username = "your_username";
-        private readonly string password = "your_password";
-
         public DateTime CurrentDate { get; } = DateTime.Today;
 
-        public ProductDetailsInput(ProductDetails selectedProduct)
+        public ProductDetailsInput(Models.ProductDetails selectedProduct)
         {
             InitializeComponent();
 
             Title = "Product Details";
 
-            var viewModel = new ProductDetailsViewModel
+            var viewModel = new ViewModels.ProductDetails
             {
                 ProductName = selectedProduct.Product_Name,
                 Image = selectedProduct.Image,
                 ProductWeightVolumeDetails = selectedProduct.ProductWeightVolumeDetails,
-                PurchaseDate = selectedProduct.PurchaseDate ?? DateTime.Today, // Default to today if null
-                ExpiredDate = selectedProduct.ExpiredDate ?? DateTime.Today.AddDays(1) // Default to tomorrow if null
+                PurchaseDate = selectedProduct.PurchaseDate ?? CurrentDate, // Default to today if null
+                ExpiredDate = selectedProduct.ExpiredDate ?? CurrentDate.AddDays(1) // Default to tomorrow if null
             };
 
-            _brandApi = new APIs<ProductBrands>(httpClient, username, password);
-            _categoryApi = new APIs<ProductCategories>(httpClient, username, password);
-            _vendorApi = new APIs<ProductVendors>(httpClient, username, password);
-            _unitApi = new APIs<ProductUnits>(httpClient, username, password);
-
-            _ = viewModel.LoadDataAsync(_brandApi, _categoryApi, _vendorApi, _unitApi);
+            _ = viewModel.LoadDataAsync();
             BindingContext = viewModel;
         }
 
-        private void textEdit_Focused(object sender, FocusEventArgs e)
+        private void TextEdit_Focused(object sender, FocusEventArgs e)
         {
             if (sender is TextEdit textEdit)
             {

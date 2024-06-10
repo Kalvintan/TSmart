@@ -1,33 +1,34 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using TSmart.Models;
 
 namespace TSmart.ViewModels
 {
-    public class ProductDetailsViewModel : INotifyPropertyChanged
+    public class ProductDetails : INotifyPropertyChanged
     {
         private DateTime? purchaseDate;
         private DateTime? expiredDate;
-        private string errorMessage;
-        private string productName;
-        private string image;
-        private ProductWeightVolumeDetails productWeightVolumeDetails;
+        private string? errorMessage;
+        private string? productName;
+        private string? image;
+        private ProductWeightVolumeDetails? productWeightVolumeDetails;
 
         private List<ProductBrands> _brands;
         private List<ProductCategories> _categories;
         private List<ProductVendors> _vendors;
         private List<ProductUnits> _units;
 
-        public ProductDetailsViewModel()
+        public ProductDetails()
         {
             PurchaseDate = DateTime.Today;
             ExpiredDate = DateTime.Today.AddDays(1);
             SaveCommand = new Command(OnSave);
         }
 
-        public string ProductName
+        public string? ProductName
         {
             get => productName;
             set
@@ -40,7 +41,7 @@ namespace TSmart.ViewModels
             }
         }
 
-        public string Image
+        public string? Image
         {
             get => image;
             set
@@ -53,7 +54,7 @@ namespace TSmart.ViewModels
             }
         }
 
-        public ProductWeightVolumeDetails ProductWeightVolumeDetails
+        public ProductWeightVolumeDetails? ProductWeightVolumeDetails
         {
             get => productWeightVolumeDetails;
             set
@@ -132,7 +133,7 @@ namespace TSmart.ViewModels
             }
         }
 
-        public string ErrorMessage
+        public string? ErrorMessage
         {
             get => errorMessage;
             set
@@ -184,17 +185,25 @@ namespace TSmart.ViewModels
             // Save logic here
         }
 
-        public async Task LoadDataAsync(APIs<ProductBrands> brandApi, APIs<ProductCategories> categoryApi, APIs<ProductVendors> vendorApi, APIs<ProductUnits> unitApi)
+        public async Task LoadDataAsync()
         {
-            await brandApi.LoadDataAsync("http://192.168.4.90:11000/api/brands");
-            await categoryApi.LoadDataAsync("http://192.168.4.90:11000/api/categories");
-            await vendorApi.LoadDataAsync("http://192.168.4.90:11000/api/vendors");
-            await unitApi.LoadDataAsync("http://192.168.4.90:11000/api/units");
+            string host = "http://192.168.4.90";
+            string port = "11000";
 
-            Brands = new List<ProductBrands>(brandApi.Records);
-            Categories = new List<ProductCategories>(categoryApi.Records);
-            Vendors = new List<ProductVendors>(vendorApi.Records);
-            Units = new List<ProductUnits>(unitApi.Records);
+            var _brandApi = new APIs<ProductBrands>();
+            var _categoryApi = new APIs<ProductCategories>();
+            var _vendorApi = new APIs<ProductVendors>();
+            var _unitApi = new APIs<ProductUnits>();
+
+            await _brandApi.LoadDataAsync($"{host}:{port}/api/brands");
+            await _categoryApi.LoadDataAsync($"{host}:{port}/api/categories");
+            await _vendorApi.LoadDataAsync($"{host}:{port}/api/vendors");
+            await _unitApi.LoadDataAsync($"{host}:{port}/api/units");
+
+            Brands = new List<ProductBrands>(_brandApi.Records);
+            Categories = new List<ProductCategories>(_categoryApi.Records);
+            Vendors = new List<ProductVendors>(_vendorApi.Records);
+            Units = new List<ProductUnits>(_unitApi.Records);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

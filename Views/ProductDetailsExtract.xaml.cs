@@ -6,20 +6,20 @@ namespace TSmart.Views
 {
     public partial class ProductDetailsExtract : ContentPage
     {
-        private static readonly HttpClient httpClient = new();
-        private readonly string username = "your_username";
-        private readonly string password = "your_password";
-
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
 
         public ProductDetailsExtract(string data)
         {
             InitializeComponent();
 
+            string host = "http://192.168.4.90";
+            string port = "11001";
+
+            var viewModel = new APIs<ProductDetails>();
+            _ = viewModel.LoadDataAsync($"{host}:{port}/api/product_search?Barcode={data}");
+
             Title = "Product Details";
-            var zoneViewModel = new APIs<ProductDetails>(httpClient, username, password);
-            BindingContext = zoneViewModel;
-            _ = zoneViewModel.LoadDataAsync($"http://192.168.4.90:11001/api/product_search?Barcode={data}");
+            BindingContext = viewModel; 
         }
 
         private async void OnProductTapped(object sender, SelectedItemChangedEventArgs e)
@@ -36,13 +36,7 @@ namespace TSmart.Views
             }
         }
 
-        //protected override void OnNavigatedTo(NavigationEventArgs e)
-        //{
-        //    // Reattach the event handler
-        //    SettingsListView.ItemSelected += OnProductTapped;
-        //}
-
-        private async void OnBackButtonClicked(object sender, EventArgs e)
+        private async Task OnBackButtonClicked(object sender, EventArgs e)
         {
             Debug.WriteLine(">>>>>>>>>>> In OnBackButtonPressed <<<<<<<<<<<<");
             await Navigation.PopAsync();

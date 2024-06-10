@@ -9,7 +9,6 @@ namespace TSmart.Models
 {
     public class APIs<T> : INotifyPropertyChanged
     {
-        private readonly HttpClient _httpClient;
         private readonly string _username;
         private readonly string _password;
         private bool isListViewVisible;
@@ -17,12 +16,12 @@ namespace TSmart.Models
         private bool isNoRecordsFound;
         private List<T> records;
         public event PropertyChangedEventHandler? PropertyChanged;
+        private readonly HttpClient _httpClient = new();
 
-        public APIs(HttpClient httpClient, string username, string password)
+        public APIs()
         {
-            _httpClient = httpClient;
-            _username = username;
-            _password = password;
+            _username = "your_username"; ;
+            _password = "your_password";
             SetBasicAuth();
         }
 

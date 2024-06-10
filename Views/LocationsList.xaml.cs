@@ -6,41 +6,40 @@ namespace TSmart.Views
 {
     public partial class LocationsList : ContentPage
     {
-        private static readonly HttpClient httpClient = new();
-        private readonly string username = "your_username";
-        private readonly string password = "your_password";
-
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
 
         public LocationsList(string page, int? zoneID, int? areaID, int? levelID)
         {
             InitializeComponent();
 
+            string host = "http://192.168.4.90";
+            string port = "11000";
+
             switch (page)
             {
                 case "Zones":
+                    var zoneViewModel = new APIs<LocationZone>();
+                    _ = zoneViewModel.LoadDataAsync($"{host}:{port}/api/zones");
                     Title = "Zones";
-                    var zoneViewModel = new APIs<LocationZone>(httpClient, username, password);
                     BindingContext = zoneViewModel;
-                    _ = zoneViewModel.LoadDataAsync("http://192.168.4.90:11000/api/zones");
                     break;
                 case "Areas":
+                    var areaViewModel = new APIs<LocationArea>();
+                    _ = areaViewModel.LoadDataAsync($"{host}:{port}/api/areas?Zone_id={zoneID}");
                     Title = "Areas";
-                    var areaViewModel = new APIs<LocationArea>(httpClient, username, password);
                     BindingContext = areaViewModel;
-                    _ = areaViewModel.LoadDataAsync($"http://192.168.4.90:11000/api/areas?Zone_id={zoneID}");
                     break;
-                case "Levels":
+                case "Levels":     
+                    var levelViewModel = new APIs<LocationLevel>();
+                    _ = levelViewModel.LoadDataAsync($"{host}:{port}/api/levels?Zone_id={zoneID}&Area_id={areaID}");
                     Title = "Levels";
-                    var levelViewModel = new APIs<LocationLevel>(httpClient, username, password);
                     BindingContext = levelViewModel;
-                    _ = levelViewModel.LoadDataAsync($"http://192.168.4.90:11000/api/levels?Zone_id={zoneID}&Area_id={areaID}");
                     break;
                 case "Containers":
+                    var containerViewModel = new APIs<LocationContainer>();
+                    _ = containerViewModel.LoadDataAsync($"{host}:{port}/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                     Title = "Containers";
-                    var containerViewModel = new APIs<LocationContainer>(httpClient, username, password);
                     BindingContext = containerViewModel;
-                    _ = containerViewModel.LoadDataAsync($"http://192.168.4.90:11000/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                     break;
             }
         }
