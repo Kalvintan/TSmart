@@ -1,25 +1,31 @@
 ﻿using System.Diagnostics;
 using System.Threading;
 using TSmart.Models;
+using CommunityToolkit.Mvvm.Messaging;
 
 namespace TSmart.Views
 {
     public partial class ProductDetailsExtract : ContentPage
     {
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
+        private CancellationTokenSource _cancellationTokenSource;
 
         public ProductDetailsExtract(string data)
         {
             InitializeComponent();
-
-            string host = "http://192.168.4.90";
-            string port = "11001";
+            Title = "Product Details";
 
             var viewModel = new APIs<ProductDetails>();
-            _ = viewModel.LoadDataAsync($"{host}:{port}/api/product_search?Barcode={data}");
+            _ = viewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port02}/api/product_search?Barcode={data}");
+            BindingContext = viewModel;
 
-            Title = "Product Details";
-            BindingContext = viewModel; 
+            StartCountdownTimer();
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            WeakReferenceMessenger.Default.Send(new UnregisterMessage());
         }
 
         private async void OnProductTapped(object sender, SelectedItemChangedEventArgs e)
@@ -36,10 +42,33 @@ namespace TSmart.Views
             }
         }
 
-        private async Task OnBackButtonClicked(object sender, EventArgs e)
+        private void StartCountdownTimer()
         {
-            Debug.WriteLine(">>>>>>>>>>> In OnBackButtonPressed <<<<<<<<<<<<");
-            await Navigation.PopAsync();
+            _cancellationTokenSource = new CancellationTokenSource();
+            var token = _cancellationTokenSource.Token;
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(10), token);
+                    if (!token.IsCancellationRequested)
+                    {
+                        // Navigate back if the countdown completes without cancellation
+                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                    }
+                }
+                catch (TaskCanceledException)
+                {
+                    // Handle the task cancellation if needed
+                }
+            }, token);
+        }
+
+        private void ResetCountdownTimer()
+        {
+            _cancellationTokenSource?.Cancel();
+            StartCountdownTimer();
         }
     }
 

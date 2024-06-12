@@ -12,32 +12,39 @@ namespace TSmart.Views
         private bool _isButtonClicked = false;
         private SemaphoreSlim _semaphoreSlim = new(1, 1);
 
-        private bool _isBusy;
-        public new bool IsBusy
-        {
-            get => _isBusy;
-            set
-            {
-                _isBusy = value;
-                OnPropertyChanged(nameof(IsBusy));
-            }
-        }
-
         public DashboardPage()
         {
             InitializeComponent();
-
             BindingContext = this;
+        }
 
-#pragma warning disable CA1416
-            WeakReferenceMessenger.Default.Register<OpenInventoryMenuMessage>(this, (recipient, message) =>
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+
+            // Register the messenger when the DashboardPage appears
+            WeakReferenceMessenger.Default.Register<OpenInventoryMenuMessage>(this, OnOpenInventoryMenuMessageReceived);
+            WeakReferenceMessenger.Default.Register<UnregisterMessage>(this, (recipient, message) =>
             {
-                MainThread.BeginInvokeOnMainThread(async () =>
-                {
-                    await Navigation.PushAsync(new ProductDetailsExtract(message.Result));
-                });
+                WeakReferenceMessenger.Default.Unregister<OpenInventoryMenuMessage>(this);
             });
-#pragma warning restore CA1416
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+
+            // Optionally, unregister the messenger when the DashboardPage disappears
+            WeakReferenceMessenger.Default.Unregister<OpenInventoryMenuMessage>(this);
+            WeakReferenceMessenger.Default.Unregister<UnregisterMessage>(this);
+        }
+
+        private void OnOpenInventoryMenuMessageReceived(object recipient, OpenInventoryMenuMessage message)
+        {
+            MainThread.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new ProductDetailsExtract(message.Result));
+            });
         }
 
         private async void OnScanXTapped(object sender, EventArgs e)
@@ -61,7 +68,6 @@ namespace TSmart.Views
             };
 
             await Navigation.PushAsync(new ProductDetailsInput(test));
-            //await Navigation.PushAsync(new ProductDetailsExtract("8801043150620"));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)

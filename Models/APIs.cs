@@ -70,6 +70,17 @@ namespace TSmart.Models
             }
         }
 
+        private bool _isBusy;
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set
+            {
+                _isBusy = value;
+                OnPropertyChanged();
+            }
+        }
+
         public List<T> Records
         {
             get => records;
@@ -85,6 +96,8 @@ namespace TSmart.Models
 
         public async Task LoadDataAsync(string url)
         {
+            IsBusy = true;
+
             try
             {
                 List<T> fetchedRecords = [];
@@ -121,6 +134,10 @@ namespace TSmart.Models
                 IsServerNotFound = true;
                 IsListViewVisible = false;
                 IsNoRecordsFound = false;
+            }
+            finally
+            {
+                IsBusy = false;
             }
         }
 

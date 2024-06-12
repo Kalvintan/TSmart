@@ -9,14 +9,8 @@
 
     <Grid
         RowSpacing="0"
-        Padding="0">
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <!-- This row will auto-size to fit the label -->
-            <RowDefinition Height="*" />
-            <!-- This row will take the remaining space for the ScrollView -->
-        </Grid.RowDefinitions>
+        Padding="0"
+        RowDefinitions="Auto,*">
 
         <Grid
             RowSpacing="10"
@@ -31,19 +25,8 @@
                 VerticalOptions="Start"/>
         </Grid>
 
-        <!--<StackLayout>
-            <Label Text="Indoor AR Location"
-               VerticalOptions="CenterAndExpand"
-               HorizontalOptions="CenterAndExpand" />
-            <Button Text="Start AR"
-                Clicked="OnStartARClicked"/>
-            <BoxView x:Name="arView"
-                 BackgroundColor="Black"
-                 VerticalOptions="FillAndExpand"
-                 HorizontalOptions="FillAndExpand"/>
-        </StackLayout>-->
-
         <ScrollView
+            IsVisible="True"
             Grid.Row="1"
             Margin="0,-25,0,0"
             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -55,29 +38,14 @@
 
             <Grid
                 RowSpacing="10"
-                Padding="20">
-
-                <!-- Define Row Heights -->
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <!-- For the label -->
-                    <RowDefinition Height="150"/>
-                    <!-- Fixed height for the first row of frames -->
-                    <RowDefinition Height="150"/>
-                    <!-- Fixed height for the second row of frames -->
-                    <RowDefinition Height="150"/>
-                    <!-- Fixed height for the third row of frames -->
-                </Grid.RowDefinitions>
+                Padding="20"
+                RowDefinitions="Auto,150,150,150">
 
                 <!-- First Row of Frames -->
                 <Grid
                     Grid.Row="0"
-                    ColumnSpacing="10">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                    ColumnSpacing="10"
+                    ColumnDefinitions="*,*">
 
                     <!-- Frame 1 -->
                     <Frame
@@ -134,12 +102,8 @@
                 <!-- Second Row of Frames -->
                 <Grid
                     Grid.Row="1"
-                    ColumnSpacing="10">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                    ColumnSpacing="10"
+                    ColumnDefinitions="*,*">
 
                     <!-- Frame 3 -->
                     <Frame
@@ -202,12 +166,8 @@
 
                 <Grid
                     Grid.Row="2"
-                    ColumnSpacing="10">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                    ColumnSpacing="10"
+                    ColumnDefinitions="*,*">
 
                     <!-- Frame 3 -->
                     <Frame
@@ -256,14 +216,5 @@
                 </Grid>
             </Grid>
         </ScrollView>
-
-        <ActivityIndicator x:Name="LoadingIndicator"
-                           IsRunning="{Binding IsBusy}"
-                           IsVisible="{Binding IsBusy}"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"
-                           Color="Blue"
-                           WidthRequest="50"
-                           HeightRequest="50" />
     </Grid>
 </ContentPage>

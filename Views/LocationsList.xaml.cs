@@ -12,32 +12,31 @@ namespace TSmart.Views
         {
             InitializeComponent();
 
-            string host = "http://192.168.4.90";
-            string port = "11000";
+
 
             switch (page)
             {
                 case "Zones":
                     var zoneViewModel = new APIs<LocationZone>();
-                    _ = zoneViewModel.LoadDataAsync($"{host}:{port}/api/zones");
+                    _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/zones");
                     Title = "Zones";
                     BindingContext = zoneViewModel;
                     break;
                 case "Areas":
                     var areaViewModel = new APIs<LocationArea>();
-                    _ = areaViewModel.LoadDataAsync($"{host}:{port}/api/areas?Zone_id={zoneID}");
+                    _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/areas?Zone_id={zoneID}");
                     Title = "Areas";
                     BindingContext = areaViewModel;
                     break;
                 case "Levels":     
                     var levelViewModel = new APIs<LocationLevel>();
-                    _ = levelViewModel.LoadDataAsync($"{host}:{port}/api/levels?Zone_id={zoneID}&Area_id={areaID}");
+                    _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/levels?Zone_id={zoneID}&Area_id={areaID}");
                     Title = "Levels";
                     BindingContext = levelViewModel;
                     break;
                 case "Containers":
                     var containerViewModel = new APIs<LocationContainer>();
-                    _ = containerViewModel.LoadDataAsync($"{host}:{port}/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
+                    _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/containers?Zone_id={zoneID}&Area_id={areaID}&Level_id={levelID}");
                     Title = "Containers";
                     BindingContext = containerViewModel;
                     break;

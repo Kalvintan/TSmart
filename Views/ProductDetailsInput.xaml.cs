@@ -35,7 +35,6 @@ namespace TSmart.Views
             }
             else if (sender is NumericEdit numericEdit)
             {
-
                 numericEdit.Value = null;
 
             }

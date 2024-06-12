@@ -187,18 +187,15 @@ namespace TSmart.ViewModels
 
         public async Task LoadDataAsync()
         {
-            string host = "http://192.168.4.90";
-            string port = "11000";
-
             var _brandApi = new APIs<ProductBrands>();
             var _categoryApi = new APIs<ProductCategories>();
             var _vendorApi = new APIs<ProductVendors>();
             var _unitApi = new APIs<ProductUnits>();
 
-            await _brandApi.LoadDataAsync($"{host}:{port}/api/brands");
-            await _categoryApi.LoadDataAsync($"{host}:{port}/api/categories");
-            await _vendorApi.LoadDataAsync($"{host}:{port}/api/vendors");
-            await _unitApi.LoadDataAsync($"{host}:{port}/api/units");
+            await _brandApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/brands");
+            await _categoryApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/categories");
+            await _vendorApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/vendors");
+            await _unitApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/units");
 
             Brands = new List<ProductBrands>(_brandApi.Records);
             Categories = new List<ProductCategories>(_categoryApi.Records);

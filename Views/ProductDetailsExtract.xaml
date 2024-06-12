@@ -9,108 +9,209 @@
     <ContentPage.BindingContext>
         <local:ProductDetails />
     </ContentPage.BindingContext>
-    
-    <ListView 
-        x:Name="SettingsListView" 
-        ItemSelected="OnProductTapped" 
-        ItemsSource="{Binding Records}"
-        HasUnevenRows="True">
-        <ListView.ItemTemplate>
-            <DataTemplate>
-                <ViewCell>
-                    <Grid 
-                        RowDefinitions="130"
-                        ColumnDefinitions="100,*,30">
-                        <Frame
-                            Grid.Column="0"
-                            CornerRadius="0"
-                            HasShadow="True"
-                            HorizontalOptions="FillAndExpand"
-                            VerticalOptions="FillAndExpand">
-                            <VerticalStackLayout
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center">
-                                <Image  
-                                    Source="{Binding Image}"
-                                    Margin="0,20,0,0"
-                                    BackgroundColor="Transparent"
-                                    Aspect="AspectFit"
-                                    HorizontalOptions="CenterAndExpand"
-                                    VerticalOptions="CenterAndExpand"/>
-                            </VerticalStackLayout>
-                        </Frame>
-                        <Grid 
-                            Padding="10,0"
-                            Grid.Column="1"
-                            RowDefinitions="30,80,30">
-                            <Label 
-                                Grid.Row="0"
-                                Text="{Binding Company}"
-                                FontSize="Small" 
-                                TextColor="Gray"
-                                VerticalOptions="End"/>
-                            <Label
-                                Grid.Row="1"
-                                Text="{Binding Product_Name}"
-                                FontAttributes="Bold"
-                                FontAutoScalingEnabled="True"
-                                FontSize="Medium" 
-                                TextColor="White"
-                                VerticalOptions="Start"/>
-                            <Grid 
-                                Padding="0,-10"
-                                Grid.Row="2"
-                                ColumnDefinitions="10,10,30,20,*"
-                                VerticalOptions="Start">
-                                <Label
-                                    Grid.Column="0"
-                                    Text="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
-                                    FontSize="Small"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="White"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="Start"/>
-                                <Label
-                                    Grid.Column="1"
-                                    Text="X"
-                                    FontSize="Small"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="White"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Start"/>
-                                <Label
-                                    Grid.Column="2"
-                                    Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
-                                    FontSize="Small"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="White"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Start"/>
-                                <Label
-                                    Grid.Column="3"
-                                    Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
-                                    FontSize="Small"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="White"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="Start"/>
-                            </Grid>
-                        </Grid>
-                        <Grid
-                            Grid.Column="2">
-                            <Label 
-                                Text="&#xf105;" 
-                                FontFamily="FontAwesome" 
-                                FontSize="24" 
-                                VerticalOptions="Center" 
-                                HorizontalOptions="EndAndExpand"/>
-                        </Grid>
-                    </Grid>
-                </ViewCell>
-            </DataTemplate>
-        </ListView.ItemTemplate>
-    </ListView>
 
+    <RefreshView 
+        x:Name="swipeRefreshLayout">
+        <Grid>
+            <Frame 
+                CornerRadius="20"
+                Margin="20"
+                Opacity="1"
+                IsVisible= "{Binding IsBusy}"
+                BackgroundColor="White"
+                x:Name="ActivIndicator"
+                WidthRequest="200"
+                HeightRequest="200"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="CenterAndExpand">
+                <Grid
+                    IsVisible="{Binding IsBusy}"
+                    ColumnDefinitions="*"
+                    RowDefinitions="2*,*">
+                    <ActivityIndicator 
+                        x:Name="actInd"
+                        HeightRequest="50"
+                        WidthRequest="50"
+                        IsRunning="{Binding IsBusy}"
+                        IsVisible="{Binding IsBusy}"
+                        VerticalOptions="CenterAndExpand"
+                        HorizontalOptions="CenterAndExpand"
+                        BackgroundColor="White"
+                        Color="DarkBlue"/>
+                    <Label 
+                        Grid.Row="1"
+                        x:Name="lblActInd"
+                        IsVisible="{Binding IsBusy}"
+                        Text="LOADING..."
+                        FontSize="20"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        VerticalOptions="StartAndExpand"
+                        HorizontalOptions="CenterAndExpand"/>
+                </Grid>
+            </Frame>
+
+            <ListView 
+                x:Name="SettingsListView" 
+                IsVisible="{Binding IsListViewVisible}"
+                ItemSelected="OnProductTapped" 
+                ItemsSource="{Binding Records}"
+                HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid 
+                                RowDefinitions="130"
+                                ColumnDefinitions="100,*,30">
+                                <Frame
+                                    Grid.Column="0"
+                                    CornerRadius="0"
+                                    HasShadow="True"
+                                    HorizontalOptions="FillAndExpand"
+                                    VerticalOptions="FillAndExpand">
+                                    <VerticalStackLayout
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+                                        <Image  
+                                            Source="{Binding Image}"
+                                            Margin="0,20,0,0"
+                                            BackgroundColor="Transparent"
+                                            Aspect="AspectFit"
+                                            HorizontalOptions="CenterAndExpand"
+                                            VerticalOptions="CenterAndExpand"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                                <Grid 
+                                    Padding="10,0"
+                                    Grid.Column="1"
+                                    RowDefinitions="30,80,30">
+                                    <Label 
+                                        Grid.Row="0"
+                                        Text="{Binding Company}"
+                                        FontSize="Small" 
+                                        TextColor="Gray"
+                                        VerticalOptions="End"/>
+                                    <Label
+                                        Grid.Row="1"
+                                        Text="{Binding Product_Name}"
+                                        FontAttributes="Bold"
+                                        FontAutoScalingEnabled="True"
+                                        FontSize="Medium" 
+                                        TextColor="White"
+                                        VerticalOptions="Start"/>
+                                    <Grid 
+                                        Padding="0,-10"
+                                        Grid.Row="2"
+                                        ColumnDefinitions="10,10,30,20,*"
+                                        VerticalOptions="Start">
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
+                                            FontSize="Small"
+                                            FontAutoScalingEnabled="True"
+                                            TextColor="White"
+                                            HorizontalOptions="Start"
+                                            VerticalOptions="Start"/>
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="X"
+                                            FontSize="Small"
+                                            FontAutoScalingEnabled="True"
+                                            TextColor="White"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Start"/>
+                                        <Label
+                                        Grid.Column="2"
+                                        Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
+                                        FontSize="Small"
+                                        FontAutoScalingEnabled="True"
+                                        TextColor="White"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Start"/>
+                                        <Label
+                                        Grid.Column="3"
+                                        Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
+                                        FontSize="Small"
+                                        FontAutoScalingEnabled="True"
+                                        TextColor="White"
+                                        HorizontalOptions="Start"
+                                        VerticalOptions="Start"/>
+                                    </Grid>
+                                </Grid>
+                                <Grid
+                                Grid.Column="2">
+                                    <Label 
+                                    Text="&#xf105;" 
+                                    FontFamily="FontAwesome" 
+                                    FontSize="24" 
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="EndAndExpand"/>
+                                </Grid>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Label for server not found -->
+
+            <Label
+                Text="Server not found"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                IsVisible="{Binding IsServerNotFound}"
+                FontSize="24"
+                TextColor="Red" />      
+
+            <Grid
+                IsVisible="{Binding IsNoRecordsFound}"
+                RowDefinitions="2.5*,100,40,40,2*">
+                <Grid
+                    Grid.Row="1">
+                    <Image
+                        Source="green_background.png"
+                        Aspect="AspectFill"
+                        Margin="-10"
+                        HeightRequest="250"
+                        WidthRequest="250"
+                        Opacity="0.15"
+                        IsOpaque="True"
+                        HorizontalOptions="Center"
+                        VerticalOptions="EndAndExpand"/>
+                    <Image  
+                        Source="no_locations.png"
+                        Aspect="AspectFill"
+                        Opacity="1.00"
+                        HeightRequest="150"
+                        WidthRequest="150"
+                        HorizontalOptions="Center"
+                        VerticalOptions="EndAndExpand"/>
+                </Grid>
+                <Grid
+                     Grid.Row="2">
+                    <Label
+                        Text="NO LOCATION FOUND"
+                        HorizontalOptions="Center"
+                        VerticalOptions="CenterAndExpand"
+                        FontSize="24"
+                        FontFamily="Calibri"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+                </Grid>
+                <Grid
+                    Grid.Row="3">
+                    <Label
+                        Text="Maybe add some location?"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start"
+                        FontSize="15"
+                        FontFamily="Calibri"
+                        TextColor="White" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </RefreshView>
+    
     <!--<ScrollView
         HorizontalScrollBarVisibility="Never" 
         VerticalScrollBarVisibility="Never"
