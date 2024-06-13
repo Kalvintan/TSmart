@@ -49,25 +49,27 @@ namespace TSmart.Views
 
         private async void OnScanXTapped(object sender, EventArgs e)
         {
-            ProductDetails test = new()
-            {
-                Company = "Test Company",
-                Product_Name = "Test Product",
-                PurchaseDate = DateTime.Now,
-                ExpiredDate = DateTime.Now.AddMonths(6),
-                ProductWeightVolumeDetails = new ProductWeightVolumeDetails
-                {
-                    Details = "Test Details",
-                    ItemsPerPack = 1,
-                    IndividualWeightVolumeNumber = 1,
-                    IndividualWeightVolumeUnit = "kg",
-                    TotalWeightVolumeNumber = "1",
-                    TotalWeightVolumeUnit = "kg"
-                },
-                Image = "test.png"
-            };
+            //ProductDetails test = new()
+            //{
+            //    Company = "Test Company",
+            //    Product_Name = "Test Product",
+            //    PurchaseDate = DateTime.Now,
+            //    ExpiredDate = DateTime.Now.AddMonths(6),
+            //    ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+            //    {
+            //        Details = "Test Details",
+            //        ItemsPerPack = 1,
+            //        IndividualWeightVolumeNumber = 1,
+            //        IndividualWeightVolumeUnit = "kg",
+            //        TotalWeightVolumeNumber = "1",
+            //        TotalWeightVolumeUnit = "kg"
+            //    },
+            //    Image = "test.png"
+            //};
 
-            await Navigation.PushAsync(new ProductDetailsInput(test));
+            //await Navigation.PushAsync(new ProductDetailsInput(test));
+
+            var viewModel = new APIs<ProductDetails>();
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)

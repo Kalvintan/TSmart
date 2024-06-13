@@ -162,6 +162,38 @@ namespace TSmart.Models
             }
         }
 
+        public async Task<bool> PostDataAsync(string url, T data)
+        {
+            try
+            {
+                var json = JsonConvert.SerializeObject(data);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await _httpClient.PostAsync(url, content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    Debug.WriteLine("Data posted successfully");
+                    return true;
+                }
+                else
+                {
+                    Debug.WriteLine($"Failed to post data: {response.StatusCode}");
+                    return false;
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"General Error: {ex.Message}");
+                return false;
+            }
+        }
+
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

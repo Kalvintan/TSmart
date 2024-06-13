@@ -9,26 +9,21 @@
     Title="Location">
 
     <Shell.TitleView>
-        <VerticalStackLayout>
+        <Grid>
             <Label Text="Toolbar Title" 
                    VerticalOptions="Center" 
                    HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        </Grid>
     </Shell.TitleView>
 
     <ContentPage.ToolbarItems>
         <ToolbarItem
-            Text="MENU">
-            <ToolbarItem.Order>Primary</ToolbarItem.Order>
-            <ToolbarItem.Priority>0</ToolbarItem.Priority>
-            <!--<ToolbarItem.IconImageSource>
-                <FileImageSource File="menu_icon.png"/>
-            </ToolbarItem.IconImageSource>-->
-            <!--<ToolbarItem.>
-                <MenuItem Text="Option 1" Clicked="OnOption1Clicked"/>
-                <MenuItem Text="Option 2" Clicked="OnOption2Clicked"/>
-            </ToolbarItem.>-->
-        </ToolbarItem>
+            x:Name="tbAdd"
+            Text="ADD"
+            IconImageSource="simple_add.png"
+            Clicked="OnAddButtonTapped"
+            Order="Secondary"
+            Priority="0"/>
     </ContentPage.ToolbarItems>
 
     <ContentPage.Resources>
@@ -42,39 +37,39 @@
                         <SwipeView.LeftItems>
                             <SwipeItems Mode="Reveal">
                                 <SwipeItemView>
-                                    <Frame
-                                        CornerRadius="0"
-                                        WidthRequest="100"
-                                        Padding="2,2"
-                                        HasShadow="True"
-                                        HorizontalOptions="FillAndExpand"
-                                        VerticalOptions="FillAndExpand">
+                                    <Grid
+                                        BackgroundColor="White">
+                                        <Frame
+                                            CornerRadius="0"
+                                            WidthRequest="80"
+                                            BorderColor="Transparent"
+                                            Padding="2,2"
+                                            HorizontalOptions="FillAndExpand"
+                                            VerticalOptions="FillAndExpand">
 
-                                        <Frame.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="OnReprintButtonTapped"/>
-                                        </Frame.GestureRecognizers>
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnReprintButtonTapped"/>
+                                            </Frame.GestureRecognizers>
 
-                                        <Grid
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            RowDefinitions="2*,*">
-                                            <Image  
-                                                Grid.Row="0"
-                                                Source="printer.png"
-                                                HeightRequest="40"
-                                                WidthRequest="40"
-                                                HorizontalOptions="CenterAndExpand"
-                                                VerticalOptions="CenterAndExpand"/>
-                                            <Label
-                                                Grid.Row="1"
-                                                Text="REPRINT"
-                                                FontSize="15"
-                                                FontAttributes="Bold"
-                                                TextColor="Black"
-                                                HorizontalOptions="CenterAndExpand"
-                                                VerticalOptions="StartAndExpand"/>
-                                        </Grid>
-                                    </Frame>
+                                            <VerticalStackLayout
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center">
+                                                <Image  
+                                                    Source="printer.png"
+                                                    HeightRequest="30"
+                                                    WidthRequest="30"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="CenterAndExpand"/>
+                                                <Label
+                                                    Text="REPRINT"
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="Black"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="StartAndExpand"/>
+                                            </VerticalStackLayout>
+                                        </Frame>
+                                    </Grid>
                                 </SwipeItemView>
                             </SwipeItems>
                         </SwipeView.LeftItems>
@@ -82,15 +77,15 @@
                             <SwipeItems Mode="Reveal">
                                 <SwipeItemView>
                                     <Grid
-                                        Padding="1,2"
-                                        ColumnDefinitions="100, 100" 
-                                        WidthRequest="200" 
-                                        ColumnSpacing="0">
+                                        ColumnDefinitions="80, 80" 
+                                        WidthRequest="160">
                                         <Grid
-                                            BackgroundColor="LightGrey">
+                                            Grid.Column="0"
+                                            Background="White">
                                             <Frame
+                                                BorderColor="Transparent"
+                                                CornerRadius="0"
                                                 Padding="2,2"
-                                                HasShadow="True"
                                                 HorizontalOptions="FillAndExpand"
                                                 VerticalOptions="FillAndExpand">
 
@@ -98,32 +93,33 @@
                                                     <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
                                                 </Frame.GestureRecognizers>
 
-                                                <Grid
+                                                <VerticalStackLayout
                                                     HorizontalOptions="Center"
                                                     VerticalOptions="Center">
                                                     <Image  
                                                         Source="edit.png"
-                                                        HeightRequest="40"
-                                                        WidthRequest="40"
-                                                        HorizontalOptions="Center"/>
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
                                                     <Label
                                                         Text="EDIT"
                                                         FontSize="15"
                                                         FontAttributes="Bold"
                                                         TextColor="Black"
-                                                        HorizontalOptions="Center"
-                                                        Padding="0,12,0,0"/>
-                                                </Grid>
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
                                             </Frame>
                                         </Grid>
                                         <Grid 
                                             Grid.Column="1" 
-                                            BackgroundColor="LightGrey">
+                                            BackgroundColor="White">
                                             <Frame
                                                 Padding="2,2"
+                                                BorderColor="Transparent"
                                                 Grid.Column="0"
                                                 CornerRadius="0"
-                                                HasShadow="True"
                                                 HorizontalOptions="FillAndExpand"
                                                 VerticalOptions="FillAndExpand">
 
@@ -131,22 +127,23 @@
                                                     <TapGestureRecognizer Tapped="OnDeleteButtonTapped"/>
                                                 </Frame.GestureRecognizers>
 
-                                                <Grid
+                                                <VerticalStackLayout
                                                     HorizontalOptions="Center"
                                                     VerticalOptions="Center">
                                                     <Image  
                                                         Source="delete.png"
-                                                        HeightRequest="40"
-                                                        WidthRequest="40"
-                                                        HorizontalOptions="Center"/>
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
                                                     <Label
                                                         Text="DELETE"
                                                         FontSize="15"
                                                         FontAttributes="Bold"
                                                         TextColor="Black"
-                                                        HorizontalOptions="Center"
-                                                        Padding="0,12,0,0"/>
-                                                </Grid>
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
                                             </Frame>
                                         </Grid>
                                     </Grid>
@@ -155,7 +152,6 @@
                         </SwipeView.RightItems>
                         <SwipeView.Content>
                             <Grid
-                                Padding="2,2"
                                 ColumnDefinitions="80,3*">
                                 <Image
                                     Grid.Column="0"
@@ -186,7 +182,6 @@
                                             VerticalOptions="Center"/>
                                     </Border>
                                 </Grid>
-
                             </Grid>
                         </SwipeView.Content>
                     </SwipeView>
@@ -198,10 +193,124 @@
                         x:Name="swipeView1"
                         SwipeEnded="OnSwipeEnded"
                         SwipeStarted="OnSwipeStarted">
-                        
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        BackgroundColor="White">
+                                        <Frame
+                                            CornerRadius="0"
+                                            WidthRequest="80"
+                                            BorderColor="Transparent"
+                                            Padding="2,2"
+                                            HorizontalOptions="FillAndExpand"
+                                            VerticalOptions="FillAndExpand">
+
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnReprintButtonTapped"/>
+                                            </Frame.GestureRecognizers>
+
+                                            <VerticalStackLayout
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center">
+                                                <Image  
+                                                    Source="printer.png"
+                                                    HeightRequest="30"
+                                                    WidthRequest="30"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="CenterAndExpand"/>
+                                                <Label
+                                                    Text="REPRINT"
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="Black"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="StartAndExpand"/>
+                                            </VerticalStackLayout>
+                                        </Frame>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        ColumnDefinitions="80, 80" 
+                                        WidthRequest="160">
+                                        <Grid
+                                            Grid.Column="0"
+                                            Background="White">
+                                            <Frame
+                                                BorderColor="Transparent"
+                                                CornerRadius="0"
+                                                Padding="2,2"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="edit.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="EDIT"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        <Grid 
+                                            Grid.Column="1" 
+                                            BackgroundColor="White">
+                                            <Frame
+                                                Padding="2,2"
+                                                BorderColor="Transparent"
+                                                Grid.Column="0"
+                                                CornerRadius="0"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDeleteButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="delete.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="DELETE"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
                         <SwipeView.Content>
                             <Grid
-                                Padding="2,2" 
                                 ColumnDefinitions="80,3*">
                                 <Image
                                     Grid.Column="0"
@@ -262,179 +371,423 @@
             </DataTemplate>
             <DataTemplate x:Key="ModelCTemplate">
                 <ViewCell>
-                    <Grid
-                        Padding="2,2" 
-                        ColumnDefinitions="80,3*">
-                        <Image
-                            Grid.Column="0"
-                            BackgroundColor="White"
-                            x:Name="imgSetting"
-                            Aspect="AspectFill"
-                            HeightRequest="80"/>
-                        <Grid
-                            Grid.Column="1"
-                            RowDefinitions="*,*">
+                    <SwipeView
+                        x:Name="swipeView1"
+                        SwipeEnded="OnSwipeEnded"
+                        SwipeStarted="OnSwipeStarted">
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        BackgroundColor="White">
+                                        <Frame
+                                            CornerRadius="0"
+                                            WidthRequest="80"
+                                            BorderColor="Transparent"
+                                            Padding="2,2"
+                                            HorizontalOptions="FillAndExpand"
+                                            VerticalOptions="FillAndExpand">
+
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnReprintButtonTapped"/>
+                                            </Frame.GestureRecognizers>
+
+                                            <VerticalStackLayout
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center">
+                                                <Image  
+                                                    Source="printer.png"
+                                                    HeightRequest="30"
+                                                    WidthRequest="30"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="CenterAndExpand"/>
+                                                <Label
+                                                    Text="REPRINT"
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="Black"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="StartAndExpand"/>
+                                            </VerticalStackLayout>
+                                        </Frame>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        ColumnDefinitions="80, 80" 
+                                        WidthRequest="160">
+                                        <Grid
+                                            Grid.Column="0"
+                                            Background="White">
+                                            <Frame
+                                                BorderColor="Transparent"
+                                                CornerRadius="0"
+                                                Padding="2,2"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="edit.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="EDIT"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        <Grid 
+                                            Grid.Column="1" 
+                                            BackgroundColor="White">
+                                            <Frame
+                                                Padding="2,2"
+                                                BorderColor="Transparent"
+                                                Grid.Column="0"
+                                                CornerRadius="0"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDeleteButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="delete.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="DELETE"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <SwipeView.Content>
                             <Grid
-                                Grid.Row="0"
-                                ColumnDefinitions="*,*">
-                                <Border
+                                ColumnDefinitions="80,3*">
+                                <Image
                                     Grid.Column="0"
-                                    StrokeShape="RoundRectangle 0,0,0,0"
-                                    StrokeThickness="0"
-                                    Stroke="#C49B33"
-                                    BackgroundColor="IndianRed" 
-                                    Padding="0,0" 
-                                    Margin="0"
-                                    HorizontalOptions="FillAndExpand">
-                                    <Label
-                                        Padding="0,0" 
-                                        Margin="0,0,0,0"
-                                        Text="{Binding Zone_code}"
-                                        FontAttributes="Bold"
-                                        FontSize="18" 
-                                        TextColor="Black"                           
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
-                                </Border>
-                                <Border
+                                    BackgroundColor="White"
+                                    x:Name="imgSetting"
+                                    Aspect="AspectFill"
+                                    HeightRequest="80"/>
+                                <Grid
                                     Grid.Column="1"
-                                    StrokeShape="RoundRectangle 0,0,0,0"
-                                    StrokeThickness="0"
-                                    Stroke="#C49B33"
-                                    BackgroundColor="CornflowerBlue" 
-                                    Padding="0,0" 
-                                    Margin="0"
-                                    HorizontalOptions="FillAndExpand">
-                                    <Label
+                                    RowDefinitions="*,*">
+                                    <Grid
+                                        Grid.Row="0"
+                                        ColumnDefinitions="*,*">
+                                        <Border
+                                            Grid.Column="0"
+                                            StrokeShape="RoundRectangle 0,0,0,0"
+                                            StrokeThickness="0"
+                                            Stroke="#C49B33"
+                                            BackgroundColor="IndianRed" 
+                                            Padding="0,0" 
+                                            Margin="0"
+                                            HorizontalOptions="FillAndExpand">
+                                            <Label
+                                                Padding="0,0" 
+                                                Margin="0,0,0,0"
+                                                Text="{Binding Zone_code}"
+                                                FontAttributes="Bold"
+                                                FontSize="18" 
+                                                TextColor="Black"                           
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+                                        </Border>
+                                        <Border
+                                            Grid.Column="1"
+                                            StrokeShape="RoundRectangle 0,0,0,0"
+                                            StrokeThickness="0"
+                                            Stroke="#C49B33"
+                                            BackgroundColor="CornflowerBlue" 
+                                            Padding="0,0" 
+                                            Margin="0"
+                                            HorizontalOptions="FillAndExpand">
+                                            <Label
+                                                Padding="0,0" 
+                                                Margin="0,0,0,0"
+                                                Text="{Binding Area_code}"
+                                                FontAttributes="Bold"
+                                                FontSize="18" 
+                                                TextColor="Black"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+                                        </Border>
+                                    </Grid>
+                                    <Border
+                                        Grid.Row="1"
+                                        StrokeShape="RoundRectangle 0,0,0,0"
+                                        StrokeThickness="0"
+                                        Stroke="#C49B33"
+                                        BackgroundColor="DarkSeaGreen" 
                                         Padding="0,0" 
-                                        Margin="0,0,0,0"
-                                        Text="{Binding Area_code}"
-                                        FontAttributes="Bold"
-                                        FontSize="18" 
-                                        TextColor="Black"
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
-                                </Border>
+                                        Margin="0"
+                                        HorizontalOptions="FillAndExpand">
+                                        <Label
+                                            Padding="5,5" 
+                                            Margin="0,0,0,0"
+                                            Text="{Binding Level_code}"
+                                            FontAttributes="Bold"
+                                            FontSize="18" 
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                    </Border>
+                                </Grid>
                             </Grid>
-                            <Border
-                                Grid.Row="1"
-                                StrokeShape="RoundRectangle 0,0,0,0"
-                                StrokeThickness="0"
-                                Stroke="#C49B33"
-                                BackgroundColor="DarkSeaGreen" 
-                                Padding="0,0" 
-                                Margin="0"
-                                HorizontalOptions="FillAndExpand">
-                                <Label
-                                    Padding="5,5" 
-                                    Margin="0,0,0,0"
-                                    Text="{Binding Level_code}"
-                                    FontAttributes="Bold"
-                                    FontSize="18" 
-                                    TextColor="Black"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-                            </Border>
-                        </Grid>
-                    </Grid>
+                        </SwipeView.Content>
+                    </SwipeView>
                 </ViewCell>
             </DataTemplate>
             <DataTemplate x:Key="ModelDTemplate">
                 <ViewCell>
-                    <Grid
-                        Padding="2,2" 
-                        ColumnDefinitions="80,3*">
-                        <Image
-                            Grid.Column="0"
-                            BackgroundColor="White"
-                            x:Name="imgSetting"
-                            Aspect="AspectFill"
-                            HeightRequest="80"/>
-                        <Grid
-                            Grid.Column="1"
-                            RowDefinitions="*,*">
+                    <SwipeView
+                        x:Name="swipeView1"
+                        SwipeEnded="OnSwipeEnded"
+                        SwipeStarted="OnSwipeStarted">
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        BackgroundColor="White">
+                                        <Frame
+                                            CornerRadius="0"
+                                            WidthRequest="80"
+                                            BorderColor="Transparent"
+                                            Padding="2,2"
+                                            HorizontalOptions="FillAndExpand"
+                                            VerticalOptions="FillAndExpand">
+
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnReprintButtonTapped"/>
+                                            </Frame.GestureRecognizers>
+
+                                            <VerticalStackLayout
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center">
+                                                <Image  
+                                                    Source="printer.png"
+                                                    HeightRequest="30"
+                                                    WidthRequest="30"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="CenterAndExpand"/>
+                                                <Label
+                                                    Text="REPRINT"
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="Black"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="StartAndExpand"/>
+                                            </VerticalStackLayout>
+                                        </Frame>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Grid
+                                        ColumnDefinitions="80, 80" 
+                                        WidthRequest="160">
+                                        <Grid
+                                            Grid.Column="0"
+                                            Background="White">
+                                            <Frame
+                                                BorderColor="Transparent"
+                                                CornerRadius="0"
+                                                Padding="2,2"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="edit.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="EDIT"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        <Grid 
+                                            Grid.Column="1" 
+                                            BackgroundColor="White">
+                                            <Frame
+                                                Padding="2,2"
+                                                BorderColor="Transparent"
+                                                Grid.Column="0"
+                                                CornerRadius="0"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="FillAndExpand">
+
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDeleteButtonTapped"/>
+                                                </Frame.GestureRecognizers>
+
+                                                <VerticalStackLayout
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center">
+                                                    <Image  
+                                                        Source="delete.png"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                    <Label
+                                                        Text="DELETE"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        TextColor="Black"
+                                                        HorizontalOptions="CenterAndExpand"
+                                                        VerticalOptions="StartAndExpand"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </Grid>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <SwipeView.Content>
                             <Grid
-                                Grid.Row="0"
-                                ColumnDefinitions="*,*,*">
-                                <Border
+                                ColumnDefinitions="80,3*">
+                                <Image
                                     Grid.Column="0"
-                                    StrokeShape="RoundRectangle 0,0,0,0"
-                                    StrokeThickness="0"
-                                    Stroke="#C49B33"
-                                    BackgroundColor="IndianRed" 
-                                    Padding="0,0" 
-                                    Margin="0"
-                                    HorizontalOptions="FillAndExpand">
-                                    <Label
-                                        Padding="0,0" 
-                                        Margin="0,0,0,0"
-                                        Text="{Binding Zone_code}"
-                                        FontAttributes="Bold"
-                                        FontSize="18" 
-                                        TextColor="Black"                           
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
-                                </Border>
-                                <Border
+                                    BackgroundColor="White"
+                                    x:Name="imgSetting"
+                                    Aspect="AspectFill"
+                                    HeightRequest="80"/>
+                                <Grid
                                     Grid.Column="1"
-                                    StrokeShape="RoundRectangle 0,0,0,0"
-                                    StrokeThickness="0"
-                                    Stroke="#C49B33"
-                                    BackgroundColor="CornflowerBlue" 
-                                    Padding="0,0" 
-                                    Margin="0"
-                                    HorizontalOptions="FillAndExpand">
-                                    <Label
+                                    RowDefinitions="*,*">
+                                    <Grid
+                                        Grid.Row="0"
+                                        ColumnDefinitions="*,*,*">
+                                        <Border
+                                            Grid.Column="0"
+                                            StrokeShape="RoundRectangle 0,0,0,0"
+                                            StrokeThickness="0"
+                                            Stroke="#C49B33"
+                                            BackgroundColor="IndianRed" 
+                                            Padding="0,0" 
+                                            Margin="0"
+                                            HorizontalOptions="FillAndExpand">
+                                            <Label
+                                                Padding="0,0" 
+                                                Margin="0,0,0,0"
+                                                Text="{Binding Zone_code}"
+                                                FontAttributes="Bold"
+                                                FontSize="18" 
+                                                TextColor="Black"                           
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+                                        </Border>
+                                        <Border
+                                            Grid.Column="1"
+                                            StrokeShape="RoundRectangle 0,0,0,0"
+                                            StrokeThickness="0"
+                                            Stroke="#C49B33"
+                                            BackgroundColor="CornflowerBlue" 
+                                            Padding="0,0" 
+                                            Margin="0"
+                                            HorizontalOptions="FillAndExpand">
+                                            <Label
+                                                Padding="0,0" 
+                                                Margin="0,0,0,0"
+                                                Text="{Binding Area_code}"
+                                                FontAttributes="Bold"
+                                                FontSize="18" 
+                                                TextColor="Black"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+                                        </Border>
+                                        <Border
+                                            Grid.Column="2"
+                                            StrokeShape="RoundRectangle 0,0,0,0"
+                                            StrokeThickness="0"
+                                            Stroke="#C49B33"
+                                            BackgroundColor="DarkSeaGreen" 
+                                            Padding="0,0" 
+                                            Margin="0"
+                                            HorizontalOptions="FillAndExpand">
+                                            <Label
+                                                Padding="0,0" 
+                                                Margin="0,0,0,0"
+                                                Text="{Binding Level_code}"
+                                                FontAttributes="Bold"
+                                                FontSize="18" 
+                                                TextColor="Black"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+                                        </Border>
+                                    </Grid>
+                                    <Border
+                                        Grid.Row="1"
+                                        StrokeShape="RoundRectangle 0,0,0,0"
+                                        StrokeThickness="0"
+                                        Stroke="#C49B33"
+                                        BackgroundColor="DarkOrange" 
                                         Padding="0,0" 
-                                        Margin="0,0,0,0"
-                                        Text="{Binding Area_code}"
-                                        FontAttributes="Bold"
-                                        FontSize="18" 
-                                        TextColor="Black"
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
-                                </Border>
-                                <Border
-                                    Grid.Column="2"
-                                    StrokeShape="RoundRectangle 0,0,0,0"
-                                    StrokeThickness="0"
-                                    Stroke="#C49B33"
-                                    BackgroundColor="DarkSeaGreen" 
-                                    Padding="0,0" 
-                                    Margin="0"
-                                    HorizontalOptions="FillAndExpand">
-                                    <Label
-                                        Padding="0,0" 
-                                        Margin="0,0,0,0"
-                                        Text="{Binding Level_code}"
-                                        FontAttributes="Bold"
-                                        FontSize="18" 
-                                        TextColor="Black"
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
-                                </Border>
+                                        Margin="0"
+                                        HorizontalOptions="FillAndExpand">
+                                        <Label
+                                            Padding="5,5" 
+                                            Margin="0,0,0,0"
+                                            Text="{Binding Container_code}"
+                                            FontAttributes="Bold"
+                                            FontSize="18" 
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                    </Border>
+                                </Grid>
                             </Grid>
-                            <Border
-                                Grid.Row="1"
-                                StrokeShape="RoundRectangle 0,0,0,0"
-                                StrokeThickness="0"
-                                Stroke="#C49B33"
-                                BackgroundColor="DarkOrange" 
-                                Padding="0,0" 
-                                Margin="0"
-                                HorizontalOptions="FillAndExpand">
-                                <Label
-                                    Padding="5,5" 
-                                    Margin="0,0,0,0"
-                                    Text="{Binding Container_code}"
-                                    FontAttributes="Bold"
-                                    FontSize="18" 
-                                    TextColor="Black"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-                            </Border>
-                        </Grid>
-                    </Grid>
+                        </SwipeView.Content>
+                    </SwipeView>
                 </ViewCell>
             </DataTemplate>
 

@@ -63,24 +63,28 @@
                             <Grid 
                                 RowDefinitions="130"
                                 ColumnDefinitions="100,*,30">
-                                <Frame
+                                <Grid
                                     Grid.Column="0"
-                                    CornerRadius="0"
-                                    HasShadow="True"
-                                    HorizontalOptions="FillAndExpand"
-                                    VerticalOptions="FillAndExpand">
-                                    <VerticalStackLayout
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center">
-                                        <Image  
-                                            Source="{Binding Image}"
-                                            Margin="0,20,0,0"
-                                            BackgroundColor="Transparent"
-                                            Aspect="AspectFit"
-                                            HorizontalOptions="CenterAndExpand"
-                                            VerticalOptions="CenterAndExpand"/>
-                                    </VerticalStackLayout>
-                                </Frame>
+                                    BackgroundColor="White">
+                                    <Frame
+                                        CornerRadius="0"
+                                        BorderColor="Transparent"
+                                        HasShadow="True"
+                                        HorizontalOptions="FillAndExpand"
+                                        VerticalOptions="FillAndExpand">
+                                        <Grid
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center">
+                                            <Image  
+                                                Source="{Binding Image}"
+                                                Margin="0,20,0,0"
+                                                BackgroundColor="Transparent"
+                                                Aspect="AspectFit"
+                                                HorizontalOptions="CenterAndExpand"
+                                                VerticalOptions="CenterAndExpand"/>
+                                        </Grid>
+                                    </Frame>
+                                </Grid>
                                 <Grid 
                                     Padding="10,0"
                                     Grid.Column="1"

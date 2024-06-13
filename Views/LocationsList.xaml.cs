@@ -12,8 +12,6 @@ namespace TSmart.Views
         {
             InitializeComponent();
 
-
-
             switch (page)
             {
                 case "Zones":
@@ -89,6 +87,47 @@ namespace TSmart.Views
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error in OnItemTapped: {ex.Message}");
+            }
+            finally
+            {
+                _semaphoreSlim.Release();
+            }
+        }
+
+        private async void OnAddButtonTapped(object sender, EventArgs e)
+        {
+            if (_semaphoreSlim.CurrentCount == 0) return;
+            await _semaphoreSlim.WaitAsync();
+
+            try
+            {
+                var printParameters = new PrintLabels.Print25_00x25_00LabelParameters();
+
+                if (sender is View tappedElement)
+                {
+                    if (Title == "Zones")
+                    {
+                        var zoneViewModel = new APIs<LocationZone>();
+                        _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/zones");
+                        BindingContext = zoneViewModel;
+                    }
+                    else if (Title == "Areas")
+                    {
+                        
+                    }
+                    else if (Title == "Levels")
+                    {
+                        
+                    }
+                    else if (Title == "Containers")
+                    {
+                        
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
             }
             finally
             {
