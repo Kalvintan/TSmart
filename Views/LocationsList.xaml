@@ -812,12 +812,14 @@
                 HasUnevenRows="True"
                 ItemSelected="OnItemSelected">
             </ListView>
-
+            
+            
+            <!-- Activity Indicator -->
             <Frame 
                 CornerRadius="20"
                 Margin="20"
                 Opacity="1"
-                IsVisible= "{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
                 BackgroundColor="White"
                 x:Name="ActivIndicator"
                 WidthRequest="200"
@@ -825,31 +827,95 @@
                 VerticalOptions="CenterAndExpand"
                 HorizontalOptions="CenterAndExpand">
                 <Grid
-                    IsVisible="{Binding IsBusy}"
                     ColumnDefinitions="*"
                     RowDefinitions="2*,*">
                     <ActivityIndicator 
+                        Grid.Row="0"
                         x:Name="actInd"
-                        HeightRequest="50"
-                        WidthRequest="50"
+                        HeightRequest="80"
+                        WidthRequest="80"
                         IsRunning="{Binding IsBusy}"
-                        IsVisible="{Binding IsBusy}"
                         VerticalOptions="CenterAndExpand"
                         HorizontalOptions="CenterAndExpand"
                         BackgroundColor="White"
                         Color="DarkBlue"/>
-                    <Label 
+                    <VerticalStackLayout
                         Grid.Row="1"
-                        x:Name="lblActInd"
-                        Text="LOADING..."
-                        FontSize="20"
-                        TextColor="Black"
-                        FontAttributes="Bold"
-                        VerticalOptions="StartAndExpand"
-                        HorizontalOptions="CenterAndExpand"/>
+                        Margin="-10">
+                        <Label 
+                            x:Name="lblActInd"
+                            Text="LOADING"
+                            FontSize="25"
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            VerticalOptions="StartAndExpand"
+                            HorizontalOptions="CenterAndExpand"/>
+                        <Label 
+                            x:Name="lblActInd2"
+                            Text="PLEASE WAIT..."
+                            FontSize="15"
+                            TextColor="Black"
+                            VerticalOptions="StartAndExpand"
+                            HorizontalOptions="CenterAndExpand"/>
+                    </VerticalStackLayout>
                 </Grid>
             </Frame>
 
+            <Frame 
+                CornerRadius="20"
+                Margin="20"
+                Opacity="1"
+                IsVisible="{Binding IsError}"
+                BackgroundColor="White"
+                x:Name="ErrorIndicator"
+                WidthRequest="200"
+                HeightRequest="200"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="CenterAndExpand">
+                <Grid
+                    ColumnDefinitions="*"
+                    RowDefinitions="2*,*">
+                    <Grid
+                        Grid.Row="0">
+                        <Image
+                            Source="no_connection.png"
+                            HeightRequest="80"
+                            WidthRequest="80"
+                            Margin="0,0,0,-20"
+                            VerticalOptions="CenterAndExpand"
+                            HorizontalOptions="CenterAndExpand"
+                            BackgroundColor="Transparent"/>
+                        <Image
+                            Source="error.png"
+                            HeightRequest="50"
+                            WidthRequest="50"
+                            Margin="70,0,0,50"
+                            Opacity="50"
+                            VerticalOptions="CenterAndExpand"
+                            HorizontalOptions="CenterAndExpand"
+                            BackgroundColor="Transparent"/>
+                    </Grid>
+                    <VerticalStackLayout
+                        Grid.Row="1">
+                        <Label 
+                            x:Name="lblErrorInd"
+                            Text="LOADING"
+                            FontSize="20"
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            VerticalOptions="StartAndExpand"
+                            HorizontalOptions="CenterAndExpand"/>
+                        <Label 
+                            x:Name="lblErrorInd2"
+                            Text="PLEASE WAIT..."
+                            FontSize="10"
+                            TextColor="Black"
+                            VerticalOptions="StartAndExpand"
+                            HorizontalOptions="CenterAndExpand"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+            
             <!-- Label for server not found -->
             
             <Label
@@ -890,8 +956,7 @@
                         Text="NO LOCATION FOUND"
                         HorizontalOptions="Center"
                         VerticalOptions="CenterAndExpand"
-                        FontSize="24"
-                        FontFamily="Calibri"
+                        FontSize="25"
                         FontAttributes="Bold"
                         TextColor="White" />
                 </Grid>
@@ -902,7 +967,6 @@
                         HorizontalOptions="Center"
                         VerticalOptions="Start"
                         FontSize="15"
-                        FontFamily="Calibri"
                         TextColor="White" />
                 </Grid>
             </Grid>

@@ -39,7 +39,7 @@ namespace TSmart.Views
                         //page = new PrinterPage();
                         break;
                     case "Location":
-                        page = new LocationsList("Zones", null, null, null);
+                        page = new LocationsList("Zones", null);
                         Debug.WriteLine("Locations List");
                         break;
                     case "Theme":

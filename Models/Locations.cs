@@ -13,7 +13,6 @@ namespace TSmart.Models
 
     public partial class LocationArea
     {
-        public int? Zone_id { get; set; }
         public int? Area_id { get; set; }
         public string? Zone_code { get; set; }
         public string? Area_code { get; set; }
@@ -24,8 +23,6 @@ namespace TSmart.Models
 
     public partial class LocationLevel
     {
-        public int? Zone_id { get; set; }
-        public int? Area_id { get; set; }
         public int? Level_id { get; set; }
         public string? Zone_code { get; set; }
         public string? Area_code { get; set; }
@@ -37,9 +34,6 @@ namespace TSmart.Models
 
     public partial class LocationContainer
     {
-        public int? Zone_id { get; set; }
-        public int? Area_id { get; set; }
-        public int? Level_id { get; set; }
         public int? Container_id { get; set; }
         public string? Zone_code { get; set; }
         public string? Area_code { get; set; }

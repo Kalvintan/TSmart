@@ -14,6 +14,8 @@ namespace TSmart.Models
         private bool isListViewVisible;
         private bool isServerNotFound;
         private bool isNoRecordsFound;
+        private bool isError;
+        private bool isBusy;
         private List<T> records;
         public event PropertyChangedEventHandler? PropertyChanged;
         private readonly HttpClient _httpClient = new();
@@ -70,13 +72,25 @@ namespace TSmart.Models
             }
         }
 
-        private bool _isBusy;
-        public bool IsBusy
+        public bool IsError
         {
-            get => _isBusy;
+            get => isError;
             set
             {
-                _isBusy = value;
+                if (isError != value)
+                {
+                    isError = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool IsBusy
+        {
+            get => isBusy;
+            set
+            {
+                isBusy = value;
                 OnPropertyChanged();
             }
         }
@@ -111,7 +125,26 @@ namespace TSmart.Models
                 }
                 else
                 {
-                    fetchedRecords = await FetchDataAsync(url);
+                    try
+                    {
+                        var response = await _httpClient.GetStringAsync(url);
+                        var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
+                        fetchedRecords = apiResponse == null ? [] : new List<T>(apiResponse);
+                    }
+                    catch (HttpRequestException ex)
+                    {
+                        Debug.WriteLine($"HTTP Request Error: {ex.Message}");
+                        IsError = true;
+                        IsBusy = false;
+                        fetchedRecords = [];
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"General Error: {ex.Message}");
+                        IsError = true;
+                        IsBusy = false;
+                        fetchedRecords = [];
+                    }
 
                     Records = fetchedRecords;
 
@@ -138,27 +171,7 @@ namespace TSmart.Models
             finally
             {
                 IsBusy = false;
-            }
-        }
-
-        private async Task<List<T>> FetchDataAsync(string url)
-        {
-            try
-            {
-                var response = await _httpClient.GetStringAsync(url);
-                var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
-
-                return apiResponse == null ? ([]) : new List<T>(apiResponse);
-            }
-            catch (HttpRequestException ex)
-            {
-                Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                return [];
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"General Error: {ex.Message}");
-                return [];
+                IsError = false;
             }
         }
 

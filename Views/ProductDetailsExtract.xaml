@@ -125,31 +125,31 @@
                                             HorizontalOptions="Center"
                                             VerticalOptions="Start"/>
                                         <Label
-                                        Grid.Column="2"
-                                        Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
-                                        FontSize="Small"
-                                        FontAutoScalingEnabled="True"
-                                        TextColor="White"
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Start"/>
+                                            Grid.Column="2"
+                                            Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
+                                            FontSize="Small"
+                                            FontAutoScalingEnabled="True"
+                                            TextColor="White"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Start"/>
                                         <Label
-                                        Grid.Column="3"
-                                        Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
-                                        FontSize="Small"
-                                        FontAutoScalingEnabled="True"
-                                        TextColor="White"
-                                        HorizontalOptions="Start"
-                                        VerticalOptions="Start"/>
+                                            Grid.Column="3"
+                                            Text="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
+                                            FontSize="Small"
+                                            FontAutoScalingEnabled="True"
+                                            TextColor="White"
+                                            HorizontalOptions="Start"
+                                            VerticalOptions="Start"/>
                                     </Grid>
                                 </Grid>
                                 <Grid
-                                Grid.Column="2">
+                                    Grid.Column="2">
                                     <Label 
-                                    Text="&#xf105;" 
-                                    FontFamily="FontAwesome" 
-                                    FontSize="24" 
-                                    VerticalOptions="Center" 
-                                    HorizontalOptions="EndAndExpand"/>
+                                        Text="&#xf105;" 
+                                        FontFamily="FontAwesome" 
+                                        FontSize="24" 
+                                        VerticalOptions="Center" 
+                                        HorizontalOptions="EndAndExpand"/>
                                 </Grid>
                             </Grid>
                         </ViewCell>
@@ -197,8 +197,7 @@
                         Text="NO LOCATION FOUND"
                         HorizontalOptions="Center"
                         VerticalOptions="CenterAndExpand"
-                        FontSize="24"
-                        FontFamily="Calibri"
+                        FontSize="25"
                         FontAttributes="Bold"
                         TextColor="White" />
                 </Grid>
@@ -209,7 +208,6 @@
                         HorizontalOptions="Center"
                         VerticalOptions="Start"
                         FontSize="15"
-                        FontFamily="Calibri"
                         TextColor="White" />
                 </Grid>
             </Grid>

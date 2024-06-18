@@ -3,6 +3,7 @@ using TSmart.Models;
 using System.Text;
 using System.Net.Http.Headers;
 using TSmart.Controllers;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace TSmart.Views
 {
@@ -69,7 +70,7 @@ namespace TSmart.Views
 
             //await Navigation.PushAsync(new ProductDetailsInput(test));
 
-            var viewModel = new APIs<ProductDetails>();
+            //var viewModel = new APIs<ProductDetails>();
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)
