@@ -3,6 +3,8 @@ using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Util;
+using AndroidX.Core.App;
+using AndroidX.Core.Content;
 using CommunityToolkit.Mvvm.Messaging;
 using TSmart.Models;
 
@@ -12,6 +14,11 @@ namespace TSmart
     [Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
     public class MainActivity : MauiAppCompatActivity
     {
+        const int RequestCameraId = 0;
+        readonly string[] PermissionsCamera =
+        {
+            Android.Manifest.Permission.Camera
+        };
 
         protected override void OnCreate(Bundle savedInstanceState)
         {
@@ -24,6 +31,11 @@ namespace TSmart
             filter.AddCategory("android.intent.category.DEFAULT");
 
             RegisterReceiver(new DataWedgeReceiver(), filter);
+
+            if (ContextCompat.CheckSelfPermission(this, Android.Manifest.Permission.Camera) != (int)Permission.Granted)
+            {
+                ActivityCompat.RequestPermissions(this, PermissionsCamera, RequestCameraId);
+            }
         }
 
         [BroadcastReceiver(Enabled = true)]
@@ -37,7 +49,7 @@ namespace TSmart
                     {
                         string? scannedData = intent.GetStringExtra("com.symbol.datawedge.data_string");
                         Log.Info("DataWedgeScan", $"Scanned Data: {scannedData}");
-                        WeakReferenceMessenger.Default.Send<OpenInventoryMenuMessage>(new OpenInventoryMenuMessage()
+                        WeakReferenceMessenger.Default.Send(new OpenInventoryMenuMessage()
                         {
                             Result = scannedData
 
@@ -50,10 +62,5 @@ namespace TSmart
                 }
             }
         }
-
-        //public override void OnBackPressed()
-        //{
-        //    Toast.MakeText(this, "Back button pressed!", ToastLength.Short).Show();
-        //}
     }
 }

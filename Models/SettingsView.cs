@@ -21,14 +21,14 @@ namespace TSmart.Models
         public SettingsViewModel()
         {
             Settings =
-        [
-            new SettingsView { SettingImage = "profile.png", SettingTitle = "Profile", SettingDescription = "Manage your profile settings" },
-            new SettingsView { SettingImage = "location.png", SettingTitle = "Location", SettingDescription = "Set your preferred locations" },
-            new SettingsView { SettingImage = "theme.png", SettingTitle = "Theme", SettingDescription = "Customize the application theme" },
-            new SettingsView { SettingImage = "printer.png", SettingTitle = "Printer", SettingDescription = "Configure your printer settings" },
-            new SettingsView { SettingImage = "about.png", SettingTitle = "About", SettingDescription = "Learn more about this application" },
-            new SettingsView { SettingImage = "logout.png", SettingTitle = "Log Out", SettingDescription = "Sign out of the application" }
-        ];
+                [
+                    new SettingsView { SettingImage = "profile.png", SettingTitle = "Profile", SettingDescription = "Manage your profile settings" },
+                    new SettingsView { SettingImage = "location.png", SettingTitle = "Location", SettingDescription = "Set your preferred locations" },
+                    new SettingsView { SettingImage = "theme.png", SettingTitle = "Theme", SettingDescription = "Customize the application theme" },
+                    new SettingsView { SettingImage = "printer.png", SettingTitle = "Printer", SettingDescription = "Configure your printer settings" },
+                    new SettingsView { SettingImage = "about.png", SettingTitle = "About", SettingDescription = "Learn more about this application" },
+                    new SettingsView { SettingImage = "logout.png", SettingTitle = "Log Out", SettingDescription = "Sign out of the application" }
+                ];
         }
     }
 }

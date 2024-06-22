@@ -1,4 +1,5 @@
 ﻿using TSmart.Models;
+using TSmart.ViewModels;
 using System.Diagnostics;
 using TSmart.Controllers;
 
@@ -32,7 +33,7 @@ namespace TSmart.Views
                     currentID = locationID ?? 0;
                     BindingContext = areaViewModel;
                     break;
-                case "Levels":     
+                case "Levels":
                     levelViewModel = new APIs<LocationLevel>();
                     _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/?Area_id={locationID}");
                     Title = "Levels";
@@ -111,36 +112,19 @@ namespace TSmart.Views
             {
                 if (Title == "Zones")
                 {
-                    var zoneViewModel = new APIs<LocationZone>();
-                    _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/lastCode");
-                    BindingContext = zoneViewModel;
-
-                    await Navigation.PushAsync(new LocationsEditor("Zone"));
-
-                    //var zone = new LocationZone()
-                    //{
-                    //    Zone_id = 1
-                    //};
-
-                    //var zoneViewModel = new APIs<LocationZone>();
-                    //var result = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/insert", zone);
-                    //if (result)
-                    //{
-                    //    _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/");
-                    //    BindingContext = zoneViewModel;
-                    //}
+                    await Navigation.PushAsync(new LocationsEditor("Zones", null));
                 }
                 else if (Title == "Areas")
                 {
-                    Debug.WriteLine($"Your are in Areas with Zones {currentID} ");
+                    await Navigation.PushAsync(new LocationsEditor("Areas", currentID));
                 }
                 else if (Title == "Levels")
                 {
-                    Debug.WriteLine($"Your are in Levels with Areas {currentID} ");
+                    await Navigation.PushAsync(new LocationsEditor("Levels", currentID));
                 }
                 else if (Title == "Containers")
                 {
-                    Debug.WriteLine($"Your are in Containers with Areas {currentID} ");
+                    await Navigation.PushAsync(new LocationsEditor("Containers", currentID));
                 }
             }
             catch (Exception ex)
@@ -211,7 +195,7 @@ namespace TSmart.Views
                                 NumberOfCopies = 1,
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
-                                UUID = selectedZone.Zone_uuid,
+                                UUID = selectedZone.UUID,
                                 Code = selectedZone.Zone_code
                             };
                         }
@@ -225,7 +209,7 @@ namespace TSmart.Views
                                 NumberOfCopies = 1,
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
-                                UUID = selectedArea.Area_uuid,
+                                UUID = selectedArea.UUID,
                                 Code = selectedArea.Area_code
                             };
                         }
@@ -239,7 +223,7 @@ namespace TSmart.Views
                                 NumberOfCopies = 1,
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
-                                UUID = selectedLevel.Level_uuid,
+                                UUID = selectedLevel.UUID,
                                 Code = selectedLevel.Level_code
                             };
                         }
@@ -253,7 +237,7 @@ namespace TSmart.Views
                                 NumberOfCopies = 1,
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
-                                UUID = selectedContainer.Container_uuid,
+                                UUID = selectedContainer.UUID,
                                 Code = selectedContainer.Container_code
                             };
                         }

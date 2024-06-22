@@ -16,7 +16,7 @@ namespace TSmart.Views
             Title = "Product Details";
 
             var viewModel = new APIs<ProductDetails>();
-            _ = viewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port02}/api/product_search?Barcode={data}");
+            _ = viewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}");
             BindingContext = viewModel;
 
             StartCountdownTimer();

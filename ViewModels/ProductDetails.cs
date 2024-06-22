@@ -192,10 +192,10 @@ namespace TSmart.ViewModels
             var _vendorApi = new APIs<ProductVendors>();
             var _unitApi = new APIs<ProductUnits>();
 
-            await _brandApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/brands");
-            await _categoryApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/categories");
-            await _vendorApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/vendors");
-            await _unitApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/api/units");
+            await _brandApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/brands");
+            await _categoryApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/categories");
+            await _vendorApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/vendors");
+            await _unitApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/units");
 
             Brands = new List<ProductBrands>(_brandApi.Records);
             Categories = new List<ProductCategories>(_categoryApi.Records);

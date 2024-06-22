@@ -9,7 +9,7 @@ namespace TSmart
             InitializeComponent();
 
             MainPage = new NavigationPage( new DashboardPage());
-            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NBaF5cXmZCf1FpRmJGdld5fUVHYVZUTXxaS00DNHVRdkdnWXpceXVQRmFeV0N+WkM=");
+            //Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NBaF5cXmZCf1FpRmJGdld5fUVHYVZUTXxaS00DNHVRdkdnWXpceXVQRmFeV0N+WkM=");
         }
     }
 }

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:dxe="clr-namespace:DevExpress.Maui.Editors;assembly=DevExpress.Maui.Editors"
+    xmlns:dx="clr-namespace:DevExpress.Maui.Core;assembly=DevExpress.Maui.Core"
     xmlns:dxco="clr-namespace:DevExpress.Maui.Controls;assembly=DevExpress.Maui.Controls"
     x:Class="TSmart.Views.ProductDetailsInput"
     xmlns:local="clr-namespace:TSmart.ViewModels">
@@ -188,9 +189,9 @@
                     BackgroundColor="DarkRed" 
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 5,0,5,0">
-                    <dxco:SimpleButton  
+                    <dx:DXButton  
                         Grid.Column="0"
-                        Text="-" 
+                        Content="-" 
                         FontSize="30"
                         FontAttributes="Bold"
                         BackgroundColor="Transparent"          
@@ -230,9 +231,9 @@
                     Stroke="Transparent"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 0,5,0,5">
-                    <dxco:SimpleButton
+                    <dx:DXButton
                         Grid.Column="2"
-                        Text="+" 
+                        Content="+" 
                         FontSize="30"
                         FontAttributes="Bold"
                         BackgroundColor="Transparent"          
@@ -246,15 +247,15 @@
             </Grid>
 
             <!-- Save Button -->
-            <dxco:SimpleButton 
+            <dx:DXButton   
                 Margin="0,20,0,0"
                 x:Name="SaveButton" 
-                Text = "SAVE"
+                
+                Content="SAVE"
                 FontSize="30"
                 FontAttributes="Bold"
                 BackgroundColor="DarkGreen"
                 TextColor="White"
-                CornerMode = "Round"  
                 MinimumHeightRequest="60"
                 CornerRadius="5"
                 Command="{Binding SaveCommand}"/>
