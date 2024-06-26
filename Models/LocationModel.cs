@@ -11,7 +11,8 @@ namespace TSmart.Models
         private string? description;
         private bool? movable;
         private string? uuid;
-        private string? image;
+        private string? imagePath;
+        private string? imageName;
 
         public int? Zone_id
         {
@@ -73,14 +74,27 @@ namespace TSmart.Models
                 }
             }
         }
-        public string? Image
+        public string? ImagePath
         {
-            get => image;
+            get => imagePath;
             set
             {
-                if (image != value)
+                if (imagePath != value)
                 {
-                    image = value;
+                    imagePath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImageName
+        {
+            get => imageName;
+            set
+            {
+                if (imageName != value)
+                {
+                    imageName = value;
                     OnPropertyChanged();
                 }
             }
@@ -94,52 +108,457 @@ namespace TSmart.Models
         }
     }
 
-    public partial class LocationArea
+    public class LocationArea : INotifyPropertyChanged
     {
-        public int? Area_id { get; set; }
-        public string? Zone_code { get; set; }
-        public string? Area_code { get; set; }
-        public string? Description { get; set; }
-        public bool? Movable { get; set; }
-        public string? UUID { get; set; }
-        public string? Image { get; set; }
+        private int? zone_id;
+        private int? area_id;
+        private string? zone_code;
+        private string? area_code;
+        private string? description;
+        private bool? movable;
+        private string? uuid;
+        private string? imagePath;
+        private string? imageName;
+
+        public int? Zone_id
+        {
+            get => zone_id;
+            set
+            {
+                if (zone_id != value)
+                {
+                    zone_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public int? Area_id
+        {
+            get => area_id;
+            set
+            {
+                if (area_id != value)
+                {
+                    area_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Zone_code
+        {
+            get => zone_code;
+            set
+            {
+                if (zone_code != value)
+                {
+                    zone_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Area_code
+        {
+            get => area_code;
+            set
+            {
+                if (area_code != value)
+                {
+                    area_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Description
+        {
+            get => description;
+            set
+            {
+                if (description != value)
+                {
+                    description = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? Movable
+        {
+            get => movable;
+            set
+            {
+                if (movable != value)
+                {
+                    movable = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? UUID
+        {
+            get => uuid;
+            set
+            {
+                if (uuid != value)
+                {
+                    uuid = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImagePath
+        {
+            get => imagePath;
+            set
+            {
+                if (imagePath != value)
+                {
+                    imagePath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImageName
+        {
+            get => imageName;
+            set
+            {
+                if (imageName != value)
+                {
+                    imageName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 
-    public partial class LocationLevel
+    public class LocationLevel : INotifyPropertyChanged
     {
-        public int? Level_id { get; set; }
-        public string? Zone_code { get; set; }
-        public string? Area_code { get; set; }
-        public string? Level_code { get; set; }
-        public string? Description { get; set; }
-        public bool? Movable { get; set; }
-        public string? UUID { get; set; }
-        public string? Image { get; set; }    
+        private int? area_id;
+        private int? level_id;
+        private string? zone_code;
+        private string? area_code;
+        private string? level_code;
+        private string? description;
+        private bool? movable;
+        private string? uuid;
+        private string? imagePath;
+        private string? imageName;
+
+        public int? Area_id
+        {
+            get => area_id;
+            set
+            {
+                if (area_id != value)
+                {
+                    area_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public int? Level_id
+        {
+            get => level_id;
+            set
+            {
+                if (level_id != value)
+                {
+                    level_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Zone_code
+        {
+            get => zone_code;
+            set
+            {
+                if (zone_code != value)
+                {
+                    zone_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Area_code
+        {
+            get => area_code;
+            set
+            {
+                if (area_code != value)
+                {
+                    area_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Level_code
+        {
+            get => level_code;
+            set
+            {
+                if (level_code != value)
+                {
+                    level_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Description
+        {
+            get => description;
+            set
+            {
+                if (description != value)
+                {
+                    description = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? Movable
+        {
+            get => movable;
+            set
+            {
+                if (movable != value)
+                {
+                    movable = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? UUID
+        {
+            get => uuid;
+            set
+            {
+                if (uuid != value)
+                {
+                    uuid = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImagePath
+        {
+            get => imagePath;
+            set
+            {
+                if (imagePath != value)
+                {
+                    imagePath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImageName
+        {
+            get => imageName;
+            set
+            {
+                if (imageName != value)
+                {
+                    imageName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 
-    public partial class LocationContainer
+    public class LocationContainer : INotifyPropertyChanged
     {
-        public int? Container_id { get; set; }
-        public string? Zone_code { get; set; }
-        public string? Area_code { get; set; }
-        public string? Level_code { get; set; }
-        public string? Container_code { get; set; }
-        public string? Description { get; set; }
-        public bool? Movable { get; set; }
-        public string? UUID { get; set; }
-        public string? Image { get; set; }
-    }
+        private int? level_id;
+        private int? container_id;
+        private string? zone_code;
+        private string? area_code;
+        private string? level_code;
+        private string? container_code;
+        private string? description;
+        private bool? movable;
+        private string? uuid;
+        private string? imagePath;
+        private string? imageName;
 
-    public partial class LocationModel
-    {
-        public int? Location_id { get; set; }
-        public string? Zone_code { get; set; }
-        public string? Area_code { get; set; }
-        public string? Level_code { get; set; }
-        public string? Container_code { get; set; }
-        public string? Description { get; set; }
-        public bool? Movable { get; set; }
-        public string? UUID { get; set; }
+        public int? Level_id
+        {
+            get => level_id;
+            set
+            {
+                if (level_id != value)
+                {
+                    level_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public int? Container_id
+        {
+            get => container_id;
+            set
+            {
+                if (container_id != value)
+                {
+                    container_id = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Zone_code
+        {
+            get => zone_code;
+            set
+            {
+                if (zone_code != value)
+                {
+                    zone_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Area_code
+        {
+            get => area_code;
+            set
+            {
+                if (area_code != value)
+                {
+                    area_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Level_code
+        {
+            get => level_code;
+            set
+            {
+                if (level_code != value)
+                {
+                    level_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Container_code
+        {
+            get => container_code;
+            set
+            {
+                if (container_code != value)
+                {
+                    container_code = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? Description
+        {
+            get => description;
+            set
+            {
+                if (description != value)
+                {
+                    description = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? Movable
+        {
+            get => movable;
+            set
+            {
+                if (movable != value)
+                {
+                    movable = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? UUID
+        {
+            get => uuid;
+            set
+            {
+                if (uuid != value)
+                {
+                    uuid = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImagePath
+        {
+            get => imagePath;
+            set
+            {
+                if (imagePath != value)
+                {
+                    imagePath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImageName
+        {
+            get => imageName;
+            set
+            {
+                if (imageName != value)
+                {
+                    imageName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 
     public class MyTemplateSelector : DataTemplateSelector

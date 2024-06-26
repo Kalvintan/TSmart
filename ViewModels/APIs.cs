@@ -207,6 +207,20 @@ namespace TSmart.Models
             }
         }
 
+        public async Task<string> UploadImageToFlask(string filePath)
+        {
+            using var content = new MultipartFormDataContent();
+            var fileContent = new StreamContent(File.OpenRead(filePath));
+            fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
+            content.Add(fileContent, "file", Path.GetFileName(filePath));
+
+            var response = await _httpClient.PostAsync($"{AppConfig.Host}:{AppConfig.Port01}/images/upload", content);
+            response.EnsureSuccessStatusCode();
+
+            var responseContent = await response.Content.ReadAsStringAsync();
+            return responseContent;
+        }
+
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

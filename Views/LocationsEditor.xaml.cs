@@ -5,6 +5,7 @@ using TSmart.Controllers;
 using System.Diagnostics;
 using static TSmart.Views.LocationsEditor;
 using System.Collections.ObjectModel;
+using Microsoft.Maui.Controls;
 
 
 namespace TSmart.Views
@@ -12,8 +13,11 @@ namespace TSmart.Views
     public partial class LocationsEditor : ContentPage
     {
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
-
+        private static readonly HttpClient httpClient = new();
         string newFilePath;
+        string imagePath;
+
+        private LocationZone _currentLocationZone;
 
         public LocationsEditor(string page, int? locationID)
         {
@@ -45,39 +49,80 @@ namespace TSmart.Views
             }
         }
 
-        private static readonly HttpClient httpClient = new();
-
         private async void OnImageTapped(object sender, EventArgs e)
         {
             if (_semaphoreSlim.CurrentCount == 0) return;
             await _semaphoreSlim.WaitAsync();
 
-
             try
             {
-                var file = await MediaPicker.CapturePhotoAsync();
-                await LoadPhotoAsync(file);
+                Guid newUuid = UUID7Generator.NewUuid7();
 
-                async Task LoadPhotoAsync(FileResult photo)
+                var frame = (Frame)sender;
+                var tappedItem = frame.BindingContext;
+
+                string uniqueFileName = $"{newUuid.ToString("N").ToUpper()}.jpg";
+
+                if (tappedItem is LocationZone locationZone)
                 {
+                    var photo = await MediaPicker.CapturePhotoAsync();
+
                     if (photo != null)
                     {
-                        var localFilePath = Path.Combine(FileSystem.AppDataDirectory, photo.FileName);
-                        using (var stream = await photo.OpenReadAsync())
-                        using (var newStream = File.OpenWrite(localFilePath))
-                        {
-                            await stream.CopyToAsync(newStream);
-                        }
-
-                        IsBusy = true;
-                        await UploadImageToFlaskAsync(photo);
+                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, photo.FileName);
+                        //using var stream = await photo.OpenReadAsync();
+                        //using var newStream = File.OpenWrite(imagePath);
+                        //await stream.CopyToAsync(newStream);
+                        locationZone.ImagePath = photo.FullPath;
+                        locationZone.ImageName = photo.FileName;
+                        OnPropertyChanged(nameof(locationZone.ImagePath));
                     }
-
-                    //PhotoPath = newFile;
-                    //imgTesting.Source = PhotoPath;//Show on the front page
                 }
-                //await Navigation.PushAsync(new AddZone());
-                //await Navigation.PushAsync(new TestMenu());
+                else if (tappedItem is LocationArea locationArea)
+                {
+                    var photo = await MediaPicker.CapturePhotoAsync();
+
+                    if (photo != null)
+                    {
+                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, uniqueFileName);
+                        //using var stream = await photo.OpenReadAsync();
+                        //using var newStream = File.OpenWrite(imagePath);
+                        //await stream.CopyToAsync(newStream);
+                        locationArea.ImagePath = photo.FullPath;
+                        locationArea.ImageName = photo.FileName;
+                        OnPropertyChanged(nameof(locationArea.ImagePath));
+                    }
+                }
+                else if (tappedItem is LocationLevel locationLevel)
+                {
+                    var photo = await MediaPicker.CapturePhotoAsync();
+
+                    if (photo != null)
+                    {
+                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, uniqueFileName);
+                        //using var stream = await photo.OpenReadAsync();
+                        //using var newStream = File.OpenWrite(imagePath);
+                        //await stream.CopyToAsync(newStream);
+                        locationLevel.ImagePath = photo.FullPath;
+                        locationLevel.ImageName = photo.FileName;
+                        OnPropertyChanged(nameof(locationLevel.ImagePath));
+                    }
+                }
+                else if (tappedItem is LocationContainer locationContainer)
+                {
+                    var photo = await MediaPicker.CapturePhotoAsync();
+
+                    if (photo != null)
+                    {
+                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, uniqueFileName);
+                        //using var stream = await photo.OpenReadAsync();
+                        //using var newStream = File.OpenWrite(imagePath);
+                        //await stream.CopyToAsync(newStream);
+                        locationContainer.ImagePath = photo.FullPath;
+                        locationContainer.ImageName = photo.FileName;
+                        OnPropertyChanged(nameof(locationContainer.ImagePath));
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -118,8 +163,8 @@ namespace TSmart.Views
                         var tappedItem = frame.BindingContext;
                         if (tappedItem is LocationZone locationZone)
                         {
-                            locationZone.Image = filePath;
-                            OnPropertyChanged(nameof(locationZone.Image));
+                            locationZone.ImagePath = filePath;
+                            OnPropertyChanged(nameof(locationZone.ImagePath));
                         }
                     }
                     else
@@ -134,53 +179,98 @@ namespace TSmart.Views
             }
         }
 
-        private readonly string username = "your_username";
-        private readonly string password = "your_password";
-
-        private static void SetBasicAuth(string user, string pass)
-        {
-            var authToken = Encoding.ASCII.GetBytes($"{user}:{pass}");
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authToken));
-        }
-
-        public async Task UploadImageToFlaskAsync(FileResult photo)
-        {
-            if (photo == null)
-                return;
-
-            newFilePath = Path.Combine(FileSystem.CacheDirectory, photo.FileName);
-            using (var stream = await photo.OpenReadAsync())
-            using (var newStream = File.OpenWrite(newFilePath))
-                await stream.CopyToAsync(newStream);
-
-            IsBusy = false;
-        }
-
-        public async Task<string> UploadFileAsync(string filePath)
-        {
-            SetBasicAuth(username, password);
-
-            using var content = new MultipartFormDataContent();
-            var fileContent = new StreamContent(File.OpenRead(filePath));
-            fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
-            content.Add(fileContent, "file", Path.GetFileName(filePath));
-
-            var response = await httpClient.PostAsync($"{AppConfig.Host}:{AppConfig.Port01}/images/upload", content);
-            response.EnsureSuccessStatusCode();
-
-            var responseContent = await response.Content.ReadAsStringAsync();
-            return responseContent;
-        }
-
-        private async void OnReprintButtonTapped(object sender, EventArgs e)
+        private async void OnBtnSaveTapped(object sender, EventArgs e)
         {
             if (_semaphoreSlim.CurrentCount == 0) return;
             await _semaphoreSlim.WaitAsync();
 
             try
             {
-                var result = await UploadFileAsync(newFilePath);
-                Console.WriteLine(result);
+                Guid newUuid = UUID7Generator.NewUuid7();
+                switch (BindingContext)
+                {
+                    case APIs<LocationZone> zoneViewModel:
+                        {
+                            if (zoneViewModel != null)
+                            {
+                                string response = await zoneViewModel.UploadImageToFlask(zoneViewModel.Records[0].ImagePath);
+
+                                var locationZone = new LocationZone
+                                {
+                                    Zone_code = zoneViewModel.Records[0].Zone_code,
+                                    Description = zoneViewModel.Records[0].Description,
+                                    Movable = zoneViewModel.Records[0].Movable,
+                                    UUID = newUuid.ToString("N").ToUpper(),
+                                    ImageName = zoneViewModel.Records[0].ImageName
+                                };
+
+                                await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/", locationZone);
+                            }
+
+                            
+                            break;
+                        }
+                    case APIs<LocationArea> areaViewModel:
+                        {
+                            if (areaViewModel != null)
+                            {
+                                string response = await areaViewModel.UploadImageToFlask(areaViewModel.Records[0].ImagePath);
+
+                                var locationArea = new LocationArea
+                                {
+                                    Zone_id = areaViewModel.Records[0].Zone_id,
+                                    Area_code = areaViewModel.Records[0].Area_code,
+                                    Description = areaViewModel.Records[0].Description,
+                                    Movable = areaViewModel.Records[0].Movable,
+                                    UUID = newUuid.ToString("N").ToUpper(),
+                                    ImageName = areaViewModel.Records[0].ImageName
+                                };
+
+                                await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/", locationArea);
+                            }
+                            break;
+                        }
+                    case APIs<LocationLevel> levelViewModel:
+                        {
+                            if (levelViewModel != null)
+                            {
+                                string response = await levelViewModel.UploadImageToFlask(levelViewModel.Records[0].ImagePath);
+
+                                var locationLevel = new LocationLevel
+                                {
+                                    Area_id = levelViewModel.Records[0].Area_id,
+                                    Level_code = levelViewModel.Records[0].Level_code,
+                                    Description = levelViewModel.Records[0].Description,
+                                    Movable = levelViewModel.Records[0].Movable,
+                                    UUID = newUuid.ToString("N").ToUpper(),
+                                    ImageName = levelViewModel.Records[0].ImageName
+                                };
+
+                                await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/", locationLevel);
+                            }
+                            break;
+                        }
+                    case APIs<LocationContainer> containerViewModel:
+                        {
+                            if (containerViewModel != null)
+                            {
+                                string response = await containerViewModel.UploadImageToFlask(containerViewModel.Records[0].ImagePath);
+
+                                var locationContainer = new LocationContainer
+                                {
+                                    Level_id = containerViewModel.Records[0].Level_id,
+                                    Container_code = containerViewModel.Records[0].Container_code,
+                                    Description = containerViewModel.Records[0].Description,
+                                    Movable = containerViewModel.Records[0].Movable,
+                                    UUID = newUuid.ToString("N").ToUpper(),
+                                    ImageName = containerViewModel.Records[0].ImageName
+                                };
+
+                                await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/", locationContainer);
+                            }
+                            break;
+                        }
+                }
             }
             catch (Exception ex)
             {

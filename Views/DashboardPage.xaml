@@ -67,7 +67,13 @@
                                 Source="inventories.png"
                                 HeightRequest="70"
                                 WidthRequest="70"
-                                HorizontalOptions="Center"/>
+                                HorizontalOptions="Center">
+                                <Image.Shadow>
+                                    <Shadow Brush="Black"
+                                        Offset="5,5"
+                                        Opacity="0.5" />
+                                </Image.Shadow>
+                            </Image>
                             <Label
                                 Text="INVENTORY"
                                 FontAttributes="Bold"
@@ -88,7 +94,13 @@
                                 Source="report.png"
                                 HeightRequest="70"
                                 WidthRequest="70"
-                                HorizontalOptions="Center"/>
+                                HorizontalOptions="Center">
+                                <Image.Shadow>
+                                    <Shadow Brush="Black"
+                                        Offset="5,5"
+                                        Opacity="0.5" />
+                                </Image.Shadow>
+                            </Image>
                             <Label
                                 Text="REPORT"
                                 FontAttributes="Bold"
@@ -122,7 +134,13 @@
                                 Source="settings.png"
                                 HeightRequest="70"
                                 WidthRequest="70"
-                                HorizontalOptions="Center"/>
+                                HorizontalOptions="Center">
+                                <Image.Shadow>
+                                    <Shadow Brush="Black"
+                                        Offset="5,5"
+                                        Opacity="0.5" />
+                                </Image.Shadow>
+                            </Image>
                             <Label
                                 Text="SETTINGS"
                                 FontAttributes="Bold"
@@ -149,7 +167,13 @@
                                 Source="test.png"
                                 HeightRequest="70"
                                 WidthRequest="70"
-                                HorizontalOptions="Center"/>
+                                HorizontalOptions="Center">
+                                <Image.Shadow>
+                                    <Shadow Brush="Black"
+                                        Offset="5,5"
+                                        Opacity="0.5" />
+                                </Image.Shadow>
+                            </Image>
                             <Label
                                 Text="TEST"
                                 FontAttributes="Bold"

@@ -5,6 +5,7 @@
 	xmlns:local="clr-namespace:TSmart.Models"
 	xmlns:pages="clr-namespace:TSmart.Views"
 	xmlns:controllers="clr-namespace:TSmart.Controllers"
+	xmlns:dx="clr-namespace:DevExpress.Maui.Core;assembly=DevExpress.Maui.Core"
 	x:Class="TSmart.Views.LocationsEditor"
 	Title="Location">
 
@@ -23,7 +24,7 @@
 				<StackLayout>
 					<Grid
 						Margin="20"
-						RowDefinitions="80,*">
+						RowDefinitions="80,250,80">
 						<Grid
 							Grid.Row="0"
 							HeightRequest="80">
@@ -45,7 +46,8 @@
 						<Frame
 							Grid.Row="1"
 							CornerRadius="0"
-							HasShadow="True"
+							HasShadow="False"
+							BorderColor="White"
 							HorizontalOptions="FillAndExpand"
 							VerticalOptions="FillAndExpand">
 
@@ -53,16 +55,26 @@
 								<TapGestureRecognizer Tapped="OnImageTapped"/>
 							</Frame.GestureRecognizers>
 
-							<VerticalStackLayout
-								HorizontalOptions="Center"
-								VerticalOptions="Center">
-								<Image
-									Source="{Binding Image}"
-									BackgroundColor="White"
-									Aspect="AspectFill"
-									HeightRequest="200"/>
-							</VerticalStackLayout>
+							<Image
+								Source="{Binding ImagePath}"
+								BackgroundColor="White"
+								Aspect="AspectFit"
+								HorizontalOptions="FillAndExpand"
+								VerticalOptions="FillAndExpand"/>
 						</Frame>
+						<!-- Save Button -->
+						<dx:DXButton   
+							Grid.Row="2"
+							Margin="0,0,0,0"
+							x:Name="SaveButton" 
+							Clicked="OnBtnSaveTapped"
+							Content="SAVE"
+							FontSize="18"
+							FontAttributes="Bold"
+							BackgroundColor="DarkGreen"
+							TextColor="White"
+							MinimumHeightRequest="80"
+							CornerRadius="0"/>
 					</Grid>
 				</StackLayout>
 			</DataTemplate>
@@ -70,141 +82,312 @@
 				<StackLayout>
 					<Grid
 						Margin="20"
-						RowDefinitions="80,*">
+						RowDefinitions="80,200,80">
 						<Grid
-							Grid.Row="0"
-							HeightRequest="80">
-							<Border
-								StrokeShape="RoundRectangle 0,0,0,0"
-								StrokeThickness="0"
-								Stroke="#C49B33"
-								BackgroundColor="IndianRed" 
-								HorizontalOptions="FillAndExpand">
-								<Label
-									Text="{Binding Zone_code}"
-									FontAttributes="Bold"
-									FontSize="18" 
-									TextColor="Black"                           
-									HorizontalOptions="Center"
-									VerticalOptions="Center"/>
-							</Border>
+							RowDefinitions="*,*">
+							<Grid
+								Grid.Row="0">
+								<Border
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="IndianRed" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Zone_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"                           
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+							</Grid>
+							<Grid
+								Grid.Row="1">
+								<Border
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="CornflowerBlue" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="5,5" 
+										Margin="0,0,0,0"
+										Text="{Binding Area_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+							</Grid>
 						</Grid>
-                        <Frame
+						<Frame
 							Grid.Row="1"
 							CornerRadius="0"
 							HasShadow="True"
+							BorderColor="White"
 							HorizontalOptions="FillAndExpand"
 							VerticalOptions="FillAndExpand">
 
-                            <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnImageTapped"/>
-                            </Frame.GestureRecognizers>
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnImageTapped"/>
+							</Frame.GestureRecognizers>
 
-                            <VerticalStackLayout
-								HorizontalOptions="Center"
-								VerticalOptions="Center">
-                                <Image
-									Source="{Binding Image}"
-									BackgroundColor="White"
-									Aspect="AspectFill"
-									HeightRequest="200"/>
-                            </VerticalStackLayout>
-                        </Frame>
-                    </Grid>
+							<Image
+								Source="{Binding Image}"
+								BackgroundColor="White"
+								Aspect="AspectFill"
+								HorizontalOptions="FillAndExpand"
+								VerticalOptions="FillAndExpand"/>
+						</Frame>
+						<!-- Save Button -->
+						<dx:DXButton   
+							Grid.Row="2"
+							Margin="0,0,0,0"
+							x:Name="SaveButton" 
+							Clicked="OnBtnSaveTapped"
+							Content="SAVE"
+							FontSize="18"
+							FontAttributes="Bold"
+							BackgroundColor="DarkGreen"
+							TextColor="White"
+							MinimumHeightRequest="80"
+							CornerRadius="0"/>
+					</Grid>
 				</StackLayout>
 			</DataTemplate>
 			<DataTemplate x:Key="ModelCTemplate">
 				<StackLayout>
 					<Grid
 						Margin="20"
-						RowDefinitions="80,*">
+						RowDefinitions="80,200,80">
 						<Grid
-							Grid.Row="0"
-							HeightRequest="80">
+							RowDefinitions="*,*">
+							<Grid
+								Grid.Row="0"
+								ColumnDefinitions="*,*">
+								<Border
+									Grid.Column="0"
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="IndianRed" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Zone_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"                           
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+								<Border
+									Grid.Column="1"
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="CornflowerBlue" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Area_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+							</Grid>
 							<Border
+								Grid.Row="1"
 								StrokeShape="RoundRectangle 0,0,0,0"
 								StrokeThickness="0"
 								Stroke="#C49B33"
-								BackgroundColor="IndianRed" 
+								BackgroundColor="DarkSeaGreen" 
+								Padding="0,0" 
+								Margin="0"
 								HorizontalOptions="FillAndExpand">
 								<Label
-									Text="{Binding Zone_code}"
+									Padding="5,5" 
+									Margin="0,0,0,0"
+									Text="{Binding Level_code}"
 									FontAttributes="Bold"
 									FontSize="18" 
-									TextColor="Black"                           
+									TextColor="Black"
 									HorizontalOptions="Center"
 									VerticalOptions="Center"/>
 							</Border>
 						</Grid>
-                        <Frame
+						<Frame
 							Grid.Row="1"
 							CornerRadius="0"
 							HasShadow="True"
+							BorderColor="White"
 							HorizontalOptions="FillAndExpand"
 							VerticalOptions="FillAndExpand">
 
-                            <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnImageTapped"/>
-                            </Frame.GestureRecognizers>
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnImageTapped"/>
+							</Frame.GestureRecognizers>
 
-                            <VerticalStackLayout
-								HorizontalOptions="Center"
-								VerticalOptions="Center">
-                                <Image
-									Source="{Binding Image}"
-									BackgroundColor="White"
-									Aspect="AspectFill"
-									HeightRequest="200"/>
-                            </VerticalStackLayout>
-                        </Frame>
-                    </Grid>
+							<Image
+								Source="{Binding Image}"
+								BackgroundColor="White"
+								Aspect="AspectFill"
+								HorizontalOptions="FillAndExpand"
+								VerticalOptions="FillAndExpand"/>
+						</Frame>
+						<!-- Save Button -->
+						<dx:DXButton   
+							Grid.Row="2"
+							Margin="0,0,0,0"
+							x:Name="SaveButton" 
+							Clicked="OnBtnSaveTapped"
+							Content="SAVE"
+							FontSize="18"
+							FontAttributes="Bold"
+							BackgroundColor="DarkGreen"
+							TextColor="White"
+							MinimumHeightRequest="80"
+							CornerRadius="0"/>
+					</Grid>
 				</StackLayout>
 			</DataTemplate>
 			<DataTemplate x:Key="ModelDTemplate">
 				<StackLayout>
 					<Grid
 						Margin="20"
-						RowDefinitions="80,160">
+						RowDefinitions="80,200,80">
 						<Grid
-							Grid.Row="0"
-							HeightRequest="80">
+							RowDefinitions="*,*">
+							<Grid
+								Grid.Row="0"
+								ColumnDefinitions="*,*,*">
+								<Border
+									Grid.Column="0"
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="IndianRed" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Zone_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"                           
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+								<Border
+									Grid.Column="1"
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="CornflowerBlue" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Area_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+								<Border
+									Grid.Column="2"
+									StrokeShape="RoundRectangle 0,0,0,0"
+									StrokeThickness="0"
+									Stroke="#C49B33"
+									BackgroundColor="DarkSeaGreen" 
+									Padding="0,0" 
+									Margin="0"
+									HorizontalOptions="FillAndExpand">
+									<Label
+										Padding="0,0" 
+										Margin="0,0,0,0"
+										Text="{Binding Level_code}"
+										FontAttributes="Bold"
+										FontSize="18" 
+										TextColor="Black"
+										HorizontalOptions="Center"
+										VerticalOptions="Center"/>
+								</Border>
+							</Grid>
 							<Border
+								Grid.Row="1"
 								StrokeShape="RoundRectangle 0,0,0,0"
 								StrokeThickness="0"
 								Stroke="#C49B33"
-								BackgroundColor="IndianRed" 
+								BackgroundColor="DarkOrange" 
+								Padding="0,0" 
+								Margin="0"
 								HorizontalOptions="FillAndExpand">
 								<Label
-									Text="{Binding Zone_code}"
+									Padding="5,5" 
+									Margin="0,0,0,0"
+									Text="{Binding Container_code}"
 									FontAttributes="Bold"
 									FontSize="18" 
-									TextColor="Black"                           
+									TextColor="Black"
 									HorizontalOptions="Center"
 									VerticalOptions="Center"/>
 							</Border>
 						</Grid>
-                        <Frame
+						<Frame
 							Grid.Row="1"
 							CornerRadius="0"
 							HasShadow="True"
+							BorderColor="White"
 							HorizontalOptions="FillAndExpand"
 							VerticalOptions="FillAndExpand">
 
-                            <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnImageTapped"/>
-                            </Frame.GestureRecognizers>
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnImageTapped"/>
+							</Frame.GestureRecognizers>
 
-                            <VerticalStackLayout
-								HorizontalOptions="Center"
-								VerticalOptions="Center">
-                                <Image
-									Source="{Binding Image}"
-									BackgroundColor="White"
-									Aspect="AspectFill"
-									HeightRequest="200"/>
-                            </VerticalStackLayout>
-                        </Frame>
-                    </Grid>
+							<Image
+								Source="{Binding Image}"
+								BackgroundColor="White"
+								Aspect="AspectFill"
+								HorizontalOptions="FillAndExpand"
+								VerticalOptions="FillAndExpand"/>
+						</Frame>
+						<!-- Save Button -->
+						<dx:DXButton   
+							Grid.Row="2"
+							Margin="0,0,0,0"
+							x:Name="SaveButton" 
+							Clicked="OnBtnSaveTapped"
+							Content="SAVE"
+							FontSize="18"
+							FontAttributes="Bold"
+							BackgroundColor="DarkGreen"
+							TextColor="White"
+							MinimumHeightRequest="80"
+							CornerRadius="0"/>
+					</Grid>
 				</StackLayout>
 			</DataTemplate>
 
@@ -229,102 +412,102 @@
 
 		<!-- Activity Indicator -->
 		<Frame 
-				CornerRadius="20"
-				Margin="20"
-				Opacity="1"
-				IsVisible="False"
-				BackgroundColor="White"
-				x:Name="ActivIndicator"
-				WidthRequest="200"
-				HeightRequest="200"
-				VerticalOptions="CenterAndExpand"
-				HorizontalOptions="CenterAndExpand">
+			CornerRadius="20"
+			Margin="20"
+			Opacity="1"
+			IsVisible="False"
+			BackgroundColor="White"
+			x:Name="ActivIndicator"
+			WidthRequest="200"
+			HeightRequest="200"
+			VerticalOptions="CenterAndExpand"
+			HorizontalOptions="CenterAndExpand">
 			<Grid
-					ColumnDefinitions="*"
-					RowDefinitions="2*,*">
+				ColumnDefinitions="*"
+				RowDefinitions="2*,*">
 				<ActivityIndicator 
-						Grid.Row="0"
-						x:Name="actInd"
-						HeightRequest="80"
-						WidthRequest="80"
-						IsRunning="{Binding IsBusy}"
-						VerticalOptions="CenterAndExpand"
-						HorizontalOptions="CenterAndExpand"
-						BackgroundColor="White"
-						Color="DarkBlue"/>
+					Grid.Row="0"
+					x:Name="actInd"
+					HeightRequest="80"
+					WidthRequest="80"
+					IsRunning="{Binding IsBusy}"
+					VerticalOptions="CenterAndExpand"
+					HorizontalOptions="CenterAndExpand"
+					BackgroundColor="White"
+					Color="DarkBlue"/>
 				<VerticalStackLayout
-						Grid.Row="1"
-						Margin="-10">
+					Grid.Row="1"
+					Margin="-10">
 					<Label 
-							x:Name="lblActInd"
-							Text="LOADING"
-							FontSize="25"
-							TextColor="Black"
-							FontAttributes="Bold"
-							VerticalOptions="StartAndExpand"
-							HorizontalOptions="CenterAndExpand"/>
+						x:Name="lblActInd"
+						Text="LOADING"
+						FontSize="25"
+						TextColor="Black"
+						FontAttributes="Bold"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
 					<Label 
-							x:Name="lblActInd2"
-							Text="PLEASE WAIT..."
-							FontSize="15"
-							TextColor="Black"
-							VerticalOptions="StartAndExpand"
-							HorizontalOptions="CenterAndExpand"/>
+						x:Name="lblActInd2"
+						Text="PLEASE WAIT..."
+						FontSize="15"
+						TextColor="Black"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
 				</VerticalStackLayout>
 			</Grid>
 		</Frame>
 
 		<Frame 
-				CornerRadius="20"
-				Margin="20"
-				Opacity="1"
-				IsVisible="False"
-				BackgroundColor="White"
-				x:Name="ErrorIndicator"
-				WidthRequest="200"
-				HeightRequest="200"
-				VerticalOptions="CenterAndExpand"
-				HorizontalOptions="CenterAndExpand">
+			CornerRadius="20"
+			Margin="20"
+			Opacity="1"
+			IsVisible="False"
+			BackgroundColor="White"
+			x:Name="ErrorIndicator"
+			WidthRequest="200"
+			HeightRequest="200"
+			VerticalOptions="CenterAndExpand"
+			HorizontalOptions="CenterAndExpand">
 			<Grid
-					ColumnDefinitions="*"
-					RowDefinitions="2*,*">
+				ColumnDefinitions="*"
+				RowDefinitions="2*,*">
 				<Grid
-						Grid.Row="0">
+					Grid.Row="0">
 					<Image
-							Source="no_connection.png"
-							HeightRequest="80"
-							WidthRequest="80"
-							Margin="0,0,0,-20"
-							VerticalOptions="CenterAndExpand"
-							HorizontalOptions="CenterAndExpand"
-							BackgroundColor="Transparent"/>
+						Source="no_connection.png"
+						HeightRequest="80"
+						WidthRequest="80"
+						Margin="0,0,0,-20"
+						VerticalOptions="CenterAndExpand"
+						HorizontalOptions="CenterAndExpand"
+						BackgroundColor="Transparent"/>
 					<Image
-							Source="error.png"
-							HeightRequest="50"
-							WidthRequest="50"
-							Margin="70,0,0,50"
-							Opacity="50"
-							VerticalOptions="CenterAndExpand"
-							HorizontalOptions="CenterAndExpand"
-							BackgroundColor="Transparent"/>
+						Source="error.png"
+						HeightRequest="50"
+						WidthRequest="50"
+						Margin="70,0,0,50"
+						Opacity="50"
+						VerticalOptions="CenterAndExpand"
+						HorizontalOptions="CenterAndExpand"
+						BackgroundColor="Transparent"/>
 				</Grid>
 				<VerticalStackLayout
-						Grid.Row="1">
+					Grid.Row="1">
 					<Label 
-							x:Name="lblErrorInd"
-							Text="LOADING"
-							FontSize="20"
-							TextColor="Black"
-							FontAttributes="Bold"
-							VerticalOptions="StartAndExpand"
-							HorizontalOptions="CenterAndExpand"/>
+						x:Name="lblErrorInd"
+						Text="LOADING"
+						FontSize="20"
+						TextColor="Black"
+						FontAttributes="Bold"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
 					<Label 
-							x:Name="lblErrorInd2"
-							Text="PLEASE WAIT..."
-							FontSize="10"
-							TextColor="Black"
-							VerticalOptions="StartAndExpand"
-							HorizontalOptions="CenterAndExpand"/>
+						x:Name="lblErrorInd2"
+						Text="PLEASE WAIT..."
+						FontSize="10"
+						TextColor="Black"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
 				</VerticalStackLayout>
 			</Grid>
 		</Frame>
@@ -332,55 +515,55 @@
 		<!-- Label for server not found -->
 
 		<Label
-				Text="Server not found"
-				HorizontalOptions="Center"
-				VerticalOptions="Center"
-				IsVisible="False"
-				FontSize="24"
-				TextColor="Red" />
+			Text="Server not found"
+			HorizontalOptions="Center"
+			VerticalOptions="Center"
+			IsVisible="False"
+			FontSize="24"
+			TextColor="Red" />
 
 		<Grid
-				IsVisible="False"
-				RowDefinitions="2.5*,100,40,40,2*">
+			IsVisible="False"
+			RowDefinitions="2.5*,100,40,40,2*">
 			<Grid
-					Grid.Row="1">
+				Grid.Row="1">
 				<Image
-						Source="green_background.png"
-						Aspect="AspectFill"
-						Margin="-10"
-						HeightRequest="250"
-						WidthRequest="250"
-						Opacity="0.15"
-						IsOpaque="True"
-						HorizontalOptions="Center"
-						VerticalOptions="EndAndExpand"/>
+					Source="green_background.png"
+					Aspect="AspectFill"
+					Margin="-10"
+					HeightRequest="250"
+					WidthRequest="250"
+					Opacity="0.15"
+					IsOpaque="True"
+					HorizontalOptions="Center"
+					VerticalOptions="EndAndExpand"/>
 				<Image  
-						Source="no_locations.png"
-						Aspect="AspectFill"
-						Opacity="1.00"
-						HeightRequest="150"
-						WidthRequest="150"
-						HorizontalOptions="Center"
-						VerticalOptions="EndAndExpand"/>
+					Source="no_locations.png"
+					Aspect="AspectFill"
+					Opacity="1.00"
+					HeightRequest="150"
+					WidthRequest="150"
+					HorizontalOptions="Center"
+					VerticalOptions="EndAndExpand"/>
 			</Grid>
 			<Grid
-					Grid.Row="2">
+				Grid.Row="2">
 				<Label
-						Text="NO LOCATION FOUND"
-						HorizontalOptions="Center"
-						VerticalOptions="CenterAndExpand"
-						FontSize="25"
-						FontAttributes="Bold"
-						TextColor="White" />
+					Text="NO LOCATION FOUND"
+					HorizontalOptions="Center"
+					VerticalOptions="CenterAndExpand"
+					FontSize="25"
+					FontAttributes="Bold"
+					TextColor="White" />
 			</Grid>
 			<Grid
-					Grid.Row="3">
+				Grid.Row="3">
 				<Label
-						Text="Maybe add some location?"
-						HorizontalOptions="Center"
-						VerticalOptions="Start"
-						FontSize="15"
-						TextColor="White" />
+					Text="Maybe add some location?"
+					HorizontalOptions="Center"
+					VerticalOptions="Start"
+					FontSize="15"
+					TextColor="White" />
 			</Grid>
 		</Grid>
 	</Grid>

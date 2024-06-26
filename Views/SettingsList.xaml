@@ -33,7 +33,13 @@
                                 HeightRequest="40"
                                 WidthRequest="40"
                                 HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
+                                VerticalOptions="Center">
+                                <Image.Shadow>
+                                    <Shadow Brush="Black"
+                                        Offset="5,5"
+                                        Opacity="0.5" />
+                                </Image.Shadow>
+                            </Image>
                         </Grid>
                         <Grid 
                             Padding="10,0"

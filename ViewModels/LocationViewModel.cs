@@ -16,7 +16,6 @@ namespace TSmart.ViewModels
         private ObservableCollection<LocationArea> _areas;
         private ObservableCollection<LocationLevel> _levels;
         private ObservableCollection<LocationContainer> _containers;
-        private ObservableCollection<LocationModel> _locations;
 
         public LocationViewModel()
         {
@@ -30,7 +29,6 @@ namespace TSmart.ViewModels
             _areas = new ObservableCollection<LocationArea>();
             _levels = new ObservableCollection<LocationLevel>();
             _containers = new ObservableCollection<LocationContainer>();
-            _locations = new ObservableCollection<LocationModel>();
         }
 
         public ObservableCollection<LocationZone> Zones
@@ -80,19 +78,6 @@ namespace TSmart.ViewModels
                 if (_containers != value)
                 {
                     _containers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public ObservableCollection<LocationModel> Locations
-        {
-            get => _locations;
-            set
-            {
-                if (_locations != value)
-                {
-                    _locations = value;
                     OnPropertyChanged();
                 }
             }
