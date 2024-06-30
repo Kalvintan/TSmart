@@ -54,6 +54,7 @@
                     <Frame
                         Grid.Column="0"
                         HasShadow="True"
+                        BackgroundColor="White"
                         HorizontalOptions="FillAndExpand">
 
                         <Frame.GestureRecognizers>
@@ -86,6 +87,7 @@
                     <Frame
                         Grid.Column="1"
                         HasShadow="True"
+                        BackgroundColor="White"
                         HorizontalOptions="FillAndExpand">
                         <VerticalStackLayout
                             HorizontalOptions="Center"
@@ -120,6 +122,7 @@
                     <Frame
                         Grid.Column="0"
                         HasShadow="True"
+                        BackgroundColor="White"
                         HorizontalOptions="FillAndExpand"
                         VerticalOptions="FillAndExpand">
 
@@ -153,6 +156,7 @@
                     <Frame
                         Grid.Column="1"
                         HasShadow="True"
+                        BackgroundColor="White"
                         HorizontalOptions="FillAndExpand"
                         VerticalOptions="FillAndExpand">
 
@@ -194,6 +198,7 @@
                     <Frame
                         Grid.Column="0"
                         HasShadow="True"
+                        BackgroundColor="White"
                         HorizontalOptions="FillAndExpand"
                         VerticalOptions="FillAndExpand">
 

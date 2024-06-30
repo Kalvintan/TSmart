@@ -108,14 +108,12 @@ namespace TSmart.Models
             }
         }
 
-        public async Task LoadDataAsync(string url)
+        public async Task LoadDataAsync(string url, bool edit)
         {
             IsBusy = true;
 
             try
             {
-                List<T> fetchedRecords = [];
-
                 bool serverAvailable = true; // Replace with actual server availability check
                 if (!serverAvailable)
                 {
@@ -129,36 +127,72 @@ namespace TSmart.Models
                     {
                         var response = await _httpClient.GetStringAsync(url);
                         var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
-                        fetchedRecords = apiResponse == null ? [] : new List<T>(apiResponse);
+                        if (apiResponse == null)
+                        {
+                            Records = [];
+                        }
+                        else
+                        {
+                            Records = new List<T>(apiResponse);
+                            if (edit && Records.Count == 1)
+                            {
+                                dynamic editedRecord = apiResponse[0];
+                                editedRecord.SaveMode = false;
+                                editedRecord.EditMode = true;
+                                editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
+                            }
+                            else if (!edit && Records.Count == 1)
+                            {
+                                dynamic editedRecord = apiResponse[0];
+                                editedRecord.SaveMode = true;
+                                editedRecord.EditMode = false;
+                            }
+
+                            if (Records.Count == 0)
+                            {
+                                IsNoRecordsFound = true;
+                                IsListViewVisible = false;
+                                IsServerNotFound = false;
+                            }
+                            else
+                            {
+                                var downloadTasks = new List<Task>();
+
+                                //foreach (var record in Records)
+                                //{
+                                //    downloadTasks.Add(Task.Run(async () =>
+                                //    {
+                                //        dynamic editedRecord = record;
+                                //        if (!string.IsNullOrEmpty(editedRecord.ImageName))
+                                //        {
+                                //            Debug.WriteLine($"Downloading image for record: {editedRecord.ImageName}");
+                                //            editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
+                                //            Debug.WriteLine($"Image downloaded to: {editedRecord.ImagePath}");
+                                //        }
+                                //    }));
+                                //}
+
+                                //await Task.WhenAll(downloadTasks);
+
+                                IsListViewVisible = true;
+                                IsNoRecordsFound = false;
+                                IsServerNotFound = false;
+                            }
+                        }
                     }
                     catch (HttpRequestException ex)
                     {
                         Debug.WriteLine($"HTTP Request Error: {ex.Message}");
                         IsError = true;
                         IsBusy = false;
-                        fetchedRecords = [];
+                        Records = [];
                     }
                     catch (Exception ex)
                     {
                         Debug.WriteLine($"General Error: {ex.Message}");
                         IsError = true;
                         IsBusy = false;
-                        fetchedRecords = [];
-                    }
-
-                    Records = fetchedRecords;
-
-                    if (fetchedRecords.Count == 0)
-                    {
-                        IsNoRecordsFound = true;
-                        IsListViewVisible = false;
-                        IsServerNotFound = false;
-                    }
-                    else
-                    {
-                        IsListViewVisible = true;
-                        IsNoRecordsFound = false;
-                        IsServerNotFound = false;
+                        Records = [];
                     }
                 }
             }
@@ -220,6 +254,56 @@ namespace TSmart.Models
             var responseContent = await response.Content.ReadAsStringAsync();
             return responseContent;
         }
+
+        public async Task<string> DownloadPicture(string imageName)
+        {
+            string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), imageName);
+
+            if (File.Exists(filePath))
+            {
+                Debug.WriteLine("Image already exists locally.");
+                return filePath;
+            }
+            else
+            {
+                string url = $"{AppConfig.Host}:{AppConfig.Port01}/images/download/{imageName}";
+
+                try
+                {
+                    HttpResponseMessage response = await _httpClient.GetAsync(url);
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var imageStream = await response.Content.ReadAsStreamAsync();
+                        if (imageStream != null)
+                        {
+                            const int bufferSize = 81920; // 80 KB buffer size
+                            using (FileStream fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize, useAsync: true))
+                                await imageStream.CopyToAsync(fileStream, bufferSize);
+
+                            return filePath;
+                        }
+                        else
+                        {
+                            Debug.WriteLine("Failed to download image.");
+                            return string.Empty;
+                        }
+                    }
+                    else
+                    {
+                        Debug.WriteLine($"Failed to download image: {response.StatusCode}");
+                        return string.Empty;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"Error: {ex.Message}");
+                    return string.Empty;
+                }
+            }
+        }
+
+
 
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {

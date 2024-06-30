@@ -20,7 +20,6 @@
         <ToolbarItem
             x:Name="tbAdd"
             Text="ADD"
-            IconImageSource="simple_add.png"
             Clicked="OnAddButtonTapped"
             Order="Secondary"
             Priority="0"/>
@@ -90,7 +89,7 @@
                                                 VerticalOptions="FillAndExpand">
 
                                                 <Frame.GestureRecognizers>
-                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                    <TapGestureRecognizer Tapped="OnEditBtnTapped"/>
                                                 </Frame.GestureRecognizers>
 
                                                 <VerticalStackLayout
@@ -154,6 +153,7 @@
                             <Grid
                                 ColumnDefinitions="80,3*">
                                 <Image
+                                    Source="{Binding ImageUrl}"
                                     Grid.Column="0"
                                     BackgroundColor="White"
                                     x:Name="imgSetting"
@@ -249,7 +249,7 @@
                                                 VerticalOptions="FillAndExpand">
 
                                                 <Frame.GestureRecognizers>
-                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                    <TapGestureRecognizer Tapped="OnEditBtnTapped"/>
                                                 </Frame.GestureRecognizers>
 
                                                 <VerticalStackLayout
@@ -431,7 +431,7 @@
                                                 VerticalOptions="FillAndExpand">
 
                                                 <Frame.GestureRecognizers>
-                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                    <TapGestureRecognizer Tapped="OnEditBtnTapped"/>
                                                 </Frame.GestureRecognizers>
 
                                                 <VerticalStackLayout
@@ -632,7 +632,7 @@
                                                 VerticalOptions="FillAndExpand">
 
                                                 <Frame.GestureRecognizers>
-                                                    <TapGestureRecognizer Tapped="OnEditButtonTapped"/>
+                                                    <TapGestureRecognizer Tapped="OnEditBtnTapped"/>
                                                 </Frame.GestureRecognizers>
 
                                                 <VerticalStackLayout

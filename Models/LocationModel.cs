@@ -4,6 +4,36 @@ using System.Runtime.CompilerServices;
 
 namespace TSmart.Models
 {
+    public class ProcessMode
+    {
+        private bool? saveMode;
+        private bool? editMode;
+
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                }
+            }
+        }
+
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                }
+            }
+        }
+    }
+
     public class LocationZone : INotifyPropertyChanged
     {
         private int? zone_id;
@@ -13,6 +43,35 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private string? imageUrl;
+        private bool? saveMode;
+        private bool? editMode;
+
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public int? Zone_id
         {
@@ -100,6 +159,19 @@ namespace TSmart.Models
             }
         }
 
+        public string? ImageUrl
+        {
+            get => imageUrl;
+            set
+            {
+                if (imageUrl != value)
+                {
+                    imageUrl = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -119,6 +191,34 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private bool? saveMode;
+        private bool? editMode;
+
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public int? Zone_id
         {
@@ -257,6 +357,34 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private bool? saveMode;
+        private bool? editMode;
+
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public int? Area_id
         {
@@ -409,6 +537,34 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private bool? saveMode;
+        private bool? editMode;
+
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public int? Level_id
         {
