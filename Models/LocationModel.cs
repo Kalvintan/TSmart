@@ -191,6 +191,7 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private string? imageUrl;
         private bool? saveMode;
         private bool? editMode;
 
@@ -337,6 +338,19 @@ namespace TSmart.Models
             }
         }
 
+        public string? ImageUrl
+        {
+            get => imageUrl;
+            set
+            {
+                if (imageUrl != value)
+                {
+                    imageUrl = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
@@ -357,6 +371,7 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private string? imageUrl;
         private bool? saveMode;
         private bool? editMode;
 
@@ -516,6 +531,19 @@ namespace TSmart.Models
             }
         }
 
+        public string? ImageUrl
+        {
+            get => imageUrl;
+            set
+            {
+                if (imageUrl != value)
+                {
+                    imageUrl = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
@@ -537,6 +565,7 @@ namespace TSmart.Models
         private string? uuid;
         private string? imagePath;
         private string? imageName;
+        private string? imageUrl;
         private bool? saveMode;
         private bool? editMode;
 
@@ -704,6 +733,19 @@ namespace TSmart.Models
                 if (imageName != value)
                 {
                     imageName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string? ImageUrl
+        {
+            get => imageUrl;
+            set
+            {
+                if (imageUrl != value)
+                {
+                    imageUrl = value;
                     OnPropertyChanged();
                 }
             }

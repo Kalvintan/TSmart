@@ -139,7 +139,10 @@ namespace TSmart.Models
                                 dynamic editedRecord = apiResponse[0];
                                 editedRecord.SaveMode = false;
                                 editedRecord.EditMode = true;
-                                editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
+                                if (editedRecord.ImageName != null || editedRecord.ImageName != "")
+                                {
+                                    editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
+                                }                                
                             }
                             else if (!edit && Records.Count == 1)
                             {
@@ -156,24 +159,6 @@ namespace TSmart.Models
                             }
                             else
                             {
-                                var downloadTasks = new List<Task>();
-
-                                //foreach (var record in Records)
-                                //{
-                                //    downloadTasks.Add(Task.Run(async () =>
-                                //    {
-                                //        dynamic editedRecord = record;
-                                //        if (!string.IsNullOrEmpty(editedRecord.ImageName))
-                                //        {
-                                //            Debug.WriteLine($"Downloading image for record: {editedRecord.ImageName}");
-                                //            editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
-                                //            Debug.WriteLine($"Image downloaded to: {editedRecord.ImagePath}");
-                                //        }
-                                //    }));
-                                //}
-
-                                //await Task.WhenAll(downloadTasks);
-
                                 IsListViewVisible = true;
                                 IsNoRecordsFound = false;
                                 IsServerNotFound = false;

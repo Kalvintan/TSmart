@@ -25,7 +25,6 @@
                 VerticalOptions="CenterAndExpand"
                 HorizontalOptions="CenterAndExpand">
                 <Grid
-                    IsVisible="{Binding IsBusy}"
                     ColumnDefinitions="*"
                     RowDefinitions="2*,*">
                     <ActivityIndicator 
@@ -33,7 +32,6 @@
                         HeightRequest="50"
                         WidthRequest="50"
                         IsRunning="{Binding IsBusy}"
-                        IsVisible="{Binding IsBusy}"
                         VerticalOptions="CenterAndExpand"
                         HorizontalOptions="CenterAndExpand"
                         BackgroundColor="White"
@@ -41,7 +39,6 @@
                     <Label 
                         Grid.Row="1"
                         x:Name="lblActInd"
-                        IsVisible="{Binding IsBusy}"
                         Text="LOADING..."
                         FontSize="20"
                         TextColor="Black"
@@ -165,7 +162,7 @@
                 VerticalOptions="Center"
                 IsVisible="{Binding IsServerNotFound}"
                 FontSize="24"
-                TextColor="Red" />      
+                TextColor="Red" />
 
             <Grid
                 IsVisible="{Binding IsNoRecordsFound}"
@@ -213,77 +210,4 @@
             </Grid>
         </Grid>
     </RefreshView>
-    
-    <!--<ScrollView
-        HorizontalScrollBarVisibility="Never" 
-        VerticalScrollBarVisibility="Never"
-        HorizontalOptions="FillAndExpand"
-        VerticalOptions="FillAndExpand">-->
-
-        <!-- CollectionView for ItemsSource -->
-        <!--<CollectionView
-            ItemsSource="{Binding Records}"
-            Margin="0,0,0,0"
-            SelectionMode="Single">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="local:ProductDetails">
-                    <Grid 
-                        ColumnSpacing="0" 
-                        Padding="20,0,20,0"
-                        RowDefinitions="*,*,2*"
-                        ColumnDefinitions="*">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnButtonTapped"/>
-                        </Grid.GestureRecognizers>
-                        <Frame
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            CornerRadius="20"
-                            HasShadow="True"
-                            HorizontalOptions="FillAndExpand"
-                            VerticalOptions="FillAndExpand"
-                            IsClippedToBounds="True">
-                            <Grid
-                                RowDefinitions="*"
-                                ColumnDefinitions="*,3*">
-                                <Label
-                                    x:Name="lbInventory"
-                                    Grid.Column="1"
-                                    Text="{Binding Product_Name}"
-                                    HorizontalTextAlignment="Center"
-                                    FontSize="20"
-                                    FontAttributes="Bold"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="Black"
-                                    HorizontalOptions="CenterAndExpand"
-                                    VerticalOptions="CenterAndExpand"/>
-
-                                <Label
-                                    Grid.Row="0"
-                                    Grid.Column="1"
-                                    Text="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
-                                    HorizontalTextAlignment="Center"
-                                    FontSize="20"
-                                    FontAttributes="Bold"
-                                    FontAutoScalingEnabled="True"
-                                    TextColor="Black"
-                                    HorizontalOptions="CenterAndExpand"
-                                    VerticalOptions="CenterAndExpand"/>
-
-                                <Image
-                                    Grid.Row="0"
-                                    Grid.Column="0"
-                                    Source="{Binding Image}"
-                                    Margin="0,20,0,0"
-                                    BackgroundColor="Transparent"
-                                    Aspect="AspectFit"
-                                    HorizontalOptions="CenterAndExpand"
-                                    VerticalOptions="CenterAndExpand"/>
-                            </Grid>
-                        </Frame>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </ScrollView>-->
 </ContentPage>

@@ -2,6 +2,7 @@
 using TSmart.ViewModels;
 using System.Diagnostics;
 using TSmart.Controllers;
+using System.Windows.Input;
 
 namespace TSmart.Views
 {
@@ -13,10 +14,18 @@ namespace TSmart.Views
         private APIs<LocationArea> areaViewModel;
         private APIs<LocationLevel> levelViewModel;
         private APIs<LocationContainer> containerViewModel;
+        private string _page;
+        private int? _locationID;
+
+        public ICommand RefreshCommand { get; }
 
         public LocationsList(string page, int? locationID)
         {
             InitializeComponent();
+            RefreshCommand = new Command(async () => await RefreshItemsAsync());
+
+            _page = page;
+            _locationID = locationID;
 
             switch (page)
             {
@@ -45,6 +54,40 @@ namespace TSmart.Views
                     _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/?Level_id={locationID}", false);
                     Title = "Containers";
                     currentID = locationID ?? 0;
+                    BindingContext = containerViewModel;
+                    break;
+            }
+        }
+
+        private async Task RefreshItemsAsync()
+        {
+            switch (_page)
+            {
+                case "Zones":
+                    zoneViewModel = new APIs<LocationZone>();
+                    _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/", false);
+                    Title = "Zones";
+                    BindingContext = zoneViewModel;
+                    break;
+                case "Areas":
+                    areaViewModel = new APIs<LocationArea>();
+                    _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/?Zone_id={_locationID}", false);
+                    Title = "Areas";
+                    currentID = _locationID ?? 0;
+                    BindingContext = areaViewModel;
+                    break;
+                case "Levels":
+                    levelViewModel = new APIs<LocationLevel>();
+                    _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/?Area_id={_locationID}", false);
+                    Title = "Levels";
+                    currentID = _locationID ?? 0;
+                    BindingContext = levelViewModel;
+                    break;
+                case "Containers":
+                    containerViewModel = new APIs<LocationContainer>();
+                    _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/?Level_id={_locationID}", false);
+                    Title = "Containers";
+                    currentID = _locationID ?? 0;
                     BindingContext = containerViewModel;
                     break;
             }

@@ -8,8 +8,6 @@ namespace TSmart.Views
     {
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
         private static readonly HttpClient httpClient = new();
-        string newFilePath;
-        string imagePath;
         private bool _edit;
 
         private LocationZone _currentLocationZone;
@@ -87,8 +85,6 @@ namespace TSmart.Views
                 var frame = (Frame)sender;
                 var tappedItem = frame.BindingContext;
 
-                string uniqueFileName = $"{newUuid.ToString("N").ToUpper()}.jpg";
-
                 if (tappedItem is LocationZone locationZone)
                 {
                     var photo = await MediaPicker.CapturePhotoAsync();
@@ -117,10 +113,6 @@ namespace TSmart.Views
 
                     if (photo != null)
                     {
-                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, uniqueFileName);
-                        //using var stream = await photo.OpenReadAsync();
-                        //using var newStream = File.OpenWrite(imagePath);
-                        //await stream.CopyToAsync(newStream);
                         locationLevel.ImagePath = photo.FullPath;
                         locationLevel.ImageName = photo.FileName;
                         OnPropertyChanged(nameof(locationLevel.ImagePath));
@@ -132,10 +124,6 @@ namespace TSmart.Views
 
                     if (photo != null)
                     {
-                        //imagePath = Path.Combine(FileSystem.AppDataDirectory, uniqueFileName);
-                        //using var stream = await photo.OpenReadAsync();
-                        //using var newStream = File.OpenWrite(imagePath);
-                        //await stream.CopyToAsync(newStream);
                         locationContainer.ImagePath = photo.FullPath;
                         locationContainer.ImageName = photo.FileName;
                         OnPropertyChanged(nameof(locationContainer.ImagePath));
@@ -184,7 +172,15 @@ namespace TSmart.Views
                                         ImageName = zoneViewModel.Records[0].ImageName
                                     };
 
-                                    await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/", locationZone);
+                                    bool addResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/insert", locationZone);
+                                    if (addResponse)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                    }
                                 }
                             }
 
@@ -213,7 +209,15 @@ namespace TSmart.Views
                                         ImageName = areaViewModel.Records[0].ImageName
                                     };
 
-                                    await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/", locationArea);
+                                    bool addResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/insert", locationArea);
+                                    if (addResponse)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                    }
                                 }
                             }
                             break;
@@ -241,7 +245,15 @@ namespace TSmart.Views
                                         ImageName = levelViewModel.Records[0].ImageName
                                     };
 
-                                    await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/", locationLevel);
+                                    bool addResponse = await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/insert", locationLevel);
+                                    if (addResponse)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                    }
                                 }
                             }
                             break;
@@ -269,7 +281,15 @@ namespace TSmart.Views
                                         ImageName = containerViewModel.Records[0].ImageName
                                     };
 
-                                    await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/", locationContainer);
+                                    bool addResponse = await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/insert", locationContainer);
+                                    if (addResponse)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                    }
                                 }
                             }
                             break;
@@ -306,6 +326,7 @@ namespace TSmart.Views
                                 }
                                 else
                                 {
+                                    zoneViewModel.IsBusy = true;
                                     string response = await zoneViewModel.UploadImageToFlask(zoneViewModel.Records[0].ImagePath);
 
                                     var locationZone = new LocationZone
@@ -317,6 +338,8 @@ namespace TSmart.Views
                                     };
 
                                     bool updateResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/update", locationZone);
+
+                                    zoneViewModel.IsBusy = false;
 
                                     if (updateResponse)
                                     {
@@ -342,18 +365,30 @@ namespace TSmart.Views
                                 }
                                 else
                                 {
+                                    areaViewModel.IsBusy = true;
                                     string response = await areaViewModel.UploadImageToFlask(areaViewModel.Records[0].ImagePath);
 
                                     var locationArea = new LocationArea
                                     {
-                                        Zone_id = areaViewModel.Records[0].Zone_id,
+                                        Area_id = areaViewModel.Records[0].Area_id,
                                         Area_code = areaViewModel.Records[0].Area_code,
                                         Description = areaViewModel.Records[0].Description,
                                         Movable = areaViewModel.Records[0].Movable,
                                         ImageName = areaViewModel.Records[0].ImageName
                                     };
 
-                                    await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/", locationArea);
+                                    bool updateResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/update", locationArea);
+
+                                    areaViewModel.IsBusy = false;
+
+                                    if (updateResponse)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Update failed.", "OK");
+                                    }
                                 }
                             }
                             break;
@@ -380,7 +415,7 @@ namespace TSmart.Views
                                         ImageName = levelViewModel.Records[0].ImageName
                                     };
 
-                                    await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/", locationLevel);
+                                    await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/update", locationLevel);
                                 }
                             }
                             break;
@@ -407,7 +442,7 @@ namespace TSmart.Views
                                         ImageName = containerViewModel.Records[0].ImageName
                                     };
 
-                                    await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/", locationContainer);
+                                    await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/update", locationContainer);
                                 }
                             }
                             break;

@@ -802,7 +802,9 @@
 
     <!-- RefreshView for pull-to-refresh functionality -->
     <RefreshView 
-        x:Name="swipeRefreshLayout">
+        x:Name="swipeRefreshLayout"
+        IsRefreshing="{Binding IsRefreshing}" 
+        Command="{Binding RefreshCommand}">
         <Grid>
             <ListView
                 x:Name="myListView"
@@ -812,8 +814,7 @@
                 HasUnevenRows="True"
                 ItemSelected="OnItemSelected">
             </ListView>
-            
-            
+
             <!-- Activity Indicator -->
             <Frame 
                 CornerRadius="20"
