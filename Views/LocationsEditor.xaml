@@ -297,7 +297,7 @@
 							Grid.Row="2"
 							Margin="0,0,0,0"
 							x:Name="UpdateButton" 
-
+							Clicked="OnBtnUpdateTapped"
 							Content="UPDATE"
 							FontSize="18"
 							FontAttributes="Bold"
@@ -433,7 +433,7 @@
 							Grid.Row="2"
 							Margin="0,0,0,0"
 							x:Name="UpdateButton" 
-
+							Clicked="OnBtnUpdateTapped"
 							Content="UPDATE"
 							FontSize="18"
 							FontAttributes="Bold"
@@ -463,14 +463,14 @@
 			ItemTemplate="{StaticResource myTemplateSelector}">
 		</CollectionView>
 
-
 		<!-- Activity Indicator -->
 		<Frame 
-			CornerRadius="20"
+			CornerRadius="10"
 			Margin="20"
 			Opacity="1"
 			IsVisible="{Binding IsBusy}"
 			BackgroundColor="White"
+			BorderColor="Transparent"
 			x:Name="ActivIndicator"
 			WidthRequest="200"
 			HeightRequest="200"

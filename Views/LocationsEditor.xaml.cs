@@ -1,4 +1,5 @@
-﻿using TSmart.Controllers;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using TSmart.Controllers;
 using TSmart.Models;
 
 
@@ -147,6 +148,7 @@ namespace TSmart.Views
 
             try
             {
+                var printParameters = new PrintLabels.Print25_00x25_00LabelParameters();
                 Guid newUuid = UUID7Generator.NewUuid7();
                 switch (BindingContext)
                 {
@@ -154,33 +156,58 @@ namespace TSmart.Views
                         {
                             if (zoneViewModel != null)
                             {
-                                if (zoneViewModel.Records[0].ImagePath == null)
+                                if (zoneViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
-                                {
+                                    zoneViewModel.IsBusy = true;
+
                                     string response = await zoneViewModel.UploadImageToFlask(zoneViewModel.Records[0].ImagePath);
 
-                                    var locationZone = new LocationZone
+                                    if (response != "Error")
                                     {
-                                        Zone_code = zoneViewModel.Records[0].Zone_code,
-                                        Description = zoneViewModel.Records[0].Description,
-                                        Movable = zoneViewModel.Records[0].Movable,
-                                        UUID = newUuid.ToString("N").ToUpper(),
-                                        ImageName = zoneViewModel.Records[0].ImageName
-                                    };
+                                        var locationZone = new LocationZone
+                                        {
+                                            Zone_code = zoneViewModel.Records[0].Zone_code,
+                                            Description = zoneViewModel.Records[0].Description,
+                                            Movable = zoneViewModel.Records[0].Movable,
+                                            UUID = newUuid.ToString("N").ToUpper(),
+                                            ImageName = zoneViewModel.Records[0].ImageName
+                                        };
 
-                                    bool addResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/insert", locationZone);
-                                    if (addResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        bool addResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/insert", locationZone);
+
+                                        zoneViewModel.IsBusy = false;
+
+                                        if (addResponse)
+                                        {
+                                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                                            {
+                                                NumberOfCopies = 1,
+                                                PrintSpeed = 10,
+                                                PrintDarkness = 12,
+                                                UUID = locationZone.UUID,
+                                                Code = locationZone.Zone_code
+                                            };
+                                            PrintLabels.Print25_00x25_00Label(printParameters);
+
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Insert failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
 
@@ -190,34 +217,59 @@ namespace TSmart.Views
                         {
                             if (areaViewModel != null)
                             {
-                                if (areaViewModel.Records[0].ImagePath == null)
+                                if (areaViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
-                                {
+                                    areaViewModel.IsBusy = true;
+
                                     string response = await areaViewModel.UploadImageToFlask(areaViewModel.Records[0].ImagePath);
 
-                                    var locationArea = new LocationArea
+                                    if (response != "Error")
                                     {
-                                        Zone_id = areaViewModel.Records[0].Zone_id,
-                                        Area_code = areaViewModel.Records[0].Area_code,
-                                        Description = areaViewModel.Records[0].Description,
-                                        Movable = areaViewModel.Records[0].Movable,
-                                        UUID = newUuid.ToString("N").ToUpper(),
-                                        ImageName = areaViewModel.Records[0].ImageName
-                                    };
+                                        var locationArea = new LocationArea
+                                        {
+                                            Zone_id = areaViewModel.Records[0].Zone_id,
+                                            Area_code = areaViewModel.Records[0].Area_code,
+                                            Description = areaViewModel.Records[0].Description,
+                                            Movable = areaViewModel.Records[0].Movable,
+                                            UUID = newUuid.ToString("N").ToUpper(),
+                                            ImageName = areaViewModel.Records[0].ImageName
+                                        };
 
-                                    bool addResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/insert", locationArea);
-                                    if (addResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        bool addResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/insert", locationArea);
+
+                                        areaViewModel.IsBusy = false;
+
+                                        if (addResponse)
+                                        {
+                                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                                            {
+                                                NumberOfCopies = 1,
+                                                PrintSpeed = 10,
+                                                PrintDarkness = 12,
+                                                UUID = locationArea.UUID,
+                                                Code = locationArea.Zone_code
+                                            };
+                                            PrintLabels.Print25_00x25_00Label(printParameters);
+
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Insert failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;
@@ -226,34 +278,59 @@ namespace TSmart.Views
                         {
                             if (levelViewModel != null)
                             {
-                                if (levelViewModel.Records[0].ImagePath == null)
+                                if (levelViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
-                                {
+                                    levelViewModel.IsBusy = true;
+
                                     string response = await levelViewModel.UploadImageToFlask(levelViewModel.Records[0].ImagePath);
 
-                                    var locationLevel = new LocationLevel
+                                    if (response != "Error")
                                     {
-                                        Area_id = levelViewModel.Records[0].Area_id,
-                                        Level_code = levelViewModel.Records[0].Level_code,
-                                        Description = levelViewModel.Records[0].Description,
-                                        Movable = levelViewModel.Records[0].Movable,
-                                        UUID = newUuid.ToString("N").ToUpper(),
-                                        ImageName = levelViewModel.Records[0].ImageName
-                                    };
+                                        var locationLevel = new LocationLevel
+                                        {
+                                            Area_id = levelViewModel.Records[0].Area_id,
+                                            Level_code = levelViewModel.Records[0].Level_code,
+                                            Description = levelViewModel.Records[0].Description,
+                                            Movable = levelViewModel.Records[0].Movable,
+                                            UUID = newUuid.ToString("N").ToUpper(),
+                                            ImageName = levelViewModel.Records[0].ImageName
+                                        };
 
-                                    bool addResponse = await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/insert", locationLevel);
-                                    if (addResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        bool addResponse = await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/insert", locationLevel);
+
+                                        levelViewModel.IsBusy = false;
+
+                                        if (addResponse)
+                                        {
+                                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                                            {
+                                                NumberOfCopies = 1,
+                                                PrintSpeed = 10,
+                                                PrintDarkness = 12,
+                                                UUID = locationLevel.UUID,
+                                                Code = locationLevel.Zone_code
+                                            };
+                                            PrintLabels.Print25_00x25_00Label(printParameters);
+
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Insert failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;
@@ -262,34 +339,56 @@ namespace TSmart.Views
                         {
                             if (containerViewModel != null)
                             {
-                                if (containerViewModel.Records[0].ImagePath == null)
+                                if (containerViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
-                                {
+                                    containerViewModel.IsBusy = true;
+
                                     string response = await containerViewModel.UploadImageToFlask(containerViewModel.Records[0].ImagePath);
 
-                                    var locationContainer = new LocationContainer
+                                    if (response != "Error")
                                     {
-                                        Level_id = containerViewModel.Records[0].Level_id,
-                                        Container_code = containerViewModel.Records[0].Container_code,
-                                        Description = containerViewModel.Records[0].Description,
-                                        Movable = containerViewModel.Records[0].Movable,
-                                        UUID = newUuid.ToString("N").ToUpper(),
-                                        ImageName = containerViewModel.Records[0].ImageName
-                                    };
+                                        var locationContainer = new LocationContainer
+                                        {
+                                            Level_id = containerViewModel.Records[0].Level_id,
+                                            Container_code = containerViewModel.Records[0].Container_code,
+                                            Description = containerViewModel.Records[0].Description,
+                                            Movable = containerViewModel.Records[0].Movable,
+                                            UUID = newUuid.ToString("N").ToUpper(),
+                                            ImageName = containerViewModel.Records[0].ImageName
+                                        };
 
-                                    bool addResponse = await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/insert", locationContainer);
-                                    if (addResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        bool addResponse = await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/insert", locationContainer);
+                                        if (addResponse)
+                                        {
+                                            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
+                                            {
+                                                NumberOfCopies = 1,
+                                                PrintSpeed = 10,
+                                                PrintDarkness = 12,
+                                                UUID = locationContainer.UUID,
+                                                Code = locationContainer.Zone_code
+                                            };
+                                            PrintLabels.Print25_00x25_00Label(printParameters);
+
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Insert failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Insert failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;
@@ -319,36 +418,47 @@ namespace TSmart.Views
                         {
                             if (zoneViewModel != null)
                             {
-                                if (zoneViewModel.Records[0].ImagePath == null)
-                                {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
+                                if (zoneViewModel.Records[0].ImagePath != null)
                                 {
                                     zoneViewModel.IsBusy = true;
+
                                     string response = await zoneViewModel.UploadImageToFlask(zoneViewModel.Records[0].ImagePath);
 
-                                    var locationZone = new LocationZone
+                                    if (response != "Error")
                                     {
-                                        Zone_id = zoneViewModel.Records[0].Zone_id,
-                                        Description = "Test",
-                                        Movable = zoneViewModel.Records[0].Movable,
-                                        ImageName = zoneViewModel.Records[0].ImageName
-                                    };
+                                        var locationZone = new LocationZone
+                                        {
+                                            Zone_id = zoneViewModel.Records[0].Zone_id,
+                                            Description = zoneViewModel.Records[0].Description,
+                                            Movable = zoneViewModel.Records[0].Movable,
+                                            ImageName = zoneViewModel.Records[0].ImageName
+                                        };
 
-                                    bool updateResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/update", locationZone);
+                                        bool updateResponse = await zoneViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/update", locationZone);
 
-                                    zoneViewModel.IsBusy = false;
+                                        zoneViewModel.IsBusy = false;
 
-                                    if (updateResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        if (updateResponse)
+                                        {
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Update failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Update failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
 
@@ -358,37 +468,46 @@ namespace TSmart.Views
                         {
                             if (areaViewModel != null)
                             {
-                                if (areaViewModel.Records[0].ImagePath == null)
-                                {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
-                                }
-                                else
+                                if (areaViewModel.Records[0].ImagePath != null)
                                 {
                                     areaViewModel.IsBusy = true;
                                     string response = await areaViewModel.UploadImageToFlask(areaViewModel.Records[0].ImagePath);
 
-                                    var locationArea = new LocationArea
+                                    if (response != "Error")
                                     {
-                                        Area_id = areaViewModel.Records[0].Area_id,
-                                        Area_code = areaViewModel.Records[0].Area_code,
-                                        Description = areaViewModel.Records[0].Description,
-                                        Movable = areaViewModel.Records[0].Movable,
-                                        ImageName = areaViewModel.Records[0].ImageName
-                                    };
+                                        var locationArea = new LocationArea
+                                        {
+                                            Area_id = areaViewModel.Records[0].Area_id,
+                                            Description = areaViewModel.Records[0].Description,
+                                            Movable = areaViewModel.Records[0].Movable,
+                                            ImageName = areaViewModel.Records[0].ImageName
+                                        };
 
-                                    bool updateResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/update", locationArea);
+                                        bool updateResponse = await areaViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/update", locationArea);
 
-                                    areaViewModel.IsBusy = false;
+                                        areaViewModel.IsBusy = false;
 
-                                    if (updateResponse)
-                                    {
-                                        await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        if (updateResponse)
+                                        {
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Update failed.", "OK");
+                                            return;
+                                        }
                                     }
                                     else
                                     {
-                                        await DisplayAlert("Error", "Update failed.", "OK");
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
                                     }
+                                }
+                                else
+                                {
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;
@@ -397,25 +516,46 @@ namespace TSmart.Views
                         {
                             if (levelViewModel != null)
                             {
-                                if (levelViewModel.Records[0].ImagePath == null)
+                                if (levelViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
+                                    levelViewModel.IsBusy = true;
+                                    string response = await levelViewModel.UploadImageToFlask(levelViewModel.Records[0].ImagePath);
+
+                                    if (response != "Error")
+                                    {
+                                        var locationLevel = new LocationLevel
+                                        {
+                                            Level_id = levelViewModel.Records[0].Level_id,
+                                            Description = levelViewModel.Records[0].Description,
+                                            Movable = levelViewModel.Records[0].Movable,
+                                            ImageName = levelViewModel.Records[0].ImageName
+                                        };
+
+                                        bool updateResponse = await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/update", locationLevel);
+
+                                        levelViewModel.IsBusy = false;
+
+                                        if (updateResponse)
+                                        {
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Update failed.", "OK");
+                                            return;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
+                                    }
                                 }
                                 else
                                 {
-                                    string response = await levelViewModel.UploadImageToFlask(levelViewModel.Records[0].ImagePath);
-
-                                    var locationLevel = new LocationLevel
-                                    {
-                                        Area_id = levelViewModel.Records[0].Area_id,
-                                        Level_code = levelViewModel.Records[0].Level_code,
-                                        Description = levelViewModel.Records[0].Description,
-                                        Movable = levelViewModel.Records[0].Movable,
-                                        ImageName = levelViewModel.Records[0].ImageName
-                                    };
-
-                                    await levelViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/update", locationLevel);
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;
@@ -424,25 +564,46 @@ namespace TSmart.Views
                         {
                             if (containerViewModel != null)
                             {
-                                if (containerViewModel.Records[0].ImagePath == null)
+                                if (containerViewModel.Records[0].ImagePath != null)
                                 {
-                                    await DisplayAlert("Error", "Please select an image.", "OK");
-                                    return;
+                                    containerViewModel.IsBusy = true;
+                                    string response = await containerViewModel.UploadImageToFlask(containerViewModel.Records[0].ImagePath);
+
+                                    if (response != "Error")
+                                    {
+                                        var locationContainer = new LocationContainer
+                                        {
+                                            Container_id = containerViewModel.Records[0].Container_id,
+                                            Description = containerViewModel.Records[0].Description,
+                                            Movable = containerViewModel.Records[0].Movable,
+                                            ImageName = containerViewModel.Records[0].ImageName
+                                        };
+
+                                        bool updateResponse = await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/update", locationContainer);
+
+                                        containerViewModel.IsBusy = false;
+
+                                        if (updateResponse)
+                                        {
+                                            WeakReferenceMessenger.Default.Send(new RefreshLocationsList());
+                                            await MainThread.InvokeOnMainThreadAsync(async () => await Navigation.PopAsync());
+                                        }
+                                        else
+                                        {
+                                            await DisplayAlert("Error", "Update failed.", "OK");
+                                            return;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        await DisplayAlert("Error", "Upload failed.", "OK");
+                                        return;
+                                    }
                                 }
                                 else
                                 {
-                                    string response = await containerViewModel.UploadImageToFlask(containerViewModel.Records[0].ImagePath);
-
-                                    var locationContainer = new LocationContainer
-                                    {
-                                        Level_id = containerViewModel.Records[0].Level_id,
-                                        Container_code = containerViewModel.Records[0].Container_code,
-                                        Description = containerViewModel.Records[0].Description,
-                                        Movable = containerViewModel.Records[0].Movable,
-                                        ImageName = containerViewModel.Records[0].ImageName
-                                    };
-
-                                    await containerViewModel.PostDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/update", locationContainer);
+                                    await DisplayAlert("Error", "Please select an image.", "OK");
+                                    return;
                                 }
                             }
                             break;

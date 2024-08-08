@@ -139,7 +139,8 @@ namespace TSmart.Models
                                 dynamic editedRecord = apiResponse[0];
                                 editedRecord.SaveMode = false;
                                 editedRecord.EditMode = true;
-                                if (editedRecord.ImageName != null || editedRecord.ImageName != "")
+
+                                if (!string.IsNullOrEmpty(editedRecord.ImageName) || editedRecord.ImageName != null)
                                 {
                                     editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
                                 }                                
@@ -183,6 +184,7 @@ namespace TSmart.Models
             }
             catch
             {
+                IsError = true;
                 IsServerNotFound = true;
                 IsListViewVisible = false;
                 IsNoRecordsFound = false;

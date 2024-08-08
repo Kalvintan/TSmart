@@ -313,6 +313,7 @@
                             <Grid
                                 ColumnDefinitions="80,3*">
                                 <Image
+                                    Source="{Binding ImageUrl}"
                                     Grid.Column="0"
                                     BackgroundColor="White"
                                     x:Name="imgSetting"
@@ -495,6 +496,7 @@
                             <Grid
                                 ColumnDefinitions="80,3*">
                                 <Image
+                                    Source="{Binding ImageUrl}"
                                     Grid.Column="0"
                                     BackgroundColor="White"
                                     x:Name="imgSetting"
@@ -696,6 +698,7 @@
                             <Grid
                                 ColumnDefinitions="80,3*">
                                 <Image
+                                    Source="{Binding ImageUrl}"
                                     Grid.Column="0"
                                     BackgroundColor="White"
                                     x:Name="imgSetting"
@@ -863,11 +866,12 @@
             </Frame>
 
             <Frame 
-                CornerRadius="20"
+                CornerRadius="10"
                 Margin="20"
                 Opacity="1"
                 IsVisible="{Binding IsError}"
                 BackgroundColor="White"
+                BorderColor="Transparent"
                 x:Name="ErrorIndicator"
                 WidthRequest="200"
                 HeightRequest="200"

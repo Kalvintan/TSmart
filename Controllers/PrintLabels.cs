@@ -45,8 +45,18 @@ namespace TSmart.Controllers
                 connection.Open();
 
                 ZebraPrinter printer = ZebraPrinterFactory.GetInstance(connection);
+                var printerStatus = printer.GetCurrentStatus();
 
-                string zplCommand = $"""
+                // loop while printing until print is complete or there is an error
+                while ((printerStatus.numberOfFormatsInReceiveBuffer > 0) && (printerStatus.isReadyToPrint))
+                {
+                    printerStatus = printer.GetCurrentStatus();
+                }
+                if (printerStatus.isReadyToPrint)
+                {
+                    Debug.WriteLine("Ready To Print");
+
+                    string zplCommand = $"""
                     ^XA
                     ~TA000
                     ~JSN
@@ -86,10 +96,28 @@ namespace TSmart.Controllers
                     ^XZ
                     """;
 
-                connection.Write(Encoding.UTF8.GetBytes(zplCommand));
+                    connection.Write(Encoding.UTF8.GetBytes(zplCommand));
+                }
+                else if (printerStatus.isPaused)
+                {
+                    Debug.WriteLine("Cannot Print because the printer is paused.");
+                }
+                else if (printerStatus.isHeadOpen)
+                {
+                    Debug.WriteLine("Cannot Print because the printer head is open.");
+                }
+                else if (printerStatus.isPaperOut)
+                {
+                    Debug.WriteLine("Cannot Print because the paper is out.");
+                }
+                else
+                {
+                    Debug.WriteLine("Cannot Print.");
+                }
             }
-            catch (Exception)
+            catch (ConnectionException e)
             {
+                Console.WriteLine(e.ToString());
             }
             finally
             {
