@@ -94,7 +94,7 @@
                                         VerticalOptions="End"/>
                                     <Label
                                         Grid.Row="1"
-                                        Text="{Binding Product_Name}"
+                                        Text="{Binding ProductName}"
                                         FontAttributes="Bold"
                                         FontAutoScalingEnabled="True"
                                         FontSize="Medium" 

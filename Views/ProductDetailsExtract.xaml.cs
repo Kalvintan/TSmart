@@ -51,7 +51,7 @@ namespace TSmart.Views
             {
                 try
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(10), token);
+                    await Task.Delay(TimeSpan.FromSeconds(30), token);
                     if (!token.IsCancellationRequested)
                     {
                         // Navigate back if the countdown completes without cancellation

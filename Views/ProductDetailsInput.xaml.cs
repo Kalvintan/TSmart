@@ -16,7 +16,7 @@ namespace TSmart.Views
 
             var viewModel = new ViewModels.ProductDetails
             {
-                ProductName = selectedProduct.Product_Name,
+                ProductName = selectedProduct.ProductName,
                 Image = selectedProduct.Image,
                 ProductWeightVolumeDetails = selectedProduct.ProductWeightVolumeDetails,
                 PurchaseDate = selectedProduct.PurchaseDate ?? CurrentDate, // Default to today if null

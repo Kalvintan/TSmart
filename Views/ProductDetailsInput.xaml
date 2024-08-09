@@ -41,8 +41,8 @@
                     <!-- Brand Input with ComboBox -->
                     <dxe:ComboBoxEdit
                         ItemsSource="{Binding Brands}"
-                        DisplayMember="Brand_name"
-                        ValueMember="Brand_id"
+                        DisplayMember="BrandName"
+                        ValueMember="BrandID"
                         Grid.Row="0"
                         Margin="0,10,0,0"
                         x:Name="BrandPicker"
@@ -56,8 +56,8 @@
                     <!-- Categories ComboBox -->
                     <dxe:ComboBoxEdit
                         ItemsSource="{Binding Categories}"
-                        DisplayMember="Category_name"
-                        ValueMember="Category_id"
+                        DisplayMember="CategoryName"
+                        ValueMember="CategoryID"
                         Grid.Row="1"
                         Margin="0,10,0,0"
                         x:Name="CategoryPicker"
@@ -71,8 +71,8 @@
                     <!-- Purchase From ComboBox -->
                     <dxe:ComboBoxEdit
                         ItemsSource="{Binding Vendors}"
-                        DisplayMember="Vendor_name"
-                        ValueMember="Vendor_id"
+                        DisplayMember="VendorName"
+                        ValueMember="VendorID"
                         Grid.Row="2"
                         Margin="0,10,0,0"
                         x:Name="VendorPicker"
@@ -124,8 +124,8 @@
 
                 <dxe:ComboBoxEdit
                     ItemsSource="{Binding Units}"
-                    DisplayMember="Unit_symbol"
-                    ValueMember="Unit_id"
+                    DisplayMember="UnitSymbol"
+                    ValueMember="UnitID"
                     Grid.Column="2"
                     x:Name="WeightVolumeUnitPicker"
                     BoxMode = "Filled"

@@ -45,37 +45,37 @@ namespace TSmart.Views
 
         private async void OnScanXTapped(object sender, EventArgs e)
         {
-            var printParameters = new PrintLabels.Print25_00x25_00LabelParameters();
-            Guid newUuid = UUID7Generator.NewUuid7();
-            printParameters = new PrintLabels.Print25_00x25_00LabelParameters
-            {
-                NumberOfCopies = 1,
-                PrintSpeed = 10,
-                PrintDarkness = 12,
-                UUID = newUuid.ToString("N").ToUpper(),
-                Code = "ZON99"
-            };
-            PrintLabels.Print25_00x25_00Label(printParameters);
-
-            //ProductDetails test = new()
+            //var printParameters = new PrintLabels.Print25_00x25_00LabelParameters();
+            //Guid newUuid = UUID7Generator.NewUuid7();
+            //printParameters = new PrintLabels.Print25_00x25_00LabelParameters
             //{
-            //    Company = "Test Company",
-            //    Product_Name = "Test Product",
-            //    PurchaseDate = DateTime.Now,
-            //    ExpiredDate = DateTime.Now.AddMonths(6),
-            //    ProductWeightVolumeDetails = new ProductWeightVolumeDetails
-            //    {
-            //        Details = "Test Details",
-            //        ItemsPerPack = 1,
-            //        IndividualWeightVolumeNumber = 1,
-            //        IndividualWeightVolumeUnit = "kg",
-            //        TotalWeightVolumeNumber = "1",
-            //        TotalWeightVolumeUnit = "kg"
-            //    },
-            //    Image = "test.png"
+            //    NumberOfCopies = 1,
+            //    PrintSpeed = 10,
+            //    PrintDarkness = 12,
+            //    UUID = newUuid.ToString("N").ToUpper(),
+            //    Code = "ZON99"
             //};
+            //PrintLabels.Print25_00x25_00Label(printParameters);
 
-            //await Navigation.PushAsync(new ProductDetailsInput(test));
+            ProductDetails test = new()
+            {
+                Company = "Test Company",
+                ProductName = "Test Product",
+                PurchaseDate = DateTime.Now,
+                ExpiredDate = DateTime.Now.AddMonths(6),
+                ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+                {
+                    Details = "Test Details",
+                    ItemsPerPack = 1,
+                    IndividualWeightVolumeNumber = 1,
+                    IndividualWeightVolumeUnit = "kg",
+                    TotalWeightVolumeNumber = "1",
+                    TotalWeightVolumeUnit = "kg"
+                },
+                Image = "test.png"
+            };
+
+            await Navigation.PushAsync(new ProductDetailsInput(test));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)

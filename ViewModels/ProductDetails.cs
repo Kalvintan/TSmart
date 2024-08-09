@@ -16,10 +16,10 @@ namespace TSmart.ViewModels
         private string? image;
         private ProductWeightVolumeDetails? productWeightVolumeDetails;
 
-        private List<ProductBrands> _brands;
-        private List<ProductCategories> _categories;
-        private List<ProductVendors> _vendors;
-        private List<ProductUnits> _units;
+        private List<ProductBrands> brands;
+        private List<ProductCategories> categories;
+        private List<ProductVendors> vendors;
+        private List<ProductUnits> units;
 
         public ProductDetails()
         {
@@ -95,40 +95,40 @@ namespace TSmart.ViewModels
 
         public List<ProductBrands> Brands
         {
-            get => _brands;
+            get => brands;
             set
             {
-                _brands = value;
+                brands = value;
                 OnPropertyChanged();
             }
         }
 
         public List<ProductCategories> Categories
         {
-            get => _categories;
+            get => categories;
             set
             {
-                _categories = value;
+                categories = value;
                 OnPropertyChanged();
             }
         }
 
         public List<ProductVendors> Vendors
         {
-            get => _vendors;
+            get => vendors;
             set
             {
-                _vendors = value;
+                vendors = value;
                 OnPropertyChanged();
             }
         }
 
         public List<ProductUnits> Units
         {
-            get => _units;
+            get => units;
             set
             {
-                _units = value;
+                units = value;
                 OnPropertyChanged();
             }
         }
