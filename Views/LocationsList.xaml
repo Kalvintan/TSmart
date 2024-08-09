@@ -174,7 +174,7 @@
                                         <Label
                                             Padding="0,0" 
                                             Margin="0,0,0,0"
-                                            Text="{Binding Zone_code}"
+                                            Text="{Binding ZoneCode}"
                                             FontAttributes="Bold"
                                             FontSize="18" 
                                             TextColor="Black"                           
@@ -335,7 +335,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Zone_code}"
+                                                Text="{Binding ZoneCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"                           
@@ -356,7 +356,7 @@
                                             <Label
                                                 Padding="5,5" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Area_code}"
+                                                Text="{Binding AreaCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"
@@ -520,7 +520,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Zone_code}"
+                                                Text="{Binding ZoneCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"                           
@@ -539,7 +539,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Area_code}"
+                                                Text="{Binding AreaCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"
@@ -559,7 +559,7 @@
                                         <Label
                                             Padding="5,5" 
                                             Margin="0,0,0,0"
-                                            Text="{Binding Level_code}"
+                                            Text="{Binding LevelCode}"
                                             FontAttributes="Bold"
                                             FontSize="18" 
                                             TextColor="Black"
@@ -722,7 +722,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Zone_code}"
+                                                Text="{Binding ZoneCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"                           
@@ -741,7 +741,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Area_code}"
+                                                Text="{Binding AreaCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"
@@ -760,7 +760,7 @@
                                             <Label
                                                 Padding="0,0" 
                                                 Margin="0,0,0,0"
-                                                Text="{Binding Level_code}"
+                                                Text="{Binding LevelCode}"
                                                 FontAttributes="Bold"
                                                 FontSize="18" 
                                                 TextColor="Black"
@@ -780,7 +780,7 @@
                                         <Label
                                             Padding="5,5" 
                                             Margin="0,0,0,0"
-                                            Text="{Binding Container_code}"
+                                            Text="{Binding ContainerCode}"
                                             FontAttributes="Bold"
                                             FontSize="18" 
                                             TextColor="Black"

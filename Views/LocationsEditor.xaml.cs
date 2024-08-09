@@ -30,18 +30,18 @@ namespace TSmart.Views
                         break;
                     case "Areas":
                         var areaViewModel = new APIs<LocationArea>();
-                        _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/newCode?Zone_id={locationID}", false);
+                        _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/newCode?ZoneID={locationID}", false);
                         BindingContext = areaViewModel;
                         break;
 
                     case "Levels":
                         var levelViewModel = new APIs<LocationLevel>();
-                        _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/newCode?Area_id={locationID}", false);
+                        _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/newCode?AreaID={locationID}", false);
                         BindingContext = levelViewModel;
                         break;
                     case "Containers":
                         var containerViewModel = new APIs<LocationContainer>();
-                        _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/newCode?Level_id={locationID}", false);
+                        _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/newCode?LevelID={locationID}", false);
                         BindingContext = containerViewModel;
                         break;
                 }
@@ -52,22 +52,22 @@ namespace TSmart.Views
                 {
                     case "Zones":
                         var zoneViewModel = new APIs<LocationZone>();
-                        _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/getOne?Zone_id={locationID}", true);
+                        _ = zoneViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/zones/getOne?ZoneID={locationID}", true);
                         BindingContext = zoneViewModel;
                         break;
                     case "Areas":
                         var areaViewModel = new APIs<LocationArea>();
-                        _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/getOne?Area_id={locationID}", true);
+                        _ = areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/getOne?AreaID={locationID}", true);
                         BindingContext = areaViewModel;
                         break;
                     case "Levels":
                         var levelViewModel = new APIs<LocationLevel>();
-                        _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/getOne?Level_id={locationID}", true);
+                        _ = levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/getOne?LevelID={locationID}", true);
                         BindingContext = levelViewModel;
                         break;
                     case "Containers":
                         var containerViewModel = new APIs<LocationContainer>();
-                        _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/getOne?Container_id={locationID}", true);
+                        _ = containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/getOne?ContainerID={locationID}", true);
                         BindingContext = containerViewModel;
                         break;
                 }
@@ -166,7 +166,7 @@ namespace TSmart.Views
                                     {
                                         var locationZone = new LocationZone
                                         {
-                                            Zone_code = zoneViewModel.Records[0].Zone_code,
+                                            ZoneCode = zoneViewModel.Records[0].ZoneCode,
                                             Description = zoneViewModel.Records[0].Description,
                                             Movable = zoneViewModel.Records[0].Movable,
                                             UUID = newUuid.ToString("N").ToUpper(),
@@ -185,7 +185,7 @@ namespace TSmart.Views
                                                 PrintSpeed = 10,
                                                 PrintDarkness = 12,
                                                 UUID = locationZone.UUID,
-                                                Code = locationZone.Zone_code
+                                                Code = locationZone.ZoneCode
                                             };
                                             PrintLabels.Print25_00x25_00Label(printParameters);
 
@@ -227,8 +227,8 @@ namespace TSmart.Views
                                     {
                                         var locationArea = new LocationArea
                                         {
-                                            Zone_id = areaViewModel.Records[0].Zone_id,
-                                            Area_code = areaViewModel.Records[0].Area_code,
+                                            ZoneID = areaViewModel.Records[0].ZoneID,
+                                            AreaCode = areaViewModel.Records[0].AreaCode,
                                             Description = areaViewModel.Records[0].Description,
                                             Movable = areaViewModel.Records[0].Movable,
                                             UUID = newUuid.ToString("N").ToUpper(),
@@ -247,7 +247,7 @@ namespace TSmart.Views
                                                 PrintSpeed = 10,
                                                 PrintDarkness = 12,
                                                 UUID = locationArea.UUID,
-                                                Code = locationArea.Zone_code
+                                                Code = locationArea.ZoneCode
                                             };
                                             PrintLabels.Print25_00x25_00Label(printParameters);
 
@@ -288,8 +288,8 @@ namespace TSmart.Views
                                     {
                                         var locationLevel = new LocationLevel
                                         {
-                                            Area_id = levelViewModel.Records[0].Area_id,
-                                            Level_code = levelViewModel.Records[0].Level_code,
+                                            AreaID = levelViewModel.Records[0].AreaID,
+                                            LevelCode = levelViewModel.Records[0].LevelCode,
                                             Description = levelViewModel.Records[0].Description,
                                             Movable = levelViewModel.Records[0].Movable,
                                             UUID = newUuid.ToString("N").ToUpper(),
@@ -308,7 +308,7 @@ namespace TSmart.Views
                                                 PrintSpeed = 10,
                                                 PrintDarkness = 12,
                                                 UUID = locationLevel.UUID,
-                                                Code = locationLevel.Zone_code
+                                                Code = locationLevel.ZoneCode
                                             };
                                             PrintLabels.Print25_00x25_00Label(printParameters);
 
@@ -349,8 +349,8 @@ namespace TSmart.Views
                                     {
                                         var locationContainer = new LocationContainer
                                         {
-                                            Level_id = containerViewModel.Records[0].Level_id,
-                                            Container_code = containerViewModel.Records[0].Container_code,
+                                            LevelID = containerViewModel.Records[0].LevelID,
+                                            ContainerCode = containerViewModel.Records[0].ContainerCode,
                                             Description = containerViewModel.Records[0].Description,
                                             Movable = containerViewModel.Records[0].Movable,
                                             UUID = newUuid.ToString("N").ToUpper(),
@@ -366,7 +366,7 @@ namespace TSmart.Views
                                                 PrintSpeed = 10,
                                                 PrintDarkness = 12,
                                                 UUID = locationContainer.UUID,
-                                                Code = locationContainer.Zone_code
+                                                Code = locationContainer.ZoneCode
                                             };
                                             PrintLabels.Print25_00x25_00Label(printParameters);
 
@@ -428,7 +428,7 @@ namespace TSmart.Views
                                     {
                                         var locationZone = new LocationZone
                                         {
-                                            Zone_id = zoneViewModel.Records[0].Zone_id,
+                                            ZoneID = zoneViewModel.Records[0].ZoneID,
                                             Description = zoneViewModel.Records[0].Description,
                                             Movable = zoneViewModel.Records[0].Movable,
                                             ImageName = zoneViewModel.Records[0].ImageName
@@ -477,7 +477,7 @@ namespace TSmart.Views
                                     {
                                         var locationArea = new LocationArea
                                         {
-                                            Area_id = areaViewModel.Records[0].Area_id,
+                                            AreaID = areaViewModel.Records[0].AreaID,
                                             Description = areaViewModel.Records[0].Description,
                                             Movable = areaViewModel.Records[0].Movable,
                                             ImageName = areaViewModel.Records[0].ImageName
@@ -525,7 +525,7 @@ namespace TSmart.Views
                                     {
                                         var locationLevel = new LocationLevel
                                         {
-                                            Level_id = levelViewModel.Records[0].Level_id,
+                                            LevelID = levelViewModel.Records[0].LevelID,
                                             Description = levelViewModel.Records[0].Description,
                                             Movable = levelViewModel.Records[0].Movable,
                                             ImageName = levelViewModel.Records[0].ImageName
@@ -573,7 +573,7 @@ namespace TSmart.Views
                                     {
                                         var locationContainer = new LocationContainer
                                         {
-                                            Container_id = containerViewModel.Records[0].Container_id,
+                                            ContainerID = containerViewModel.Records[0].ContainerID,
                                             Description = containerViewModel.Records[0].Description,
                                             Movable = containerViewModel.Records[0].Movable,
                                             ImageName = containerViewModel.Records[0].ImageName

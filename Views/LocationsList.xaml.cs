@@ -58,19 +58,19 @@ namespace TSmart.Views
                     break;
                 case "Areas":
                     Title = "Areas";
-                    await areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/?Zone_id={_locationID}", false);
+                    await areaViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/areas/?ZoneID={_locationID}", false);
                     currentID = _locationID ?? 0;
                     BindingContext = areaViewModel;
                     break;
                 case "Levels":
                     Title = "Levels";
-                    await levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/?Area_id={_locationID}", false);
+                    await levelViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/levels/?AreaID={_locationID}", false);
                     currentID = _locationID ?? 0;
                     BindingContext = levelViewModel;
                     break;
                 case "Containers":
                     Title = "Containers";
-                    await containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/?Level_id={_locationID}", false);
+                    await containerViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/containers/?LevelID={_locationID}", false);
                     currentID = _locationID ?? 0;
                     BindingContext = containerViewModel;
                     break;
@@ -104,15 +104,15 @@ namespace TSmart.Views
                 Page? page = null;
                 if (e.SelectedItem is LocationZone selectedZone)
                 {
-                    page = new LocationsList("Areas", selectedZone.Zone_id);
+                    page = new LocationsList("Areas", selectedZone.ZoneID);
                 }
                 else if (e.SelectedItem is LocationArea selectedArea)
                 {
-                    page = new LocationsList("Levels", selectedArea.Area_id);
+                    page = new LocationsList("Levels", selectedArea.AreaID);
                 }
                 else if (e.SelectedItem is LocationLevel selectedLevel)
                 {
-                    page = new LocationsList("Containers", selectedLevel.Level_id);
+                    page = new LocationsList("Containers", selectedLevel.LevelID);
                 }
 
                 ((ListView)sender).SelectedItem = null;
@@ -177,32 +177,32 @@ namespace TSmart.Views
                     {
                         if (tappedElement.BindingContext is LocationZone selectedZone)
                         {
-                            await Navigation.PushAsync(new LocationsEditor("Zones", true, selectedZone.Zone_id));
-                            Console.WriteLine($"Zone ID: {selectedZone.Zone_id}");
+                            await Navigation.PushAsync(new LocationsEditor("Zones", true, selectedZone.ZoneID));
+                            Console.WriteLine($"Zone ID: {selectedZone.ZoneID}");
                         }
                     }
                     else if (Title == "Areas")
                     {
                         if (tappedElement.BindingContext is LocationArea selectedArea)
                         {
-                            await Navigation.PushAsync(new LocationsEditor("Areas", true, selectedArea.Area_id));
-                            Console.WriteLine($"Area ID: {selectedArea.Area_id}");
+                            await Navigation.PushAsync(new LocationsEditor("Areas", true, selectedArea.AreaID));
+                            Console.WriteLine($"Area ID: {selectedArea.AreaID}");
                         }
                     }
                     else if (Title == "Levels")
                     {
                         if (tappedElement.BindingContext is LocationLevel selectedLevel)
                         {
-                            await Navigation.PushAsync(new LocationsEditor("Levels", true, selectedLevel.Level_id));
-                            Console.WriteLine($"Level ID: {selectedLevel.Level_id}");
+                            await Navigation.PushAsync(new LocationsEditor("Levels", true, selectedLevel.LevelID));
+                            Console.WriteLine($"Level ID: {selectedLevel.LevelID}");
                         }
                     }
                     else if (Title == "Containers")
                     {
                         if (tappedElement.BindingContext is LocationContainer selectedContainer)
                         {
-                            await Navigation.PushAsync(new LocationsEditor("Containers", true, selectedContainer.Container_id));
-                            Console.WriteLine($"Container ID: {selectedContainer.Container_id}");
+                            await Navigation.PushAsync(new LocationsEditor("Containers", true, selectedContainer.ContainerID));
+                            Console.WriteLine($"Container ID: {selectedContainer.ContainerID}");
                         }
                     }
                 }
@@ -257,7 +257,7 @@ namespace TSmart.Views
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
                                 UUID = selectedZone.UUID,
-                                Code = selectedZone.Zone_code
+                                Code = selectedZone.ZoneCode
                             };
                         }
                     }
@@ -271,7 +271,7 @@ namespace TSmart.Views
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
                                 UUID = selectedArea.UUID,
-                                Code = selectedArea.Area_code
+                                Code = selectedArea.AreaCode
                             };
                         }
                     }
@@ -285,7 +285,7 @@ namespace TSmart.Views
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
                                 UUID = selectedLevel.UUID,
-                                Code = selectedLevel.Level_code
+                                Code = selectedLevel.LevelCode
                             };
                         }
                     }
@@ -299,7 +299,7 @@ namespace TSmart.Views
                                 PrintSpeed = 10,
                                 PrintDarkness = 12,
                                 UUID = selectedContainer.UUID,
-                                Code = selectedContainer.Container_code
+                                Code = selectedContainer.ContainerCode
                             };
                         }
                     }

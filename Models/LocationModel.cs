@@ -4,6 +4,21 @@ using System.Runtime.CompilerServices;
 
 namespace TSmart.Models
 {
+    public static class UrlHelper
+    {
+        private const string BaseUrl = "http://192.168.4.130:8090/images/";
+
+        public static string? GenerateImageUrl(string? imageName, int width = 800, int height = 600, int quality = 50)
+        {
+            if (string.IsNullOrEmpty(imageName))
+            {
+                return null;
+            }
+
+            return $"{BaseUrl}{imageName}?w={width}&h={height}&q={quality}";
+        }
+    }
+
     public class ProcessMode
     {
         private bool? saveMode;
@@ -36,8 +51,8 @@ namespace TSmart.Models
 
     public class LocationZone : INotifyPropertyChanged
     {
-        private int? zone_id;
-        private string? zone_code;
+        private int? zoneID;
+        private string? zoneCode;
         private string? description;
         private bool? movable;
         private string? uuid;
@@ -73,26 +88,26 @@ namespace TSmart.Models
             }
         }
 
-        public int? Zone_id
+        public int? ZoneID
         {
-            get => zone_id;
+            get => zoneID;
             set
             {
-                if (zone_id != value)
+                if (zoneID != value)
                 {
-                    zone_id = value;
+                    zoneID = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public string? Zone_code
+        public string? ZoneCode
         {
-            get => zone_code;
+            get => zoneCode;
             set
             {
-                if (zone_code != value)
+                if (zoneCode != value)
                 {
-                    zone_code = value;
+                    zoneCode = value;
                     OnPropertyChanged();
                 }
             }
@@ -155,6 +170,7 @@ namespace TSmart.Models
                 {
                     imageName = value;
                     OnPropertyChanged();
+                    ImageUrl = UrlHelper.GenerateImageUrl(imageName);
                 }
             }
         }
@@ -182,10 +198,10 @@ namespace TSmart.Models
 
     public class LocationArea : INotifyPropertyChanged
     {
-        private int? zone_id;
-        private int? area_id;
-        private string? zone_code;
-        private string? area_code;
+        private int? zoneID;
+        private int? areaID;
+        private string? zoneCode;
+        private string? areaCode;
         private string? description;
         private bool? movable;
         private string? uuid;
@@ -221,53 +237,53 @@ namespace TSmart.Models
             }
         }
 
-        public int? Zone_id
+        public int? ZoneID
         {
-            get => zone_id;
+            get => zoneID;
             set
             {
-                if (zone_id != value)
+                if (zoneID != value)
                 {
-                    zone_id = value;
+                    zoneID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public int? Area_id
+        public int? AreaID
         {
-            get => area_id;
+            get => areaID;
             set
             {
-                if (area_id != value)
+                if (areaID != value)
                 {
-                    area_id = value;
+                    areaID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Zone_code
+        public string? ZoneCode
         {
-            get => zone_code;
+            get => zoneCode;
             set
             {
-                if (zone_code != value)
+                if (zoneCode != value)
                 {
-                    zone_code = value;
+                    zoneCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Area_code
+        public string? AreaCode
         {
-            get => area_code;
+            get => areaCode;
             set
             {
-                if (area_code != value)
+                if (areaCode != value)
                 {
-                    area_code = value;
+                    areaCode = value;
                     OnPropertyChanged();
                 }
             }
@@ -334,6 +350,7 @@ namespace TSmart.Models
                 {
                     imageName = value;
                     OnPropertyChanged();
+                    ImageUrl = UrlHelper.GenerateImageUrl(imageName);
                 }
             }
         }
@@ -361,11 +378,11 @@ namespace TSmart.Models
 
     public class LocationLevel : INotifyPropertyChanged
     {
-        private int? area_id;
-        private int? level_id;
-        private string? zone_code;
-        private string? area_code;
-        private string? level_code;
+        private int? areaID;
+        private int? levelID;
+        private string? zoneCode;
+        private string? areaCode;
+        private string? levelCode;
         private string? description;
         private bool? movable;
         private string? uuid;
@@ -401,66 +418,66 @@ namespace TSmart.Models
             }
         }
 
-        public int? Area_id
+        public int? AreaID
         {
-            get => area_id;
+            get => areaID;
             set
             {
-                if (area_id != value)
+                if (areaID != value)
                 {
-                    area_id = value;
+                    areaID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public int? Level_id
+        public int? LevelID
         {
-            get => level_id;
+            get => levelID;
             set
             {
-                if (level_id != value)
+                if (levelID != value)
                 {
-                    level_id = value;
+                    levelID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Zone_code
+        public string? ZoneCode
         {
-            get => zone_code;
+            get => zoneCode;
             set
             {
-                if (zone_code != value)
+                if (zoneCode != value)
                 {
-                    zone_code = value;
+                    zoneCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Area_code
+        public string? AreaCode
         {
-            get => area_code;
+            get => areaCode;
             set
             {
-                if (area_code != value)
+                if (areaCode != value)
                 {
-                    area_code = value;
+                    areaCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Level_code
+        public string? LevelCode
         {
-            get => level_code;
+            get => levelCode;
             set
             {
-                if (level_code != value)
+                if (levelCode != value)
                 {
-                    level_code = value;
+                    levelCode = value;
                     OnPropertyChanged();
                 }
             }
@@ -527,6 +544,7 @@ namespace TSmart.Models
                 {
                     imageName = value;
                     OnPropertyChanged();
+                    ImageUrl = UrlHelper.GenerateImageUrl(imageName);
                 }
             }
         }
@@ -554,12 +572,12 @@ namespace TSmart.Models
 
     public class LocationContainer : INotifyPropertyChanged
     {
-        private int? level_id;
-        private int? container_id;
-        private string? zone_code;
-        private string? area_code;
-        private string? level_code;
-        private string? container_code;
+        private int? levelID;
+        private int? containerID;
+        private string? zoneCode;
+        private string? areaCode;
+        private string? levelCode;
+        private string? containerCode;
         private string? description;
         private bool? movable;
         private string? uuid;
@@ -595,79 +613,79 @@ namespace TSmart.Models
             }
         }
 
-        public int? Level_id
+        public int? LevelID
         {
-            get => level_id;
+            get => levelID;
             set
             {
-                if (level_id != value)
+                if (levelID != value)
                 {
-                    level_id = value;
+                    levelID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public int? Container_id
+        public int? ContainerID
         {
-            get => container_id;
+            get => containerID;
             set
             {
-                if (container_id != value)
+                if (containerID != value)
                 {
-                    container_id = value;
+                    containerID = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Zone_code
+        public string? ZoneCode
         {
-            get => zone_code;
+            get => zoneCode;
             set
             {
-                if (zone_code != value)
+                if (zoneCode != value)
                 {
-                    zone_code = value;
+                    zoneCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Area_code
+        public string? AreaCode
         {
-            get => area_code;
+            get => areaCode;
             set
             {
-                if (area_code != value)
+                if (areaCode != value)
                 {
-                    area_code = value;
+                    areaCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Level_code
+        public string? LevelCode
         {
-            get => level_code;
+            get => levelCode;
             set
             {
-                if (level_code != value)
+                if (levelCode != value)
                 {
-                    level_code = value;
+                    levelCode = value;
                     OnPropertyChanged();
                 }
             }
         }
 
-        public string? Container_code
+        public string? ContainerCode
         {
-            get => container_code;
+            get => containerCode;
             set
             {
-                if (container_code != value)
+                if (containerCode != value)
                 {
-                    container_code = value;
+                    containerCode = value;
                     OnPropertyChanged();
                 }
             }
@@ -734,6 +752,7 @@ namespace TSmart.Models
                 {
                     imageName = value;
                     OnPropertyChanged();
+                    ImageUrl = UrlHelper.GenerateImageUrl(imageName);
                 }
             }
         }
