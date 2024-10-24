@@ -61,7 +61,7 @@ namespace TSmart.Views
             {
                 Company = "Test Company",
                 ProductName = "Test Product",
-                PurchaseDate = DateTime.Now,
+                ////PurchaseDate = DateTime.Now,
                 ExpiredDate = DateTime.Now.AddMonths(6),
                 ProductWeightVolumeDetails = new ProductWeightVolumeDetails
                 {
