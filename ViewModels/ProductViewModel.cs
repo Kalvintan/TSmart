@@ -7,7 +7,7 @@ using TSmart.Models;
 
 namespace TSmart.ViewModels
 {
-    public class ProductDetails : INotifyPropertyChanged
+    public class ProductViewModel : INotifyPropertyChanged
     {
         private DateTime? purchaseDate;
         private DateTime? expiredDate;
@@ -21,10 +21,10 @@ namespace TSmart.ViewModels
         private List<ProductVendors> vendors;
         private List<ProductUnits> units;
 
-        public ProductDetails()
+        public ProductViewModel()
         {
-            PurchaseDate = DateTime.Today;
-            ExpiredDate = DateTime.Today.AddDays(1);
+            //PurchaseDate = DateTime.Today;
+            //ExpiredDate = DateTime.Today.AddDays(1);
             SaveCommand = new Command(OnSave);
         }
 
@@ -41,57 +41,57 @@ namespace TSmart.ViewModels
             }
         }
 
-        public string? Image
-        {
-            get => image;
-            set
-            {
-                if (image != value)
-                {
-                    image = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public string? Image
+        //{
+        //    get => image;
+        //    set
+        //    {
+        //        if (image != value)
+        //        {
+        //            image = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
-        public ProductWeightVolumeDetails? ProductWeightVolumeDetails
-        {
-            get => productWeightVolumeDetails;
-            set
-            {
-                if (productWeightVolumeDetails != value)
-                {
-                    productWeightVolumeDetails = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public ProductWeightVolumeDetails? ProductWeightVolumeDetails
+        //{
+        //    get => productWeightVolumeDetails;
+        //    set
+        //    {
+        //        if (productWeightVolumeDetails != value)
+        //        {
+        //            productWeightVolumeDetails = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
-        public DateTime? PurchaseDate
-        {
-            get => purchaseDate;
-            set
-            {
-                if (purchaseDate != value)
-                {
-                    purchaseDate = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public DateTime? PurchaseDate
+        //{
+        //    get => purchaseDate;
+        //    set
+        //    {
+        //        if (purchaseDate != value)
+        //        {
+        //            purchaseDate = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
-        public DateTime? ExpiredDate
-        {
-            get => expiredDate;
-            set
-            {
-                if (expiredDate != value)
-                {
-                    expiredDate = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public DateTime? ExpiredDate
+        //{
+        //    get => expiredDate;
+        //    set
+        //    {
+        //        if (expiredDate != value)
+        //        {
+        //            expiredDate = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
         public List<ProductBrands> Brands
         {
@@ -156,29 +156,29 @@ namespace TSmart.ViewModels
                 return;
             }
 
-            if (!PurchaseDate.HasValue)
-            {
-                ErrorMessage = "Purchase date must be entered.";
-                return;
-            }
+            //if (!PurchaseDate.HasValue)
+            //{
+            //    ErrorMessage = "Purchase date must be entered.";
+            //    return;
+            //}
 
-            if (!ExpiredDate.HasValue)
-            {
-                ErrorMessage = "Expired date must be entered.";
-                return;
-            }
+            //if (!ExpiredDate.HasValue)
+            //{
+            //    ErrorMessage = "Expired date must be entered.";
+            //    return;
+            //}
 
-            if (ExpiredDate.Value <= PurchaseDate.Value)
-            {
-                ErrorMessage = "Expired date must be later than purchase date.";
-                return;
-            }
+            //if (ExpiredDate.Value <= PurchaseDate.Value)
+            //{
+            //    ErrorMessage = "Expired date must be later than purchase date.";
+            //    return;
+            //}
 
-            if (PurchaseDate.Value > DateTime.Today)
-            {
-                ErrorMessage = "Purchase date cannot be in the future.";
-                return;
-            }
+            //if (PurchaseDate.Value > DateTime.Today)
+            //{
+            //    ErrorMessage = "Purchase date cannot be in the future.";
+            //    return;
+            //}
 
             // If all validations pass, clear the error message
             ErrorMessage = string.Empty;

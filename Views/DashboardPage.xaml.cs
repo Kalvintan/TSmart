@@ -39,7 +39,7 @@ namespace TSmart.Views
         {
             MainThread.BeginInvokeOnMainThread(async () =>
             {
-                await Navigation.PushAsync(new ProductDetailsExtract(message.Result));
+                await Navigation.PushAsync(new ProductDetailsInput(message.Result));
             });
         }
 
@@ -75,7 +75,7 @@ namespace TSmart.Views
                 Image = "test.png"
             };
 
-            await Navigation.PushAsync(new ProductDetailsInput(test));
+            await Navigation.PushAsync(new ProductDetailsInput("8001250120410"));
         }
 
         private async void OnEmptyTapped(object sender, EventArgs e)

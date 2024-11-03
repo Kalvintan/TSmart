@@ -23,7 +23,7 @@
 		<ApplicationTitle>TSmart</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.tsmart</ApplicationId>
+		<ApplicationId>com.bymeow.tsmart</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

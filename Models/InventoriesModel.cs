@@ -9,6 +9,7 @@ namespace TSmart.Models
         private string? company;
         private string? productName;
         private ProductWeightVolumeDetails? productWeightVolumeDetails;
+        private ProductBrands? brands;
         private string? image;
         private DateTime? purchaseDate;
         private DateTime? expiredDate;
@@ -17,6 +18,9 @@ namespace TSmart.Models
         public string? ProductName { get => productName; set => productName = value; }
 
         public ProductWeightVolumeDetails? ProductWeightVolumeDetails { get => productWeightVolumeDetails; set => productWeightVolumeDetails = value; }
+
+        public ProductBrands? Brands { get => brands; set => brands = value; }
+
         public string? Image { get => image; set => image = value; }
 
         public DateTime? PurchaseDate { get => purchaseDate; set => purchaseDate = value; }

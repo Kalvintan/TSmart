@@ -30,19 +30,19 @@ namespace TSmart.Views
 
         private async void OnProductTapped(object sender, SelectedItemChangedEventArgs e)
         {
-            if (_semaphoreSlim.CurrentCount == 0) return;
-            await _semaphoreSlim.WaitAsync();
-            if (e.SelectedItem is ProductDetails selectedProduct)
-            {
-                Page? page = new ProductDetailsInput(selectedProduct);
-                if (page != null)
-                {
-                    await Navigation.PushAsync(page);
-                }
-            }
+            //    if (_semaphoreSlim.CurrentCount == 0) return;
+            //    await _semaphoreSlim.WaitAsync();
+            //    if (e.SelectedItem is ProductDetails selectedProduct)
+            //    {
+            //        Page? page = new ProductDetailsInput(selectedProduct);
+            //        if (page != null)
+            //        {
+            //            await Navigation.PushAsync(page);
+            //        }
+            //    }
         }
 
-        private void StartCountdownTimer()
+    private void StartCountdownTimer()
         {
             _cancellationTokenSource = new CancellationTokenSource();
             var token = _cancellationTokenSource.Token;

@@ -8,22 +8,46 @@ namespace TSmart.Views
     {
         public DateTime CurrentDate { get; } = DateTime.Today;
 
-        public ProductDetailsInput(Models.ProductDetails selectedProduct)
+        //public ProductDetailsInput(Models.ProductDetails selectedProduct)
+        //{
+        //    InitializeComponent();
+
+        //    Title = "Product Details";
+
+        //    var viewModel = new ViewModels.ProductDetails
+        //    {
+        //        ProductName = selectedProduct.ProductName,
+        //        Image = selectedProduct.Image,
+        //        ProductWeightVolumeDetails = selectedProduct.ProductWeightVolumeDetails,
+        //        PurchaseDate = selectedProduct.PurchaseDate ?? CurrentDate, // Default to today if null
+        //        ExpiredDate = selectedProduct.ExpiredDate ?? CurrentDate.AddDays(1) // Default to tomorrow if null
+        //    };
+
+        //    _ = viewModel.LoadDataAsync();
+        //    BindingContext = viewModel;
+        //}
+
+        public ProductDetailsInput(string data)
         {
             InitializeComponent();
-
             Title = "Product Details";
 
-            var viewModel = new ViewModels.ProductDetails
+            //var viewModel = new APIs<ProductDetails>();
+            //var _brandApi = new APIs<ProductBrands>();
+
+
+            var viewModel = new ProductViewModel
             {
-                ProductName = selectedProduct.ProductName,
-                Image = selectedProduct.Image,
-                ProductWeightVolumeDetails = selectedProduct.ProductWeightVolumeDetails,
-                PurchaseDate = selectedProduct.PurchaseDate ?? CurrentDate, // Default to today if null
-                ExpiredDate = selectedProduct.ExpiredDate ?? CurrentDate.AddDays(1) // Default to tomorrow if null
+                ProductName = "selectedProduct.ProductName"
             };
 
             _ = viewModel.LoadDataAsync();
+
+            //_ = await viewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}", false);
+            //var others = new ProductViewModel();
+
+            // How can I load brand, category, and unit data here? and add product details from the barcode search result?
+
             BindingContext = viewModel;
         }
 

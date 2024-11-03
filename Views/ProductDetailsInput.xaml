@@ -9,7 +9,7 @@
     xmlns:local="clr-namespace:TSmart.ViewModels">
 
     <ContentPage.BindingContext>
-        <local:ProductDetails />
+        <local:ProductViewModel />
     </ContentPage.BindingContext>
     
     <ScrollView>

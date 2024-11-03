@@ -6,7 +6,7 @@ namespace TSmart.Models
 {
     public static class UrlHelper
     {
-        private const string BaseUrl = "http://192.168.4.130:8090/images/";
+        private const string BaseUrl = "http://192.168.4.130:8090/images/locations";
 
         public static string? GenerateImageUrl(string? imageName, int width = 800, int height = 600, int quality = 50)
         {
