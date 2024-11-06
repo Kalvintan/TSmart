@@ -4,4 +4,10 @@
     {
         public string? Result { get; init; }
     }
+
+    internal class RefreshLocationsList
+    {
+    }
+
+    public class UnregisterMessage { }
 }

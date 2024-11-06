@@ -1,213 +1,97 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using TSmart.Controllers;
 using TSmart.Models;
+using Microsoft.Maui.Dispatching;
 
 namespace TSmart.ViewModels
 {
     public class ProductViewModel : INotifyPropertyChanged
     {
-        private DateTime? purchaseDate;
-        private DateTime? expiredDate;
-        private string? errorMessage;
-        private string? productName;
-        private string? image;
-        private ProductWeightVolumeDetails? productWeightVolumeDetails;
+        public ObservableCollection<ProductBrands> Brands { get; set; } = [];
+        public ObservableCollection<ProductCategories> Categories { get; set; } = [];
+        public ObservableCollection<ProductVendors> Vendors { get; set; } = [];
+        public ObservableCollection<ProductUnits> Units { get; set; } = [];
+        public ObservableCollection<ProductDetails> Details { get; set; } = [];
 
-        private List<ProductBrands> brands;
-        private List<ProductCategories> categories;
-        private List<ProductVendors> vendors;
-        private List<ProductUnits> units;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ProductViewModel()
-        {
-            //PurchaseDate = DateTime.Today;
-            //ExpiredDate = DateTime.Today.AddDays(1);
-            SaveCommand = new Command(OnSave);
-        }
+        private readonly APIs<ProductBrands> brandViewModel;
+        private readonly APIs<ProductCategories> categoryViewModel;
+        private readonly APIs<ProductVendors> vendorViewModel;
+        private readonly APIs<ProductUnits> unitViewModel;
+        private readonly APIs<ProductDetails> productDetailsViewModel;
 
-        public string? ProductName
-        {
-            get => productName;
-            set
-            {
-                if (productName != value)
-                {
-                    productName = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        //public string? Image
-        //{
-        //    get => image;
-        //    set
-        //    {
-        //        if (image != value)
-        //        {
-        //            image = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
-        //public ProductWeightVolumeDetails? ProductWeightVolumeDetails
-        //{
-        //    get => productWeightVolumeDetails;
-        //    set
-        //    {
-        //        if (productWeightVolumeDetails != value)
-        //        {
-        //            productWeightVolumeDetails = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
-        //public DateTime? PurchaseDate
-        //{
-        //    get => purchaseDate;
-        //    set
-        //    {
-        //        if (purchaseDate != value)
-        //        {
-        //            purchaseDate = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
-        //public DateTime? ExpiredDate
-        //{
-        //    get => expiredDate;
-        //    set
-        //    {
-        //        if (expiredDate != value)
-        //        {
-        //            expiredDate = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
-        public List<ProductBrands> Brands
-        {
-            get => brands;
-            set
-            {
-                brands = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public List<ProductCategories> Categories
-        {
-            get => categories;
-            set
-            {
-                categories = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public List<ProductVendors> Vendors
-        {
-            get => vendors;
-            set
-            {
-                vendors = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public List<ProductUnits> Units
-        {
-            get => units;
-            set
-            {
-                units = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string? ErrorMessage
-        {
-            get => errorMessage;
-            set
-            {
-                if (errorMessage != value)
-                {
-                    errorMessage = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public ICommand SaveCommand { get; }
-
-        private void OnSave()
-        {
-            if (string.IsNullOrEmpty(ProductName))
-            {
-                ErrorMessage = "Product name must be entered.";
-                return;
-            }
-
-            //if (!PurchaseDate.HasValue)
-            //{
-            //    ErrorMessage = "Purchase date must be entered.";
-            //    return;
-            //}
-
-            //if (!ExpiredDate.HasValue)
-            //{
-            //    ErrorMessage = "Expired date must be entered.";
-            //    return;
-            //}
-
-            //if (ExpiredDate.Value <= PurchaseDate.Value)
-            //{
-            //    ErrorMessage = "Expired date must be later than purchase date.";
-            //    return;
-            //}
-
-            //if (PurchaseDate.Value > DateTime.Today)
-            //{
-            //    ErrorMessage = "Purchase date cannot be in the future.";
-            //    return;
-            //}
-
-            // If all validations pass, clear the error message
-            ErrorMessage = string.Empty;
-            // Save logic here
-        }
-
-        public async Task LoadDataAsync()
-        {
-            var _brandApi = new APIs<ProductBrands>();
-            var _categoryApi = new APIs<ProductCategories>();
-            var _vendorApi = new APIs<ProductVendors>();
-            var _unitApi = new APIs<ProductUnits>();
-
-            await _brandApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/brands", false);
-            await _categoryApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/categories", false);
-            await _vendorApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/vendors", false);
-            await _unitApi.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/units", false);
-
-            Brands = new List<ProductBrands>(_brandApi.Records);
-            Categories = new List<ProductCategories>(_categoryApi.Records);
-            Vendors = new List<ProductVendors>(_vendorApi.Records);
-            Units = new List<ProductUnits>(_unitApi.Records);
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        public ProductViewModel()
+        {
+            brandViewModel = new APIs<ProductBrands>();
+            categoryViewModel = new APIs<ProductCategories>();
+            vendorViewModel = new APIs<ProductVendors>();
+            unitViewModel = new APIs<ProductUnits>();
+            productDetailsViewModel = new APIs<ProductDetails>();
+        }
+
+        public async Task LoadDataAsync(string data)
+        {
+            // Initialize all tasks without awaiting them
+            var loadBrandsTask = brandViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/brands/", false);
+            var loadCategoriesTask = categoryViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/categories/", false);
+            var loadVendorsTask = vendorViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/vendors/", false);
+            var loadUnitsTask = unitViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/units/", false);
+            var loadProductDetailsTask = productDetailsViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}/", false);
+
+            // Await all tasks to complete
+            await Task.WhenAll(loadBrandsTask, loadCategoriesTask, loadVendorsTask, loadUnitsTask, loadProductDetailsTask);
+
+            UpdateCollections();
+        }
+
+        private void UpdateCollections()
+        {
+            // Update Brands
+            Brands.Clear();
+            foreach (var brand in brandViewModel.Records)
+            {
+                Brands.Add(brand);
+            }
+
+            // Update Categories
+            Categories.Clear();
+            foreach (var category in categoryViewModel.Records)
+            {
+                Categories.Add(category);
+            }
+
+            // Update Vendors
+            Vendors.Clear();
+            foreach (var vendor in vendorViewModel.Records)
+            {
+                Vendors.Add(vendor);
+            }
+
+            // Update Units
+            Units.Clear();
+            foreach (var unit in unitViewModel.Records)
+            {
+                Units.Add(unit);
+            }
+
+            // Update Details
+            Details.Clear();
+            foreach (var detail in productDetailsViewModel.Records)
+            {
+                Details.Add(detail);
+            }
+        }
+
     }
 }

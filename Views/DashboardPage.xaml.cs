@@ -59,20 +59,16 @@ namespace TSmart.Views
 
             ProductDetails test = new()
             {
-                Company = "Test Company",
-                ProductName = "Test Product",
-                ////PurchaseDate = DateTime.Now,
-                ExpiredDate = DateTime.Now.AddMonths(6),
+                ProductNameEN = "Test Product",
+                //PurchaseDate = DateTime.Now,
+                //ExpiredDate = DateTime.Now.AddMonths(6),
                 ProductWeightVolumeDetails = new ProductWeightVolumeDetails
                 {
-                    Details = "Test Details",
-                    ItemsPerPack = 1,
-                    IndividualWeightVolumeNumber = 1,
-                    IndividualWeightVolumeUnit = "kg",
-                    TotalWeightVolumeNumber = "1",
-                    TotalWeightVolumeUnit = "kg"
+                    QuantityPerPack = 1,
+                    UnitSize = 1,
+                    Unit = "kg"
                 },
-                Image = "test.png"
+                ProductImages = ["test.png"]
             };
 
             await Navigation.PushAsync(new ProductDetailsInput("8001250120410"));

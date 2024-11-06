@@ -1,91 +1,243 @@
 ﻿using Newtonsoft.Json;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace TSmart.Models
 {
-
-    public partial class ProductDetails
+    public class ProductDetails
     {
-        private string? company;
-        private string? productName;
+        private string? productNameEN;
         private ProductWeightVolumeDetails? productWeightVolumeDetails;
-        private ProductBrands? brands;
-        private string? image;
-        private DateTime? purchaseDate;
-        private DateTime? expiredDate;
+        private List<string>? productImages;
+        //private DateTime? purchaseDate;
+        //private DateTime? expiredDate;
 
-        public string? Company { get => company; set => company = value; }
-        public string? ProductName { get => productName; set => productName = value; }
+        public string? ProductNameEN
+        {
+            get => productNameEN;
+            set
+            {
+                if (productNameEN != value)
+                {
+                    productNameEN = value;
+                }
+            }
+        }
 
-        public ProductWeightVolumeDetails? ProductWeightVolumeDetails { get => productWeightVolumeDetails; set => productWeightVolumeDetails = value; }
+        public ProductWeightVolumeDetails? ProductWeightVolumeDetails 
+        { 
+            get => productWeightVolumeDetails; 
+            set
+            {
+                if (productWeightVolumeDetails != value)
+                {
+                    productWeightVolumeDetails = value;
+                }
+            }
+        }
+         
+        public List<string>? ProductImages 
+        { 
+            get => productImages; 
+            set
+            {
+                if (productImages != value)
+                {
+                    productImages = value;
+                }
+            }
+        }
 
-        public ProductBrands? Brands { get => brands; set => brands = value; }
-
-        public string? Image { get => image; set => image = value; }
-
-        public DateTime? PurchaseDate { get => purchaseDate; set => purchaseDate = value; }
-        public DateTime? ExpiredDate { get => expiredDate; set => expiredDate = value; }
+        //public DateTime? PurchaseDate { get => purchaseDate; set => purchaseDate = value; }
+        //public DateTime? ExpiredDate { get => expiredDate; set => expiredDate = value; }
     }
 
     public class ProductWeightVolumeDetails
     {
-        private string? details;
-        private int? itemsPerPack;
-        private int? individualWeightVolumeNumber;
-        private string? individualWeightVolumeUnit;
-        private string? totalWeightVolumeNumber;
-        private string? totalWeightVolumeUnit;
+        private int? quantityPerPack;
+        private int? unitSize;
+        private string? unit;
 
-        public string? Details { get => details; set => details = value; }
+        public int? QuantityPerPack 
+        { 
+            get => quantityPerPack; 
+            set
+            {
+                if (quantityPerPack != value)
+                {
+                    quantityPerPack = value;
+                }
+            }
+        }
 
-        public int? ItemsPerPack { get => itemsPerPack; set => itemsPerPack = value; }
+        public int? UnitSize
+        { 
+            get => unitSize; 
+            set
+            {
+                if (unitSize != value)
+                {
+                    unitSize = value;
+                }
+            }
+        }
 
-        public int? IndividualWeightVolumeNumber { get => individualWeightVolumeNumber; set => individualWeightVolumeNumber = value; }
-
-        public string? IndividualWeightVolumeUnit { get => individualWeightVolumeUnit; set => individualWeightVolumeUnit = value; }
-
-        public string? TotalWeightVolumeNumber { get => totalWeightVolumeNumber; set => totalWeightVolumeNumber = value; }
-
-        public string? TotalWeightVolumeUnit { get => totalWeightVolumeUnit; set => totalWeightVolumeUnit = value; }
+        public string? Unit 
+        { 
+            get => unit; 
+            set
+            {
+                if (unit != value)
+                {
+                    unit = value;
+                }
+            }
+        }
     }
 
-    public partial class ProductBrands
+    public class ProductBrands
     {
         private int? brandID;
         private string? brandName;
 
-        public int? BrandID { get => brandID; set => brandID = value; }
-        public string? BrandName { get => brandName; set => brandName = value; }
+        public int? BrandID
+        {
+            get => brandID;
+            set
+            {
+                if (brandID != value)
+                {
+                    brandID = value;
+                }
+            }
+        }
+
+        public string? BrandName
+        {
+            get => brandName;
+            set
+            {
+                if (brandName != value)
+                {
+                    brandName = value;
+                }
+            }
+        }
     }
 
-    public partial class ProductCategories
+    public class ProductCategories
     {
         private int? categoryID;
         private string? categoryName;
 
-        public int? CategoryID { get => categoryID; set => categoryID = value; }
-        public string? CategoryName { get => categoryName; set => categoryName = value; }
+        public int? CategoryID
+        {
+            get => categoryID;
+            set
+            {
+                if (categoryID != value)
+                {
+                    categoryID = value;
+                }
+            }
+        }
+
+        public string? CategoryName
+        {
+            get => categoryName;
+            set
+            {
+                if (categoryName != value)
+                {
+                    categoryName = value;
+                }
+            }
+        }
     }
 
-    public partial class ProductVendors
+    public class ProductVendors
     {
         private int? vendorID;
         private string? vendorName;
 
-        public int? VendorID { get => vendorID; set => vendorID = value; }
-        public string? VendorName { get => vendorName; set => vendorName = value; }
+        public int? VendorID
+        {
+            get => vendorID;
+            set
+            {
+                if (vendorID != value)
+                {
+                    vendorID = value;
+                }
+            }
+        }
+
+        public string? VendorName
+        {
+            get => vendorName;
+            set
+            {
+                if (vendorName != value)
+                {
+                    vendorName = value;
+                }
+            }
+        }
     }
 
-    public partial class ProductUnits
+    public class ProductUnits
     {
         private int? unitID;
         private string? unitName;
         private string? unitSymbol;
         private string? unitType;
 
-        public int? UnitID { get => unitID; set => unitID = value; }
-        public string? UnitName { get => unitName; set => unitName = value; }
-        public string? UnitSymbol { get => unitSymbol; set => unitSymbol = value; }
-        public string? UnitType { get => unitType; set => unitType = value; }
+        public int? UnitID
+        {
+            get => unitID;
+            set
+            {
+                if (unitID != value)
+                {
+                    unitID = value;
+                }
+            }
+        }
+
+        public string? UnitName
+        {
+            get => unitName;
+            set
+            {
+                if (unitName != value)
+                {
+                    unitName = value;
+                }
+            }
+        }
+
+        public string? UnitSymbol
+        { 
+            get => unitSymbol;
+            set
+            {
+                if (unitSymbol != value)
+                {
+                    unitSymbol = value;
+                }
+            }
+        }
+        public string? UnitType
+        { 
+            get => unitType; 
+            set
+            {
+                if (unitType != value)
+                {
+                    unitType = value;
+                }
+            }
+        }
     }
 }

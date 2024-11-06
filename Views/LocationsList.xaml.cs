@@ -35,10 +35,10 @@ namespace TSmart.Views
 
             WeakReferenceMessenger.Default.Register<RefreshLocationsList>(this, (recipient, message) =>
             {
-                RefreshItemsAsync();
+                _ = RefreshItemsAsync();
             });
 
-            RefreshItemsAsync();
+            _ = RefreshItemsAsync();
         }
 
         protected override void OnDisappearing()

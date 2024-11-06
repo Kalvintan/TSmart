@@ -1,4 +1,6 @@
 ﻿using DevExpress.Maui.Editors;
+using System.Collections.ObjectModel;
+using TSmart.Controllers;
 using TSmart.Models;
 using TSmart.ViewModels;
 
@@ -7,6 +9,8 @@ namespace TSmart.Views
     public partial class ProductDetailsInput : ContentPage
     {
         public DateTime CurrentDate { get; } = DateTime.Today;
+
+        private readonly ProductViewModel viewModel;
 
         //public ProductDetailsInput(Models.ProductDetails selectedProduct)
         //{
@@ -32,23 +36,16 @@ namespace TSmart.Views
             InitializeComponent();
             Title = "Product Details";
 
-            //var viewModel = new APIs<ProductDetails>();
-            //var _brandApi = new APIs<ProductBrands>();
-
-
-            var viewModel = new ProductViewModel
-            {
-                ProductName = "selectedProduct.ProductName"
-            };
-
-            _ = viewModel.LoadDataAsync();
-
-            //_ = await viewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}", false);
-            //var others = new ProductViewModel();
-
-            // How can I load brand, category, and unit data here? and add product details from the barcode search result?
-
+            viewModel = new ProductViewModel();
             BindingContext = viewModel;
+
+            _ = RefreshItemsAsync(data);
+        }
+
+
+        public async Task RefreshItemsAsync(string data)
+        {
+            await viewModel.LoadDataAsync(data);
         }
 
         private void TextEdit_Focused(object sender, FocusEventArgs e)

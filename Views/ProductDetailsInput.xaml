@@ -6,11 +6,11 @@
     xmlns:dx="clr-namespace:DevExpress.Maui.Core;assembly=DevExpress.Maui.Core"
     xmlns:dxco="clr-namespace:DevExpress.Maui.Controls;assembly=DevExpress.Maui.Controls"
     x:Class="TSmart.Views.ProductDetailsInput"
-    xmlns:local="clr-namespace:TSmart.ViewModels">
+    xmlns:local="clr-namespace:TSmart.Models">
 
-    <ContentPage.BindingContext>
-        <local:ProductViewModel />
-    </ContentPage.BindingContext>
+    <!--<ContentPage.BindingContext>
+        <local:ProductDetails />
+    </ContentPage.BindingContext>-->
     
     <ScrollView>
         <StackLayout Padding="20">

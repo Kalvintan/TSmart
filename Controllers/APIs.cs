@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using Newtonsoft.Json;
 
-namespace TSmart.Models
+namespace TSmart.Controllers
 {
     public class APIs<T> : INotifyPropertyChanged
     {
@@ -143,7 +143,7 @@ namespace TSmart.Models
                                 if (!string.IsNullOrEmpty(editedRecord.ImageName) || editedRecord.ImageName != null)
                                 {
                                     editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
-                                }                                
+                                }
                             }
                             else if (!edit && Records.Count == 1)
                             {
@@ -290,9 +290,7 @@ namespace TSmart.Models
             }
         }
 
-
-
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
