@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using CommunityToolkit.Maui.Converters;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -7,12 +8,152 @@ namespace TSmart.Models
 {
     public class ProductDetails
     {
+        private int? brandID;
+        private string? brandName;
+        private string? brandStatus;
+        private int? categoryID;
+        private string? categoryName;
+        private string? categoryStatus;
+        private string? foundProductName;
+        private List<string>? foundSite;
+        private List<string>? productImages;
         private string? productNameEN;
         private ProductWeightVolumeDetails? productWeightVolumeDetails;
-        private List<string>? productImages;
-        //private DateTime? purchaseDate;
-        //private DateTime? expiredDate;
+        private bool? saveMode;
+        private bool? editMode;
 
+        public bool? SaveMode
+        {
+            get => saveMode;
+            set
+            {
+                if (saveMode != value)
+                {
+                    saveMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public bool? EditMode
+        {
+            get => editMode;
+            set
+            {
+                if (editMode != value)
+                {
+                    editMode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public int? CategoryID
+        {
+            get => categoryID;
+            set
+            {
+                if (categoryID != value)
+                {
+                    categoryID = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string? CategoryName
+        {
+            get => categoryName;
+            set
+            {
+                if (categoryName != value)
+                {
+                    categoryName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public int? BrandID
+        {
+            get => brandID;
+            set
+            {
+                if (brandID != value)
+                {
+                    brandID = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string? BrandName
+        {
+            get => brandName;
+            set
+            {
+                if (brandName != value)
+                {
+                    brandName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string? BrandStatus 
+        { 
+            get => brandStatus;
+            set
+            {
+                if (brandStatus != value)
+                {
+                    brandStatus = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string? CategoryStatus
+        {
+            get => categoryStatus;
+            set
+            {
+                if (categoryStatus != value)
+                {
+                    categoryStatus = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string? FoundProductName
+        {
+            get => foundProductName;
+            set
+            {
+                if (foundProductName != value)
+                {
+                    foundProductName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }    
+        public List<string>? FoundSite
+        {
+            get => foundSite;
+            set
+            {
+                if (foundSite != value)
+                {
+                    foundSite = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public List<string>? ProductImages
+        {
+            get => productImages;
+            set
+            {
+                if (productImages != value)
+                {
+                    productImages = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public string? ProductNameEN
         {
             get => productNameEN;
@@ -21,10 +162,10 @@ namespace TSmart.Models
                 if (productNameEN != value)
                 {
                     productNameEN = value;
+                    OnPropertyChanged();
                 }
             }
         }
-
         public ProductWeightVolumeDetails? ProductWeightVolumeDetails 
         { 
             get => productWeightVolumeDetails; 
@@ -33,24 +174,17 @@ namespace TSmart.Models
                 if (productWeightVolumeDetails != value)
                 {
                     productWeightVolumeDetails = value;
+                    OnPropertyChanged();
                 }
             }
         }
-         
-        public List<string>? ProductImages 
-        { 
-            get => productImages; 
-            set
-            {
-                if (productImages != value)
-                {
-                    productImages = value;
-                }
-            }
-        }
+        
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        //public DateTime? PurchaseDate { get => purchaseDate; set => purchaseDate = value; }
-        //public DateTime? ExpiredDate { get => expiredDate; set => expiredDate = value; }
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 
     public class ProductWeightVolumeDetails
@@ -67,6 +201,7 @@ namespace TSmart.Models
                 if (quantityPerPack != value)
                 {
                     quantityPerPack = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -79,6 +214,7 @@ namespace TSmart.Models
                 if (unitSize != value)
                 {
                     unitSize = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -91,8 +227,16 @@ namespace TSmart.Models
                 if (unit != value)
                 {
                     unit = value;
+                    OnPropertyChanged();
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 
@@ -102,13 +246,14 @@ namespace TSmart.Models
         private string? brandName;
 
         public int? BrandID
-        {
+        { 
             get => brandID;
             set
             {
                 if (brandID != value)
                 {
                     brandID = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -121,8 +266,16 @@ namespace TSmart.Models
                 if (brandName != value)
                 {
                     brandName = value;
+                    OnPropertyChanged();
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 
@@ -139,6 +292,7 @@ namespace TSmart.Models
                 if (categoryID != value)
                 {
                     categoryID = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -151,8 +305,16 @@ namespace TSmart.Models
                 if (categoryName != value)
                 {
                     categoryName = value;
+                    OnPropertyChanged();
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 
@@ -169,6 +331,7 @@ namespace TSmart.Models
                 if (vendorID != value)
                 {
                     vendorID = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -181,8 +344,16 @@ namespace TSmart.Models
                 if (vendorName != value)
                 {
                     vendorName = value;
+                    OnPropertyChanged();
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 
@@ -201,6 +372,7 @@ namespace TSmart.Models
                 if (unitID != value)
                 {
                     unitID = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -213,6 +385,7 @@ namespace TSmart.Models
                 if (unitName != value)
                 {
                     unitName = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -225,6 +398,7 @@ namespace TSmart.Models
                 if (unitSymbol != value)
                 {
                     unitSymbol = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -236,8 +410,16 @@ namespace TSmart.Models
                 if (unitType != value)
                 {
                     unitType = value;
+                    OnPropertyChanged();
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

@@ -91,7 +91,7 @@
                 x:Name="txProductName"
                 IsLabelFloating="True"
                 BoxMode = "Filled"
-                LabelText="{Binding ProductName}"
+                LabelText="{Binding ProductNameEN}"
                 PlaceholderText="Enter Product Name"
                 ClearIconVisibility="Auto"/>
 
@@ -106,7 +106,7 @@
                     IsLabelFloating="True"
                     BoxMode = "Filled"
                     LabelText="PER PACK"
-                    Value="{Binding ProductWeightVolumeDetails.ItemsPerPack}"
+                    Value="{Binding ProductWeightVolumeDetails.QuantityPerPack}"
                     MaxDecimalDigitCount="0"
                     Focused="TextEdit_Focused"/>
 
@@ -118,7 +118,7 @@
                     IsLabelFloating="True"
                     BoxMode = "Filled"
                     LabelText="WEIGHT/VOLUME"
-                    Value="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeNumber}"
+                    Value="{Binding ProductWeightVolumeDetails.UnitSize}"
                     MaxDecimalDigitCount="2"
                     Focused="TextEdit_Focused"/>
 

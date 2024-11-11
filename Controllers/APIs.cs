@@ -120,66 +120,77 @@ namespace TSmart.Controllers
                     IsServerNotFound = true;
                     IsListViewVisible = false;
                     IsNoRecordsFound = false;
+                    return;
                 }
-                else
+
+                try
                 {
-                    try
+                    var response = await _httpClient.GetStringAsync(url);
+                    Debug.WriteLine($"API Response: {response}");
+
+                    var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
+                    if (apiResponse == null)
                     {
-                        var response = await _httpClient.GetStringAsync(url);
-                        var apiResponse = JsonConvert.DeserializeObject<List<T>>(response);
-                        if (apiResponse == null)
+                        Records = [];
+                        Debug.WriteLine("Deserialization returned null.");
+                    }
+                    else
+                    {
+                        Records = new List<T>(apiResponse);
+                        Debug.WriteLine($"Deserialized {Records.Count} records.");
+
+                        if (edit && Records.Count == 1)
                         {
-                            Records = [];
+                            dynamic editedRecord = apiResponse[0];
+                            editedRecord.SaveMode = false;
+                            editedRecord.EditMode = true;
+
+                            if (!string.IsNullOrEmpty(editedRecord.ImageName) || editedRecord.ImageName != null)
+                            {
+                                editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
+                            }
+                        }
+                        else if (!edit && Records.Count == 1)
+                        {
+                            dynamic editedRecord = apiResponse[0];
+                            editedRecord.SaveMode = true;
+                            editedRecord.EditMode = false;
+                        }
+
+                        if (Records.Count == 0)
+                        {
+                            IsNoRecordsFound = true;
+                            IsListViewVisible = false;
+                            IsServerNotFound = false;
                         }
                         else
                         {
-                            Records = new List<T>(apiResponse);
-                            if (edit && Records.Count == 1)
-                            {
-                                dynamic editedRecord = apiResponse[0];
-                                editedRecord.SaveMode = false;
-                                editedRecord.EditMode = true;
-
-                                if (!string.IsNullOrEmpty(editedRecord.ImageName) || editedRecord.ImageName != null)
-                                {
-                                    editedRecord.ImagePath = await DownloadPicture(editedRecord.ImageName.ToString());
-                                }
-                            }
-                            else if (!edit && Records.Count == 1)
-                            {
-                                dynamic editedRecord = apiResponse[0];
-                                editedRecord.SaveMode = true;
-                                editedRecord.EditMode = false;
-                            }
-
-                            if (Records.Count == 0)
-                            {
-                                IsNoRecordsFound = true;
-                                IsListViewVisible = false;
-                                IsServerNotFound = false;
-                            }
-                            else
-                            {
-                                IsListViewVisible = true;
-                                IsNoRecordsFound = false;
-                                IsServerNotFound = false;
-                            }
+                            IsListViewVisible = true;
+                            IsNoRecordsFound = false;
+                            IsServerNotFound = false;
                         }
                     }
-                    catch (HttpRequestException ex)
-                    {
-                        Debug.WriteLine($"HTTP Request Error: {ex.Message}");
-                        IsError = true;
-                        IsBusy = false;
-                        Records = [];
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.WriteLine($"General Error: {ex.Message}");
-                        IsError = true;
-                        IsBusy = false;
-                        Records = [];
-                    }
+                }
+                catch (HttpRequestException ex)
+                {
+                    Debug.WriteLine($"HTTP Request Error: {ex.Message}");
+                    IsError = true;
+                    IsBusy = false;
+                    Records = [];
+                }
+                catch (JsonException ex)
+                {
+                    Debug.WriteLine($"JSON Deserialization Error: {ex.Message}");
+                    IsError = true;
+                    IsBusy = false;
+                    Records = [];
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"General Error: {ex.Message}");
+                    IsError = true;
+                    IsBusy = false;
+                    Records = [];
                 }
             }
             catch
