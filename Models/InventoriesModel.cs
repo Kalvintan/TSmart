@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace TSmart.Models
 {
-    public class ProductDetails
+    public partial class ProductDetails : INotifyPropertyChanged
     {
         private int? brandID;
         private string? brandName;
@@ -187,7 +187,7 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductWeightVolumeDetails
+    public class ProductWeightVolumeDetails : INotifyPropertyChanged
     {
         private int? quantityPerPack;
         private int? unitSize;
@@ -240,7 +240,7 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductBrands
+    public class ProductBrands : INotifyPropertyChanged
     {
         private int? brandID;
         private string? brandName;
@@ -279,7 +279,7 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductCategories
+    public class ProductCategories : INotifyPropertyChanged
     {
         private int? categoryID;
         private string? categoryName;
@@ -318,7 +318,7 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductVendors
+    public class ProductVendors : INotifyPropertyChanged
     {
         private int? vendorID;
         private string? vendorName;
@@ -357,7 +357,7 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductUnits
+    public class ProductUnits : INotifyPropertyChanged
     {
         private int? unitID;
         private string? unitName;

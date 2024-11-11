@@ -11,10 +11,9 @@
     <!--<ContentPage.BindingContext>
         <local:ProductDetails />
     </ContentPage.BindingContext>-->
-    
-    <ScrollView>
+    <Grid>
+        <ScrollView>
         <StackLayout Padding="20">
-
             <Grid
                 ColumnDefinitions="*,2*">
 
@@ -84,6 +83,7 @@
                         FilterComparisonType="CurrentCultureIgnoreCase"/>
                 </Grid>
             </Grid>
+
             <!-- Name Input -->
             <dxe:TextEdit
                 Margin="0,10,0,0"
@@ -91,7 +91,7 @@
                 x:Name="txProductName"
                 IsLabelFloating="True"
                 BoxMode = "Filled"
-                LabelText="{Binding ProductNameEN}"
+                LabelText="{Binding Details.ProductNameEN}"
                 PlaceholderText="Enter Product Name"
                 ClearIconVisibility="Auto"/>
 
@@ -132,7 +132,7 @@
                     LabelText="UNIT"
                     IsLabelFloating="True"
                     SelectedValue="{Binding ProductWeightVolumeDetails.IndividualWeightVolumeUnit}"
-                    />   
+                    />
 
             </Grid>
 
@@ -220,7 +220,7 @@
                         TextFontAttributes="Bold"
                         BoxMode="Filled"
                         Value="1" 
-                        MaxDecimalDigitCount="0"/> 
+                        MaxDecimalDigitCount="0"/>
                 </Border>
 
                 <!-- Plus Button -->
@@ -259,7 +259,59 @@
                 MinimumHeightRequest="60"
                 CornerRadius="5"
                 Command="{Binding SaveCommand}"/>
-
         </StackLayout>
     </ScrollView>
+
+        <Grid
+            BackgroundColor="#80000000"
+            IsVisible="{Binding IsLoading}">
+            <!-- Activity Indicator -->
+            <Frame 
+			CornerRadius="10"
+			Margin="20"
+			Opacity="1"
+			IsVisible="{Binding IsBusy}"
+			BackgroundColor="White"
+			BorderColor="Transparent"
+			x:Name="ActivIndicator"
+			WidthRequest="200"
+			HeightRequest="200"
+			VerticalOptions="CenterAndExpand"
+			HorizontalOptions="CenterAndExpand">
+                <Grid
+				ColumnDefinitions="*"
+				RowDefinitions="2*,*">
+                    <ActivityIndicator 
+					Grid.Row="0"
+					x:Name="actInd"
+					HeightRequest="80"
+					WidthRequest="80"
+					IsRunning="{Binding IsBusy}"
+					VerticalOptions="CenterAndExpand"
+					HorizontalOptions="CenterAndExpand"
+					BackgroundColor="White"
+					Color="DarkBlue"/>
+                    <VerticalStackLayout
+					Grid.Row="1"
+					Margin="-10">
+                        <Label 
+						x:Name="lblActInd"
+						Text="LOADING"
+						FontSize="25"
+						TextColor="Black"
+						FontAttributes="Bold"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
+                        <Label 
+						x:Name="lblActInd2"
+						Text="PLEASE WAIT..."
+						FontSize="15"
+						TextColor="Black"
+						VerticalOptions="StartAndExpand"
+						HorizontalOptions="CenterAndExpand"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+        </Grid>
+    </Grid>
 </ContentPage>

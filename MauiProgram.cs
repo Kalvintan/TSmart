@@ -11,6 +11,7 @@ namespace TSmart
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseDevExpress()
+                .UseDevExpressCharts()
                 .UseDevExpressCollectionView()
                 .UseDevExpressControls()
                 .UseDevExpressEditors()

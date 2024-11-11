@@ -12,23 +12,53 @@ namespace TSmart.ViewModels
 {
     public class ProductViewModel : INotifyPropertyChanged
     {
-        public ObservableCollection<ProductBrands> Brands { get; set; } = [];
-        public ObservableCollection<ProductCategories> Categories { get; set; } = [];
-        public ObservableCollection<ProductVendors> Vendors { get; set; } = [];
-        public ObservableCollection<ProductUnits> Units { get; set; } = [];
-        public ObservableCollection<ProductDetails> Details { get; set; } = [];
-
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        // API handlers
         private readonly APIs<ProductBrands> brandViewModel;
         private readonly APIs<ProductCategories> categoryViewModel;
         private readonly APIs<ProductVendors> vendorViewModel;
         private readonly APIs<ProductUnits> unitViewModel;
         private readonly APIs<ProductDetails> productDetailsViewModel;
 
-        protected void OnPropertyChanged(string propertyName)
+        // UI-bound collections
+        public ObservableCollection<ProductBrands> Brands { get; set; } = [];
+        public ObservableCollection<ProductCategories> Categories { get; set; } = [];
+        public ObservableCollection<ProductVendors> Vendors { get; set; } = [];
+        public ObservableCollection<ProductUnits> Units { get; set; } = []; 
+
+        // Central IsLoading property
+        private bool _isLoading;
+        public bool IsLoading
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            get => _isLoading;
+            set
+            {
+                if (_isLoading != value)
+                {
+                    _isLoading = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private ProductDetails? _productDetails;
+        public ProductDetails? ProductDetails
+        {
+            get => _productDetails;
+            set
+            {
+                if (_productDetails != value)
+                {
+                    _productDetails = value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public ProductViewModel()
@@ -38,57 +68,81 @@ namespace TSmart.ViewModels
             vendorViewModel = new APIs<ProductVendors>();
             unitViewModel = new APIs<ProductUnits>();
             productDetailsViewModel = new APIs<ProductDetails>();
+
+            brandViewModel.PropertyChanged += OnAPIPropertyChanged;
+            categoryViewModel.PropertyChanged += OnAPIPropertyChanged;
+            vendorViewModel.PropertyChanged += OnAPIPropertyChanged;
+            unitViewModel.PropertyChanged += OnAPIPropertyChanged;
+            productDetailsViewModel.PropertyChanged += OnAPIPropertyChanged;
+        }
+
+        private void OnAPIPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(APIs<ProductBrands>.IsBusy) ||
+                e.PropertyName == nameof(APIs<ProductCategories>.IsBusy) ||
+                e.PropertyName == nameof(APIs<ProductVendors>.IsBusy) ||
+                e.PropertyName == nameof(APIs<ProductUnits>.IsBusy) ||
+                e.PropertyName == nameof(APIs<ProductDetails>.IsBusy))
+            {
+                // Update IsLoading based on the busy states of all APIs
+                IsLoading = brandViewModel.IsBusy ||
+                            categoryViewModel.IsBusy ||
+                            vendorViewModel.IsBusy ||
+                            unitViewModel.IsBusy ||
+                            productDetailsViewModel.IsBusy;
+            }
         }
 
         public async Task LoadDataAsync(string data)
         {
-            // Initialize all tasks without awaiting them
-            var loadBrandsTask = brandViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/brands/", false);
-            var loadCategoriesTask = categoryViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/categories/", false);
-            var loadVendorsTask = vendorViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/vendors/", false);
-            var loadUnitsTask = unitViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/units/", false);
-            var loadProductDetailsTask = productDetailsViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}", false);
+            try
+            {
+                // Initialize all tasks without awaiting them
+                var loadBrandsTask = brandViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/brands/", false);
+                var loadCategoriesTask = categoryViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/categories/", false);
+                var loadVendorsTask = vendorViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/vendors/", false);
+                var loadUnitsTask = unitViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/units/", false);
+                var loadProductDetailsTask = productDetailsViewModel.LoadDataAsync($"{AppConfig.Host}:{AppConfig.Port01}/barcodeSearch/?Barcode={data}", false);
 
-            // Await all tasks to complete
-            await Task.WhenAll(loadBrandsTask, loadCategoriesTask, loadVendorsTask, loadUnitsTask, loadProductDetailsTask);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     UpdateCollections();
+                // Await all tasks to complete
+                await Task.WhenAll(loadBrandsTask, loadCategoriesTask, loadVendorsTask, loadUnitsTask, loadProductDetailsTask);     
+                
+                UpdateCollections();
+            }
+            catch (Exception ex)
+            {
+                // Handle exceptions gracefully
+                await Application.Current.MainPage.DisplayAlert("Error", ex.Message, "OK");
+            }
         }
 
         private void UpdateCollections()
         {
-            // Update Brands
-            Brands.Clear();
-            foreach (var brand in brandViewModel.Records)
+            Device.BeginInvokeOnMainThread(() =>
             {
-                Brands.Add(brand);
-            }
+                // Update Brands
+                Brands.Clear();
+                foreach (var brand in brandViewModel.Records)
+                    Brands.Add(brand);
 
-            // Update Categories
-            Categories.Clear();
-            foreach (var category in categoryViewModel.Records)
-            {
-                Categories.Add(category);
-            }
+                // Update Categories
+                Categories.Clear();
+                foreach (var category in categoryViewModel.Records)
+                    Categories.Add(category);
 
-            // Update Vendors
-            Vendors.Clear();
-            foreach (var vendor in vendorViewModel.Records)
-            {
-                Vendors.Add(vendor);
-            }
+                // Update Vendors
+                Vendors.Clear();
+                foreach (var vendor in vendorViewModel.Records)
+                    Vendors.Add(vendor);
 
-            // Update Units
-            Units.Clear();
-            foreach (var unit in unitViewModel.Records)
-            {
-                Units.Add(unit);
-            }
+                // Update Units
+                Units.Clear();
+                foreach (var unit in unitViewModel.Records)
+                    Units.Add(unit);
 
-            // Update Details
-            Details.Clear();
-            foreach (var detail in productDetailsViewModel.Records)
-            {
-                Details.Add(detail);
-            }
+
+                ProductDetails = productDetailsViewModel.Records.FirstOrDefault();
+            });
         }
 
     }

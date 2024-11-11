@@ -165,6 +165,7 @@ namespace TSmart.Controllers
                         }
                         else
                         {
+                            IsBusy = false;
                             IsListViewVisible = true;
                             IsNoRecordsFound = false;
                             IsServerNotFound = false;

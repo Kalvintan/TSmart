@@ -9,39 +9,19 @@ namespace TSmart.Views
     public partial class ProductDetailsInput : ContentPage
     {
         public DateTime CurrentDate { get; } = DateTime.Today;
-
+        private readonly string data;
         private readonly ProductViewModel viewModel;
-
-        //public ProductDetailsInput(Models.ProductDetails selectedProduct)
-        //{
-        //    InitializeComponent();
-
-        //    Title = "Product Details";
-
-        //    var viewModel = new ViewModels.ProductDetails
-        //    {
-        //        ProductName = selectedProduct.ProductName,
-        //        Image = selectedProduct.Image,
-        //        ProductWeightVolumeDetails = selectedProduct.ProductWeightVolumeDetails,
-        //        PurchaseDate = selectedProduct.PurchaseDate ?? CurrentDate, // Default to today if null
-        //        ExpiredDate = selectedProduct.ExpiredDate ?? CurrentDate.AddDays(1) // Default to tomorrow if null
-        //    };
-
-        //    _ = viewModel.LoadDataAsync();
-        //    BindingContext = viewModel;
-        //}
 
         public ProductDetailsInput(string data)
         {
             InitializeComponent();
             Title = "Product Details";
 
+            this.data = data;
             viewModel = new ProductViewModel();
-            BindingContext = viewModel;
-
             _ = RefreshItemsAsync(data);
+            BindingContext = viewModel;
         }
-
 
         public async Task RefreshItemsAsync(string data)
         {
