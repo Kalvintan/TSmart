@@ -60,7 +60,6 @@ namespace TSmart.ViewModels
                 }
             }
         }
-
         public ProductViewModel()
         {
             brandViewModel = new APIs<ProductBrands>();

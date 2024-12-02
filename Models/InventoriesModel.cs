@@ -8,17 +8,8 @@ namespace TSmart.Models
 {
     public partial class ProductDetails : INotifyPropertyChanged
     {
-        private int? brandID;
-        private string? brandName;
-        private string? brandStatus;
-        private int? categoryID;
-        private string? categoryName;
-        private string? categoryStatus;
-        private string? foundProductName;
-        private List<string>? foundSite;
-        private List<string>? productImages;
-        private string? productNameEN;
-        private ProductWeightVolumeDetails? productWeightVolumeDetails;
+        private string? status;
+        private ProductDetailsData? data;
         private bool? saveMode;
         private bool? editMode;
 
@@ -46,102 +37,139 @@ namespace TSmart.Models
                 }
             }
         }
-        public int? CategoryID
+
+        public string? Status
         {
-            get => categoryID;
+            get => status;
             set
             {
-                if (categoryID != value)
+                if (status != value)
                 {
-                    categoryID = value;
+                    status = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public string? CategoryName
+
+        public ProductDetailsData? Data
         {
-            get => categoryName;
+            get => data;
             set
             {
-                if (categoryName != value)
+                if (data != value)
                 {
-                    categoryName = value;
+                    data = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public int? BrandID
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
-            get => brandID;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+
+    public partial class ProductDetailsData : INotifyPropertyChanged
+    {
+        private long? barcode;
+        private int? brandID;
+        private string? brandName;
+        private string? brandStatus;
+        private int? categoryID;
+        private string? categoryName;
+        private string? categoryStatus;
+        private List<string>? productImages;
+        private string? productNameEN;
+        private ProductWeightVolumeDetails? productWeightVolumeDetails;
+        
+        public long? Barcode
+        {
+            get => barcode;
             set
             {
-                if (brandID != value)
+                if (barcode != value)
                 {
-                    brandID = value;
+                    barcode = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public string? BrandName
-        {
-            get => brandName;
-            set
-            {
-                if (brandName != value)
-                {
-                    brandName = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        public string? BrandStatus 
-        { 
-            get => brandStatus;
-            set
-            {
-                if (brandStatus != value)
-                {
-                    brandStatus = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        public string? CategoryStatus
-        {
-            get => categoryStatus;
-            set
-            {
-                if (categoryStatus != value)
-                {
-                    categoryStatus = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        public string? FoundProductName
-        {
-            get => foundProductName;
-            set
-            {
-                if (foundProductName != value)
-                {
-                    foundProductName = value;
-                    OnPropertyChanged();
-                }
-            }
-        }    
-        public List<string>? FoundSite
-        {
-            get => foundSite;
-            set
-            {
-                if (foundSite != value)
-                {
-                    foundSite = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public int? CategoryID
+        //{
+        //    get => categoryID;
+        //    set
+        //    {
+        //        if (categoryID != value)
+        //        {
+        //            categoryID = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+        //public string? CategoryName
+        //{
+        //    get => categoryName;
+        //    set
+        //    {
+        //        if (categoryName != value)
+        //        {
+        //            categoryName = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+        //public int? BrandID
+        //{
+        //    get => brandID;
+        //    set
+        //    {
+        //        if (brandID != value)
+        //        {
+        //            brandID = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+        //public string? BrandName
+        //{
+        //    get => brandName;
+        //    set
+        //    {
+        //        if (brandName != value)
+        //        {
+        //            brandName = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+        //public string? BrandStatus 
+        //{ 
+        //    get => brandStatus;
+        //    set
+        //    {
+        //        if (brandStatus != value)
+        //        {
+        //            brandStatus = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+        //public string? CategoryStatus
+        //{
+        //    get => categoryStatus;
+        //    set
+        //    {
+        //        if (categoryStatus != value)
+        //        {
+        //            categoryStatus = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+ 
         public List<string>? ProductImages
         {
             get => productImages;

@@ -4,6 +4,8 @@ using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Newtonsoft.Json;
+using TSmart.Models;
+using TSmart.ViewModels;
 
 namespace TSmart.Controllers
 {

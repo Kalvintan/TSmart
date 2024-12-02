@@ -91,7 +91,7 @@
                 x:Name="txProductName"
                 IsLabelFloating="True"
                 BoxMode = "Filled"
-                LabelText="{Binding Details.ProductNameEN}"
+                LabelText="{Binding ProductDetails.ProductDetailsData.productNameEN}"
                 PlaceholderText="Enter Product Name"
                 ClearIconVisibility="Auto"/>
 

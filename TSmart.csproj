@@ -113,18 +113,21 @@
 		<PackageReference Include="DevExpress.Maui.Controls" Version="24.1.7" />
 		<PackageReference Include="DevExpress.Maui.Core" Version="24.1.7" />
 		<PackageReference Include="DevExpress.Maui.Editors" Version="24.1.7" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="8.0.93">
+		<PackageReference Include="Microsoft.Maui.Controls" Version="8.0.100">
 		  <TreatAsUsed>true</TreatAsUsed>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.93">
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.100">
 		  <TreatAsUsed>true</TreatAsUsed>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="8.0.93" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls.Xaml" Version="8.0.100" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="8.0.100" />
 		<PackageReference Include="MQTTnet" Version="4.3.7.1207" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3">
 		  <TreatAsUsed>true</TreatAsUsed>
 		</PackageReference>
+		<PackageReference Include="System.Private.Uri" Version="4.3.2" />
+		<PackageReference Include="System.Text.Json" Version="9.0.0" />
 		<PackageReference Include="Zebra.Printer.SDK" Version="3.0.3295" />
 	</ItemGroup>
 

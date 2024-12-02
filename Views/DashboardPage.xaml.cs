@@ -57,18 +57,24 @@ namespace TSmart.Views
             //};
             //PrintLabels.Print25_00x25_00Label(printParameters);
 
+            
             ProductDetails test = new()
             {
-                ProductNameEN = "Test Product",
-                //PurchaseDate = DateTime.Now,
-                //ExpiredDate = DateTime.Now.AddMonths(6),
-                ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+                Status = "success",
+                Data = new ProductDetailsData
                 {
-                    QuantityPerPack = 1,
-                    UnitSize = 1,
-                    Unit = "kg"
-                },
-                ProductImages = ["test.png"]
+                    Barcode = 8001250120410,
+                    ProductNameEN = "Test Product",
+                    //PurchaseDate = DateTime.Now,
+                    //ExpiredDate = DateTime.Now.AddMonths(6),
+                    ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+                    {
+                        QuantityPerPack = 1,
+                        UnitSize = 1,
+                        Unit = "kg"
+                    },
+                    ProductImages = ["test.png"]
+                }
             };
 
             await Navigation.PushAsync(new ProductDetailsInput("8001250120410"));
