@@ -37,7 +37,6 @@ namespace TSmart.Models
                 }
             }
         }
-
         public string? Status
         {
             get => status;
@@ -50,7 +49,6 @@ namespace TSmart.Models
                 }
             }
         }
-
         public ProductDetailsData? Data
         {
             get => data;
@@ -65,7 +63,6 @@ namespace TSmart.Models
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -74,17 +71,16 @@ namespace TSmart.Models
 
     public partial class ProductDetailsData : INotifyPropertyChanged
     {
+        private const string BaseUrl = "http://192.168.4.130:8090/images/locations/";
+
         private long? barcode;
-        private int? brandID;
-        private string? brandName;
-        private string? brandStatus;
-        private int? categoryID;
-        private string? categoryName;
-        private string? categoryStatus;
-        private List<string>? productImages;
-        private string? productNameEN;
-        private ProductWeightVolumeDetails? productWeightVolumeDetails;
-        
+        private Brands? brand;
+        private Categories? category;
+        private List<string>? images;
+        private string? nameEN;
+        private WeightVolumeDetails? weightVolumeDetails;
+
+        [JsonProperty("barcode")]
         public long? Barcode
         {
             get => barcode;
@@ -97,111 +93,67 @@ namespace TSmart.Models
                 }
             }
         }
-        //public int? CategoryID
-        //{
-        //    get => categoryID;
-        //    set
-        //    {
-        //        if (categoryID != value)
-        //        {
-        //            categoryID = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-        //public string? CategoryName
-        //{
-        //    get => categoryName;
-        //    set
-        //    {
-        //        if (categoryName != value)
-        //        {
-        //            categoryName = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-        //public int? BrandID
-        //{
-        //    get => brandID;
-        //    set
-        //    {
-        //        if (brandID != value)
-        //        {
-        //            brandID = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-        //public string? BrandName
-        //{
-        //    get => brandName;
-        //    set
-        //    {
-        //        if (brandName != value)
-        //        {
-        //            brandName = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-        //public string? BrandStatus 
-        //{ 
-        //    get => brandStatus;
-        //    set
-        //    {
-        //        if (brandStatus != value)
-        //        {
-        //            brandStatus = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-        //public string? CategoryStatus
-        //{
-        //    get => categoryStatus;
-        //    set
-        //    {
-        //        if (categoryStatus != value)
-        //        {
-        //            categoryStatus = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
- 
-        public List<string>? ProductImages
+        [JsonProperty("brand")]
+        public Brands? Brand
         {
-            get => productImages;
+            get => brand;
             set
             {
-                if (productImages != value)
+                if (brand != value)
                 {
-                    productImages = value;
+                    brand = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public string? ProductNameEN
+        [JsonProperty("category")]
+        public Categories? Category
         {
-            get => productNameEN;
+            get => category;
             set
             {
-                if (productNameEN != value)
+                if (category != value)
                 {
-                    productNameEN = value;
+                    category = value;
                     OnPropertyChanged();
                 }
             }
         }
-        public ProductWeightVolumeDetails? ProductWeightVolumeDetails 
+        [JsonProperty("images")]
+        public List<string>? Images
+        {
+            get => images;
+            set
+            {
+                if (images != value)
+                {
+                    images = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        [JsonProperty("nameEN")]
+        public string? NameEN
+        {
+            get => nameEN;
+            set
+            {
+                if (nameEN != value)
+                {
+                    nameEN = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        [JsonProperty("weightVolumeDetails")]
+        public WeightVolumeDetails? WeightVolumeDetails 
         { 
-            get => productWeightVolumeDetails; 
+            get => weightVolumeDetails; 
             set
             {
-                if (productWeightVolumeDetails != value)
+                if (weightVolumeDetails != value)
                 {
-                    productWeightVolumeDetails = value;
+                    weightVolumeDetails = value;
                     OnPropertyChanged();
                 }
             }
@@ -215,11 +167,11 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductWeightVolumeDetails : INotifyPropertyChanged
+    public class WeightVolumeDetails : INotifyPropertyChanged
     {
         private int? quantityPerPack;
         private int? unitSize;
-        private string? unit;
+        private Units? unit;
 
         public int? QuantityPerPack 
         { 
@@ -233,7 +185,6 @@ namespace TSmart.Models
                 }
             }
         }
-
         public int? UnitSize
         { 
             get => unitSize; 
@@ -246,10 +197,9 @@ namespace TSmart.Models
                 }
             }
         }
-
-        public string? Unit 
-        { 
-            get => unit; 
+        public Units? Unit
+        {
+            get => unit;
             set
             {
                 if (unit != value)
@@ -259,7 +209,7 @@ namespace TSmart.Models
                 }
             }
         }
-
+        
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
@@ -268,32 +218,49 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductBrands : INotifyPropertyChanged
+    public class Brands : INotifyPropertyChanged
     {
-        private int? brandID;
-        private string? brandName;
+        private int? id;
+        private string? name;
+        private string? status;
 
+        [JsonProperty("id")]
         public int? BrandID
         { 
-            get => brandID;
+            get => id;
             set
             {
-                if (brandID != value)
+                if (id != value)
                 {
-                    brandID = value;
+                    id = value;
                     OnPropertyChanged();
                 }
             }
         }
 
+        [JsonProperty("name")]
         public string? BrandName
         {
-            get => brandName;
+            get => name;
             set
             {
-                if (brandName != value)
+                if (name != value)
                 {
-                    brandName = value;
+                    name = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        [JsonProperty("status")]
+        public string? BrandStatus
+        {
+            get => status;
+            set
+            {
+                if (status != value)
+                {
+                    status = value;
                     OnPropertyChanged();
                 }
             }
@@ -307,32 +274,49 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductCategories : INotifyPropertyChanged
+    public class Categories : INotifyPropertyChanged
     {
-        private int? categoryID;
-        private string? categoryName;
+        private int? id;
+        private string? name;
+        private string? status;
 
+        [JsonProperty("id")]
         public int? CategoryID
         {
-            get => categoryID;
+            get => id;
             set
             {
-                if (categoryID != value)
+                if (id != value)
                 {
-                    categoryID = value;
+                    id = value;
                     OnPropertyChanged();
                 }
             }
         }
 
+        [JsonProperty("name")]
         public string? CategoryName
         {
-            get => categoryName;
+            get => name;
             set
             {
-                if (categoryName != value)
+                if (name != value)
                 {
-                    categoryName = value;
+                    name = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        [JsonProperty("status")]
+        public string? CategoryStatus
+        {
+            get => status;
+            set
+            {
+                if (status != value)
+                {
+                    status = value;
                     OnPropertyChanged();
                 }
             }
@@ -346,32 +330,34 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductVendors : INotifyPropertyChanged
+    public class Vendors : INotifyPropertyChanged
     {
-        private int? vendorID;
-        private string? vendorName;
+        private int? id;
+        private string? name;
 
+        [JsonProperty("id")]
         public int? VendorID
         {
-            get => vendorID;
+            get => id;
             set
             {
-                if (vendorID != value)
+                if (id != value)
                 {
-                    vendorID = value;
+                    id = value;
                     OnPropertyChanged();
                 }
             }
         }
 
+        [JsonProperty("name")]
         public string? VendorName
         {
-            get => vendorName;
+            get => name;
             set
             {
-                if (vendorName != value)
+                if (name != value)
                 {
-                    vendorName = value;
+                    name = value;
                     OnPropertyChanged();
                 }
             }
@@ -385,21 +371,21 @@ namespace TSmart.Models
         }
     }
 
-    public class ProductUnits : INotifyPropertyChanged
+    public class Units : INotifyPropertyChanged
     {
-        private int? unitID;
-        private string? unitName;
-        private string? unitSymbol;
-        private string? unitType;
+        private int? id;
+        private string? name;
+        private string? symbol;
+        private string? type;
 
         public int? UnitID
         {
-            get => unitID;
+            get => id;
             set
             {
-                if (unitID != value)
+                if (id != value)
                 {
-                    unitID = value;
+                    id = value;
                     OnPropertyChanged();
                 }
             }
@@ -407,12 +393,12 @@ namespace TSmart.Models
 
         public string? UnitName
         {
-            get => unitName;
+            get => name;
             set
             {
-                if (unitName != value)
+                if (name != value)
                 {
-                    unitName = value;
+                    name = value;
                     OnPropertyChanged();
                 }
             }
@@ -420,24 +406,24 @@ namespace TSmart.Models
 
         public string? UnitSymbol
         { 
-            get => unitSymbol;
+            get => symbol;
             set
             {
-                if (unitSymbol != value)
+                if (symbol != value)
                 {
-                    unitSymbol = value;
+                    symbol = value;
                     OnPropertyChanged();
                 }
             }
         }
         public string? UnitType
         { 
-            get => unitType; 
+            get => type; 
             set
             {
-                if (unitType != value)
+                if (type != value)
                 {
-                    unitType = value;
+                    type = value;
                     OnPropertyChanged();
                 }
             }

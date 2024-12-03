@@ -20,17 +20,17 @@ namespace TSmart.ViewModels
         }
 
         // API handlers
-        private readonly APIs<ProductBrands> brandViewModel;
-        private readonly APIs<ProductCategories> categoryViewModel;
-        private readonly APIs<ProductVendors> vendorViewModel;
-        private readonly APIs<ProductUnits> unitViewModel;
+        private readonly APIs<Brands> brandViewModel;
+        private readonly APIs<Categories> categoryViewModel;
+        private readonly APIs<Vendors> vendorViewModel;
+        private readonly APIs<Units> unitViewModel;
         private readonly APIs<ProductDetails> productDetailsViewModel;
 
         // UI-bound collections
-        public ObservableCollection<ProductBrands> Brands { get; set; } = [];
-        public ObservableCollection<ProductCategories> Categories { get; set; } = [];
-        public ObservableCollection<ProductVendors> Vendors { get; set; } = [];
-        public ObservableCollection<ProductUnits> Units { get; set; } = []; 
+        public ObservableCollection<Brands> Brands { get; set; } = [];
+        public ObservableCollection<Categories> Categories { get; set; } = [];
+        public ObservableCollection<Vendors> Vendors { get; set; } = [];
+        public ObservableCollection<Units> Units { get; set; } = []; 
 
         // Central IsLoading property
         private bool _isLoading;
@@ -62,10 +62,10 @@ namespace TSmart.ViewModels
         }
         public ProductViewModel()
         {
-            brandViewModel = new APIs<ProductBrands>();
-            categoryViewModel = new APIs<ProductCategories>();
-            vendorViewModel = new APIs<ProductVendors>();
-            unitViewModel = new APIs<ProductUnits>();
+            brandViewModel = new APIs<Brands>();
+            categoryViewModel = new APIs<Categories>();
+            vendorViewModel = new APIs<Vendors>();
+            unitViewModel = new APIs<Units>();
             productDetailsViewModel = new APIs<ProductDetails>();
 
             brandViewModel.PropertyChanged += OnAPIPropertyChanged;
@@ -77,10 +77,10 @@ namespace TSmart.ViewModels
 
         private void OnAPIPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(APIs<ProductBrands>.IsBusy) ||
-                e.PropertyName == nameof(APIs<ProductCategories>.IsBusy) ||
-                e.PropertyName == nameof(APIs<ProductVendors>.IsBusy) ||
-                e.PropertyName == nameof(APIs<ProductUnits>.IsBusy) ||
+            if (e.PropertyName == nameof(APIs<Brands>.IsBusy) ||
+                e.PropertyName == nameof(APIs<Categories>.IsBusy) ||
+                e.PropertyName == nameof(APIs<Vendors>.IsBusy) ||
+                e.PropertyName == nameof(APIs<Units>.IsBusy) ||
                 e.PropertyName == nameof(APIs<ProductDetails>.IsBusy))
             {
                 // Update IsLoading based on the busy states of all APIs
@@ -117,7 +117,7 @@ namespace TSmart.ViewModels
 
         private void UpdateCollections()
         {
-            Device.BeginInvokeOnMainThread(() =>
+            _ = Application.Current.Dispatcher.Dispatch(() =>
             {
                 // Update Brands
                 Brands.Clear();
@@ -138,7 +138,6 @@ namespace TSmart.ViewModels
                 Units.Clear();
                 foreach (var unit in unitViewModel.Records)
                     Units.Add(unit);
-
 
                 ProductDetails = productDetailsViewModel.Records.FirstOrDefault();
             });

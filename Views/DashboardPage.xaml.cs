@@ -64,16 +64,29 @@ namespace TSmart.Views
                 Data = new ProductDetailsData
                 {
                     Barcode = 8001250120410,
-                    ProductNameEN = "Test Product",
+                    Brand = new Brands
+                    {
+                        BrandID = 1,
+                        BrandName = "Test Brand"
+                    },
+                    Category = new Categories
+                    {
+                        CategoryID = 1,
+                        CategoryName = "Test Category"
+                    },
+                    Images = ["test.png"],
+                    NameEN = "Test Product",
                     //PurchaseDate = DateTime.Now,
                     //ExpiredDate = DateTime.Now.AddMonths(6),
-                    ProductWeightVolumeDetails = new ProductWeightVolumeDetails
+                    WeightVolumeDetails = new WeightVolumeDetails
                     {
                         QuantityPerPack = 1,
-                        UnitSize = 1,
-                        Unit = "kg"
-                    },
-                    ProductImages = ["test.png"]
+                        Unit = new Units
+                        {
+                            UnitID = 1,
+                            UnitSymbol = "kg"
+                        }
+                    }
                 }
             };
 
